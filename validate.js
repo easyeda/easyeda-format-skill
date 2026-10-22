@@ -210,6 +210,12 @@ const TYPE_TO_SCHEMA = {
   "t-rule-template": require("./schemas/t-rule-template.json"),
   "t-rule-wire": require("./schemas/t-rule-wire.json"),
   "t-rule-selector-wire": require("./schemas/t-rule-selector-wire.json"),
+  "t-tolerance-item": require("./schemas/t-tolerance-item.json"),
+  "t-statistical-base-analysis": require("./schemas/t-statistical-base-analysis.json"),
+  "t-expected-range": require("./schemas/t-expected-range.json"),
+  "t-expected-phase": require("./schemas/t-expected-phase.json"),
+  "tmc-setting": require("./schemas/tmc-setting.json"),
+  "twc-setting": require("./schemas/twc-setting.json"),
   "t-dot": require("./schemas/t-dot.json"),
   "ty-axis-direction": require("./schemas/ty-axis-direction.json"),
   "font-style-base": require("./schemas/font-style-base.json"),
@@ -239,6 +245,11 @@ const TYPE_TO_SCHEMA = {
   "t-sch-canvas": require("./schemas/t-sch-canvas.json"),
   "t-sch-mask-region": require("./schemas/t-sch-mask-region.json"),
   "tdc-source-data": require("./schemas/tdc-source-data.json"),
+  "t-current-setting": require("./schemas/t-current-setting.json"),
+  "t-ac-analysis-type": require("./schemas/t-ac-analysis-type.json"),
+  "t-compat-mode": require("./schemas/t-compat-mode.json"),
+  "t-tolerance-type": require("./schemas/t-tolerance-type.json"),
+  "t-tolerance-distribution": require("./schemas/t-tolerance-distribution.json"),
   "tng-setting": require("./schemas/tng-setting.json"),
   "e-sch-data-type": require("./schemas/e-sch-data-type.json"),
   "t-differential-pair-wire": require("./schemas/t-differential-pair-wire.json"),
@@ -379,6 +390,7 @@ const DOC_TYPE_MAP = {
   "footprint_preference": "t-preference",  // TPreference
   "pcb_via": "t-pcb-via",  // TPcbVia
   "footprint_via": "t-pcb-via",  // TPcbVia
+  "reference_t-hole-def": "t-hole-def",  // THoleDef
   "pcb_pad": "t-pcb-pad",  // TPcbPad
   "footprint_pad": "t-pcb-pad",  // TPcbPad
   "pcb_line": "t-pcb-line",  // TPcbLine
@@ -1008,6 +1020,8 @@ const TYPE_MAP = {
   "reference_t-embedded-doc-uuid": "t-embedded-doc-uuid",  // TEmbeddedDocUuid
   "REFERENCE_T-GROUP-DATA-DOC-UUID": "t-group-data-doc-uuid",  // TGroupDataDocUuid
   "reference_t-group-data-doc-uuid": "t-group-data-doc-uuid",  // TGroupDataDocUuid
+  "REFERENCE_T-HOLE-DEF": "t-hole-def",  // THoleDef
+  "reference_t-hole-def": "t-hole-def",  // THoleDef
   "REFERENCE_T-INSTANCE-DOC-UUID": "t-instance-doc-uuid",  // TInstanceDocUuid
   "reference_t-instance-doc-uuid": "t-instance-doc-uuid",  // TInstanceDocUuid
   "REFERENCE_T-KEYED-ELEMENT-ID": "t-keyed-element-id",  // TKeyedElementId

@@ -50,7 +50,7 @@
       "type": "number"
     },
     "hole": {
-      "description": "孔，null 表示无孔",
+      "description": "孔，`null` 表示无孔：焊盘开孔**通常只出现在多层焊盘**上，是否金属化看同级的 `plated`，\r\n形状与尺寸结构见 `THoleDef`。",
       "type": [
         "object",
         "null"
@@ -244,7 +244,7 @@
       "type": "number"
     },
     "plated": {
-      "description": "plated 是否金属化孔壁",
+      "description": "是否金属化孔壁：`true` = 金属化孔（PTH），`false` = 非金属化孔（NPTH）。\r\n\r\n这是区分金属化 / 非金属化的**唯一**字段；过孔（`TPcbVia`）没有该字段、恒为金属化。",
       "type": "boolean"
     },
     "padType": {

@@ -123,7 +123,7 @@
           "type": "string"
         },
         "fontFamily": {
-          "description": "字体名称",
+          "description": "字体名称。\r\n\r\n⚠️ `default`（默认）、`default2`（默认2）、`Serif`、`Sans Serif` 是**编辑器内置字体**：\r\nPCB 文件里**只存字体名，不存字形路径**，轮廓由 EDA 软件内置的字体数据提供。\r\n生成数据时直接写这些名字即可；**不要**去 PCB / 工程里找对应的 FONT 文档或 path，\r\n也不要把它们当「缺失字体」处理。",
           "type": "string"
         },
         "fontSize": {

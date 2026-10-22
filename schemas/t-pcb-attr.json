@@ -48,7 +48,7 @@
       ]
     },
     "key": {
-      "description": "属性键（决定这条属性\"是什么\"）。**与 `value` 一起构成键值对**。\r\n\r\n## 这是一个**开放集合**，不是封闭枚举\r\n\r\n自定义 key 是合法的：写入端不设白名单，属性面板会显示盘上出现的**任何** key\r\n（`ComponentModel.addAttribute()` 直接 `attrs[key] = attribute`）。所以下面这份清单\r\n是「**会用的值**」，不是「**允许的值**」。\r\n\r\n## 必要（元件上通常都该有）\r\n- `Designator` —— 位号。自动编号、位号角标、BOM 都靠它\r\n- `Device` —— **器件文档的 uuid**\r\n- `Footprint` —— **封装文档的 uuid**\r\n- `Symbol` —— **符号文档的 uuid**。**原理图侧必须有**（本文件 `TMPcbComponent` 的 `@relation`\r\n  写明「原理图必须有 key 为 'Symbol' 属性指向符号, value 值为符号的 uuid」）\r\n\r\n⚠️ **`Device` / `Footprint` / `Symbol` 这三条属性名的含义与取值规则在全部文档域\r\n完全一致**：`value` **一律是「对应文档的文档头 uuid」（即 `TDocUuid`）**\r\n（器件文档 / 封装文档 / 符号文档），\r\n没有例外、也没有任何派生或编码规则 —— 拿到值直接用它去工程库里取那份文档即可。\r\n\r\n## 常用\r\n- `Name` —— 名称\r\n- `Value` / `Comment` / `Manufacturer Part` —— 值 / 注释 / 制造商编号\r\n- `3D Model` / `3D Model Title` / `3D Model Transform` —— 3D 模型（模型/标题/变换矩阵）\r\n- `Unique ID` —— 唯一 ID\r\n- `Add into BOM` —— 是否加入 BOM\r\n- `Reuse Block` / `Group ID` / `Channel ID` —— 复用块 / 分组 / 通道\r\n- `Relevance` —— 相关性（真机出现过）\r\n- `Global Net Name` —— 全局网络名（真机出现过）\r\n\r\n## 自定义或导入产生的示例\r\n- `FootprintDescription` —— 实测来自 Altium 导入，非编辑器主动写入\r\n\r\n## ⚠️ 两条硬约束\r\n- **空串 `\"\"` 不是属性**。写盘时 `key` 为空会退化成普通文本图元（编码端按\r\n  `key ? 'ATTR' : 'STRING'` 分派），解码端也要求 `key != ''` 才认作属性。\r\n  想要一条普通文字请用 `STRING`，不要写空 key 的 ATTR。\r\n- 值区分**大小写与空格**（`Add into BOM`、`3D Model Title` 含空格），照抄即可。\r\n\r\n注：编辑器里那个名为 `ATTR` 的枚举表覆盖的是**全部图元**的属性名，**不是**本字段的\r\n取值表，别照它取全集。",
+      "description": "属性键（决定这条属性\"是什么\"）。**与 `value` 一起构成键值对**。\r\n\r\n## 这是一个**开放集合**，不是封闭枚举\r\n\r\n自定义 key 是合法的：写入端不设白名单，属性面板会显示盘上出现的**任何** key\r\n（`ComponentModel.addAttribute()` 直接 `attrs[key] = attribute`）。所以下面这份清单\r\n是「**会用的值**」，不是「**允许的值**」。\r\n\r\n## 必要（元件上通常都该有）\r\n- `Designator` —— 位号。自动编号、位号角标、BOM 都靠它\r\n- `Device` —— **器件文档的 uuid**\r\n- `Footprint` —— **封装文档的 uuid**\r\n- `Symbol` —— **符号文档的 uuid**。**原理图侧必须有**（本文件 `TMPcbComponent` 的 `@relation`\r\n  写明「原理图必须有 key 为 'Symbol' 属性指向符号, value 值为符号的 uuid」）\r\n\r\n⚠️ **`Device` / `Footprint` / `Symbol` 这三条属性名的含义与取值规则在全部文档域\r\n完全一致**：`value` **一律是「对应文档的文档头 uuid」（即 `TDocUuid`）**\r\n（器件文档 / 封装文档 / 符号文档），\r\n没有例外、也没有任何派生或编码规则 —— 拿到值直接用它去工程库里取那份文档即可。\r\n\r\n## 常用\r\n- `Name` —— 名称\r\n- `Value` / `Comment` / `Manufacturer Part` —— 值 / 注释 / 制造商编号\r\n- `3D Model` / `3D Model Title` / `3D Model Transform` —— 3D 模型（模型/标题/变换矩阵）\r\n- `Unique ID` —— 物理器件实例标识（真机形如 `gge<N>`）；同一多部件器件的各元件\r\n  必须共用同一个值，跨原理图 / PCB / 网表靠它认「同一个器件」\r\n- `Add into BOM` —— 是否加入 BOM\r\n- `Reuse Block` / `Group ID` / `Channel ID` —— 复用块名 / 实例组号 / 通道标识\r\n  （完整语义见原理图 `TSchAttr` 的「复用块相关键」）\r\n- `Relevance` —— 相关性（真机出现过）\r\n- `Global Net Name` —— 全局网络名（真机出现过）\r\n\r\n## 自定义或导入产生的示例\r\n- `FootprintDescription` —— 实测来自 Altium 导入，非编辑器主动写入\r\n\r\n## ⚠️ 两条硬约束\r\n- **空串 `\"\"` 不是属性**。写盘时 `key` 为空会退化成普通文本图元（编码端按\r\n  `key ? 'ATTR' : 'STRING'` 分派），解码端也要求 `key != ''` 才认作属性。\r\n  想要一条普通文字请用 `STRING`，不要写空 key 的 ATTR。\r\n- 值区分**大小写与空格**（`Add into BOM`、`3D Model Title` 含空格），照抄即可。\r\n\r\n注：编辑器里那个名为 `ATTR` 的枚举表覆盖的是**全部图元**的属性名，**不是**本字段的\r\n取值表，别照它取全集。",
       "type": "string"
     },
     "value": {
@@ -64,7 +64,7 @@
       "type": "boolean"
     },
     "fontFamily": {
-      "description": "字体名称",
+      "description": "字体名称。\r\n\r\n⚠️ `default`（默认）、`default2`（默认2）、`Serif`、`Sans Serif` 是**编辑器内置字体**：\r\nPCB 文件里**只存字体名，不存字形路径**，轮廓由 EDA 软件内置的字体数据提供。\r\n生成数据时直接写这些名字即可；**不要**去 PCB / 工程里找对应的 FONT 文档或 path，\r\n也不要把它们当「缺失字体」处理。",
       "type": [
         "string",
         "null"

@@ -8,6 +8,30 @@
 
 ---
 
+## V4 细节补充：统计仿真、孔与槽孔、多部件（2026-10-22）
+
+### 11. 仿真设置 NG_SETTING 扩展 / NG_SETTING Simulation Settings Expanded
+
+- **中文**：V4 的仿真设置行由 5 个字段扩为 7 个：在 AC / DC / TR 三类基础分析之外，新增**蒙特卡洛**（`mcSetting`）与**最坏情况**（`wcSetting`）两类统计分析。统计分析载荷含容差列表 `toleranceList`（参数类型 `device` / `model`、容差类别 `percent` / `absolute`、分布 `gaussian` / `uniform`）、基础分析 `baseAnalysis`（`transient` / `ac` / `dc`）、输出变量与预期范围 / 相位。`currentSetting` 的取值由 3 个扩为 5 个（新增 `MONTE CARLO` / `WORST CASE`）；`trSetting` 新增 `calcDcBiasPoint`，AC / DC / TR 各增可选 `compatMode`（`hsa` / `lta` / `psa` / `ltpsa`）。仿真域整体为 V4 新增，V3 无对应文档类型。
+- **English**: V4's simulation-settings row grows from 5 to 7 fields: alongside the three base analyses (AC / DC / TR) it adds two statistical analyses — **Monte Carlo** (`mcSetting`) and **worst case** (`wcSetting`). A statistical setting carries `toleranceList` (parameter type `device` / `model`, tolerance kind `percent` / `absolute`, distribution `gaussian` / `uniform`), `baseAnalysis` (`transient` / `ac` / `dc`), the output variable and expected range / phase. `currentSetting` grows from 3 to 5 values (adding `MONTE CARLO` / `WORST CASE`); `trSetting` gains `calcDcBiasPoint`, and AC / DC / TR each gain an optional `compatMode` (`hsa` / `lta` / `psa` / `ltpsa`). The simulation domain as a whole is new in V4; V3 has no counterpart document type.
+
+### 12. 孔定义与槽孔 / Hole Definitions and Slot Regions
+
+- **中文**：V4 把焊盘开孔抽象为 `THoleDef`（**不是图元、不占行**，只是焊盘 `hole` 字段的结构）：`holeType` 取 `ROUND` / `RECT` / `SLOT` / `ROUND_RECT`，`width` / `height` 单位为 mil——`SLOT` 时 `width` 是槽长、`height` 是孔径，`ROUND` 时两者都是孔直径，宽高同为 0 表示无孔；圆角矩形另有 `cornerRadius`。焊盘的孔**通常只写在多层焊盘**（`layerId` 为 12）上；是否金属化只看同级的 `plated`（`true` = PTH，`false` = NPTH），过孔没有该字段、恒为金属化。板级**槽孔 / 板框挖空**没有独立图元：它就是一条 `layerId` 为 12、`fillStyle` 为 `SOLID` 的 `FILL`，读回时按层号判定；封装内的无焊盘定位孔同样按多层 `FILL` 落盘。
+- **English**: V4 abstracts pad openings into `THoleDef` (not a primitive and not a row of its own — it is the structure of a pad's `hole` field): `holeType` is `ROUND` / `RECT` / `SLOT` / `ROUND_RECT`, `width` / `height` are in mil — for `SLOT`, `width` is the slot length and `height` the hole diameter; for `ROUND`, both are the diameter; both zero means no hole; `ROUND_RECT` adds `cornerRadius`. Pad holes are **normally written only on multi-layer pads** (`layerId` 12); metallization is decided solely by the sibling `plated` (`true` = PTH, `false` = NPTH), and vias lack the field and are always plated. Board-level **slots / board-outline cutouts** have no dedicated primitive: a slot is simply a `FILL` with `layerId` 12 and `fillStyle` `SOLID`, identified by layer number on read; non-plated locating holes inside footprints are stored the same way as multi-layer `FILL`s.
+
+### 13. 层类型命名更正 / Layer-Type Naming Correction
+
+- **中文**：`e-layer-type` 的中文含义此前记反，V4 资料已更正：`TOP_SOLDER_MASK` / `BOT_SOLDER_MASK` 是**阻焊**（solder mask），`TOP_PASTE_MASK` / `BOT_PASTE_MASK` 是**助焊**（paste / 锡膏层）。生成数据时按英文枚举名取值，不要按中文推测。
+- **English**: The Chinese glosses in `e-layer-type` were previously swapped and are corrected in V4: `TOP_SOLDER_MASK` / `BOT_SOLDER_MASK` are **solder mask** layers, while `TOP_PASTE_MASK` / `BOT_PASTE_MASK` are **paste** (stencil) layers. Pick values by the English enum name, never by the Chinese gloss.
+
+### 14. 多部件与属性语义 / Multi-Part and Attribute Semantics
+
+- **中文**：①**多部件符号**：SYMBOL 文档里每个 `PART` 行即一个部件，`title` 是部件名，行 id 就是 `partId`；图页上多部件器件落成多条 `COMPONENT` 行，指向同一 SYMBOL、共用位号，各以 `partId` 选部件，并须共用同一 `Unique ID`；多部件符号由编辑器自动补 `ATTR.key = "Multi-Part Group"` 归组，位号显示为 `{位号}.{多部件序号}`（序号 = `partId` 在 PART 行中的 1 起序号）。②原理图属性 `value` 中的 `~` 是**上划线 / 低有效**标记：前置 `~` 到行尾全部上划线，成对 `~…~` 只覆盖中间文字，原文保留在 `value` 内。③PCB 的 `fontFamily` 中 `default` / `default2` / `Serif` / `Sans Serif` 是编辑器内置字体，只存名字、不存字形路径，不要去找 FONT 文档或 `path`。
+- **English**: (1) **Multi-part symbols**: in a SYMBOL document each `PART` row is one part, `title` is the part name, and the row id *is* the `partId`; on a sheet a multi-part component becomes several `COMPONENT` rows pointing at the same SYMBOL, sharing a designator, each selecting its part via `partId`, and all must share the same `Unique ID`. The editor automatically adds `ATTR.key = "Multi-Part Group"` for grouping, and the designator displays as `{designator}.{part index}` (index = 1-based position of `partId` among the PART rows). (2) In schematic attribute `value`, `~` marks **overline / active-low**: a leading `~` strikes through to end of line, a paired `~…~` covers only the enclosed text, and the raw text stays in `value`. (3) In PCB `fontFamily`, `default` / `default2` / `Serif` / `Sans Serif` are editor built-ins stored by name only — do not look for a FONT document or `path`.
+
+---
+
 ## V3 → V4（V4 条目建立于 2026-09-22）
 
 ### 1. 总体架构：基本不变 / Overall Architecture: mostly unchanged
@@ -68,3 +92,4 @@
 |---|---|---|
 | 2026-09-22 | V3 → V4 | 初版：基于 V3（2025.10.21）规范与本仓库 V4 格式资料对比总结 / Initial entry: comparison of the V3 (2025.10.21) spec against the V4 format in this repository |
 | 2026-09-22 | V3 → V4（修订） | 依据刷新后的 SKILL.md：修正平票判优方向（client 大者胜）、补充 DOCHEAD 外层 ticket 与 16 位十六进制约束、细化删除语义易错点 / Revision per the refreshed SKILL.md: tie-break direction corrected (larger client wins), DOCHEAD outer ticket and 16-hex constraints added, deletion pitfalls refined |
+| 2026-10-22 | V4 细节补充 | 新增第 11–14 节：NG_SETTING 统计仿真（MC/WC）、THoleDef 孔定义与多层 FILL 槽孔、层类型阻焊/助焊更正、多部件与属性语义（Multi-Part Group、`~` 上划线、内置字体）/ New sections 11–14: statistical simulation (MC/WC) in NG_SETTING, THoleDef holes and multi-layer FILL slots, solder-mask/paste-mask naming correction, multi-part and attribute semantics (Multi-Part Group, `~` overline, built-in fonts) |

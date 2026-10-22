@@ -29,7 +29,7 @@ id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](..
 | x | `number` | ✓ | - | 位置 X（mil） |
 | y | `number` | ✓ | - | 位置 Y（mil） |
 | text | `string` | ✓ | - | 内容 |
-| fontFamily | `string` | ✓ | - | 字体名称 |
+| fontFamily | `string` | ✓ | - | 字体名称。 ⚠️ `default`（默认）、`default2`（默认2）、`Serif`、`Sans Serif` 是**编辑器内置字体**： PCB 文件里**只存字体名，不存字形路径**，轮廓由 EDA 软件内置的字体数据提供。 生成数据时直接写这些名字即可；**不要**去 PCB / 工程里找对应的 FONT 文档或 path， 也不要把它们当「缺失字体」处理。 |
 | fontSize | `number` | ✓ | min: 1 | 字号 单位：**mil** |
 | strokeWidth | `number` | ✓ | min: 0 | 粗细 单位：**mil** |
 | bold | `boolean` | ✓ | - | 是否加粗。 ⚠️ **写盘恒为数字 `0`**（编码器直接 `return 0`，不是布尔），解码端解构后 **从不赋值**该字段 —— 也就是说当前版本它**恒为 0、读出来等于未启用**。 |

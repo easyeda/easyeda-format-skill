@@ -4,6 +4,29 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [1.4.0] - 2026-10-22
+
+### 新增
+
+- REFERENCE 域新增 `THoleDef`（孔定义，`null` 表示无孔）：`holeType`（`ROUND` / `RECT` / `SLOT` / `ROUND_RECT`）、`width` / `height`（mil；`SLOT` 时 `width` 为槽长、`height` 为孔径，`ROUND` 时两者均为直径）、`cornerRadius`；同步补齐 `primitives/`、`examples/`、`types-index.md`、`documents/REFERENCE.md` 与 `validate.js` 映射
+- 仿真设置 `NG_SETTING` 新增蒙特卡洛 `mcSetting` 与最坏情况 `wcSetting`（容差列表、基础分析、输出变量、预期范围 / 相位）；`currentSetting` 枚举扩为 `AC` / `DC` / `TR` / `MONTE CARLO` / `WORST CASE`；`trSetting` 新增 `calcDcBiasPoint`，AC / DC / TR 各增可选 `compatMode`
+- 新增并注册到 `schemas/index.json`、`validate.js` 的相关类型：`TMCSetting`、`TWCSetting`、`TStatBaseAnalysis`、`TToleranceItem`、`TToleranceType`、`TToleranceDistribution`、`TExpectedRange`、`TExpectedPhase`、`TAcAnalysisType`、`TCompatMode`、`TCurrentSetting`
+
+### 修复
+
+- 修正层类型中文含义：`TOP_SOLDER_MASK` / `BOT_SOLDER_MASK` 为**阻焊**，`TOP_PASTE_MASK` / `BOT_PASTE_MASK` 为**助焊**（此前两者互换）
+- PCB / FOOTPRINT `FILL` 补充槽孔语义：`layerId` 为 12（多层）的 FILL 即槽孔（Slot Region），盘上**没有**独立 `SLOT` 图元；无焊盘定位孔同样落为多层 FILL
+
+### 变更
+
+- 焊盘 `hole` 字段改链接到 `THoleDef`；`plated` 明确为区分 PTH / NPTH 的**唯一**字段（过孔无此字段、恒金属化）
+- `fontFamily` 补充内置字体说明：`default` / `default2` / `Serif` / `Sans Serif` 只存字体名、不存字形路径，无需关联 FONT 文档（PCB 图元与尺寸标注同步）
+- 属性键语义补充：`Unique ID` 为物理器件实例标识（多部件各元件须共用）；`Reuse Block` / `Group ID` / `Channel ID` 释义
+- 原理图属性 `value` 新增 `~` 上划线（低电平 / 低有效）标记规则
+- `PART` 新增多部件（多 PART）语义：`partId` 选取部件、`Multi-Part Group` 归组、位号显示为 `{位号}.{序号}`、同器件各元件共用 `Unique ID`
+- 同步刷新 SCH_PAGE / SIMULATION / SYMBOL 三域的 `ng_setting`、`part` 文档与示例
+- `package.json` 包名统一为 `easyeda-pro-format-skill`
+
 ## [1.3.0] - 2026-09-22
 
 ### 新增

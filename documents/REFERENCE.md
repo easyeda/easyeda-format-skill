@@ -70,6 +70,7 @@
 | [TLocalElementId](../primitives/REFERENCE/t-local-element-id.md) | 局部图元 id —— **复合 id 去掉父前缀后的那一段** | [详细](../primitives/REFERENCE/t-local-element-id.md) |
 | [TPartId](../primitives/REFERENCE/t-part-id.md) | PART id —— 指向**某条 `PART` 行**的图元 id | [详细](../primitives/REFERENCE/t-part-id.md) |
 | [EPanelDataType](../primitives/REFERENCE/e-panel-data-type.md) | 数据类型 | [详细](../primitives/REFERENCE/e-panel-data-type.md) |
+| [THoleDef](../primitives/REFERENCE/t-hole-def.md) | 孔定义，null 表示无孔 | [详细](../primitives/REFERENCE/t-hole-def.md) |
 | [EPcbDataType](../primitives/REFERENCE/e-pcb-data-type.md) | PCB 数据类型枚举 | [详细](../primitives/REFERENCE/e-pcb-data-type.md) |
 | [TPcbSinglePolygon](../primitives/REFERENCE/t-pcb-single-polygon.md) | PCB 单多边形 | [详细](../primitives/REFERENCE/t-pcb-single-polygon.md) |
 | [TPcbComplexPolygon](../primitives/REFERENCE/t-pcb-complex-polygon.md) | PCB 复杂多边形 | [详细](../primitives/REFERENCE/t-pcb-complex-polygon.md) |

@@ -34,10 +34,10 @@
 | `BOTTOM` | string | 底层 |
 | `TOP_SILK` | string | 顶层丝印 |
 | `BOT_SILK` | string | 底层丝印 |
-| `TOP_SOLDER_MASK` | string | 顶层助焊 |
-| `BOT_SOLDER_MASK` | string | 底层助焊 |
-| `TOP_PASTE_MASK` | string | 顶层阻焊 |
-| `BOT_PASTE_MASK` | string | 底层阻焊 |
+| `TOP_SOLDER_MASK` | string | 顶层阻焊 |
+| `BOT_SOLDER_MASK` | string | 底层阻焊 |
+| `TOP_PASTE_MASK` | string | 顶层助焊 |
+| `BOT_PASTE_MASK` | string | 底层助焊 |
 | `DOCUMENT` | string | 文档 |
 | `OUTLINE` | string | 边框 |
 | `MECHANICAL` | string | 机械层 |

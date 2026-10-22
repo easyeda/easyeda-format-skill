@@ -27,13 +27,13 @@ id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](..
 | centerX | `number` | ✓ | - | 焊盘原点 X（mil） |
 | centerY | `number` | ✓ | - | 焊盘原点 Y（mil） |
 | padAngle | `number` | ✓ | - | 焊盘旋转角度（角度制，**逆时针为正**） |
-| hole | `THoleDef` | ✓ | - | 孔，null 表示无孔 |
+| hole | [THoleDef](../REFERENCE/t-hole-def.md) | ✓ | - | 孔，`null` 表示无孔：焊盘开孔**通常只出现在多层焊盘**上，是否金属化看同级的 `plated`， 形状与尺寸结构见 [THoleDef](../REFERENCE/t-hole-def.md)。 |
 | defaultPad | `TPadDef` | ✓ | - | 默认焊盘定义：各层通用的焊盘形状，结构为 TPadDef 的四个变体之一 （按 `padType` 区分：ELLIPSE 圆 / RECT 矩形 / OVAL 长圆 / POLYGON 多边形）。 需要按层给出不同形状时用下面的 `specialPad`。 |
 | specialPad | `{ startLayer: number; endLayer: number; pad: TPadDef }[]` | ✓ | - | 特殊焊盘 |
 | padOffsetX | `number` | ✓ | - | 孔偏移 X（mil） |
 | padOffsetY | `number` | ✓ | - | 孔偏移 Y（mil） |
 | relativeAngle | `number` | ✓ | - | 孔相对焊盘旋转角度（角度制，**逆时针为正**） |
-| plated | `boolean` | ✓ | - | plated 是否金属化孔壁 |
+| plated | `boolean` | ✓ | - | 是否金属化孔壁：`true` = 金属化孔（PTH），`false` = 非金属化孔（NPTH）。 这是区分金属化 / 非金属化的**唯一**字段；过孔（[TPcbVia](./via.md)）没有该字段、恒为金属化。 |
 | padType | [EPadFuncType](../REFERENCE/e-pad-func-type.md) | ✓ | - | 取值范围：NORMAL（普通焊盘）、TEST（测试点）、MARKER（标识点） |
 | topSolderExpansion | `number \| null` | ✓ | - | 顶层阻焊扩展：null 为遵循规则 |
 | bottomSolderExpansion | `number \| null` | ✓ | - | 底层阻焊扩展：null 为遵循规则 |
