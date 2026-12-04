@@ -26,6 +26,18 @@
       "description": "是否自动吸附",
       "type": "boolean"
     },
+    "snapScope": {
+      "description": "吸附范围：吸附时在哪些层上找吸附目标。\n\n取值见 `ESnapScope`（`ALL_LAYERS` 所有层 / `CURRENT_LAYER` 仅当前激活层）。\n**缺省按 `ALL_LAYERS` 处理**（与编辑器默认值一致）。",
+      "type": "string",
+      "enum": [
+        "ALL_LAYERS",
+        "CURRENT_LAYER"
+      ],
+      "enumDescriptions": {
+        "ALL_LAYERS": "所有层：任意可见层上的对象都可作为吸附目标",
+        "CURRENT_LAYER": "仅当前激活层：只吸附当前激活层上的对象"
+      }
+    },
     "routingMode": {
       "description": "布线模式。",
       "type": "string",
@@ -45,7 +57,7 @@
       }
     },
     "routingCorner": {
-      "description": "布线拐角模式。\r\n`R90` 圆弧 90 度、`R` 圆弧自由角度。",
+      "description": "布线拐角模式。\n`R90` 圆弧 90 度、`R` 圆弧自由角度。",
       "type": "string",
       "enum": [
         "L45",
@@ -73,7 +85,7 @@
       "type": "boolean"
     },
     "trackFollow": {
-      "description": "导线是否跟随封装移动。\r\n\r\n⚠️ **真实数据里 `null` 是常态**（工程文件里 `\"trackFollow\":null` 出现数十次，\r\n`false` 只有个位数），`null` 表示未设置、按默认处理，所以类型放宽为可空。",
+      "description": "导线是否跟随封装移动。\n\n⚠️ **真实数据里 `null` 是常态**（工程文件里 `\"trackFollow\":null` 出现数十次，\n`false` 只有个位数），`null` 表示未设置、按默认处理，所以类型放宽为可空。",
       "type": [
         "boolean",
         "null"
@@ -170,11 +182,7 @@
     "preferenceConfig",
     "realTimeUpdateUnusedLayers",
     "unusedPadRange",
-    "pushVia",
-    "pathOptimization4BePushed",
-    "currentPathOptimization4BePushed",
-    "removeCircuitsContainingVias",
-    "removeAntenna"
+    "pathOptimization4BePushed"
   ],
-  "description": "偏好\r\n\r\n一份文档里**只有一条**（`type:\"PREFERENCE\"`）：把用户上一次操作时的**取值与习惯**记住，\r\n供下次操作直接沿用 —— 上次用的布线宽度与过孔孔径、布线模式与拐角模式、推挤与路径优化、\r\n自动吸附、导线是否跟随封装移动、未使用焊盘的处理等。\r\n\r\n⚠️ 它记的是**操作时的默认取值**，**不是设计约束** —— 真正的约束（间距、线宽范围等）\r\n在设计规则那一套里，别把本类型当规则数据解析。\r\n\r\nid 是**固定单例名** `\"PREFERENCE\"`（这类**固定单例 id** 见 `TSingletonElementId`）。"
+  "description": "偏好\n\n一份文档里**只有一条**（`type:\"PREFERENCE\"`）：把用户上一次操作时的**取值与习惯**记住，\n供下次操作直接沿用 —— 上次用的布线宽度与过孔孔径、布线模式与拐角模式、推挤与路径优化、\n自动吸附、导线是否跟随封装移动、未使用焊盘的处理等。\n\n⚠️ 它记的是**操作时的默认取值**，**不是设计约束** —— 真正的约束（间距、线宽范围等）\n在设计规则那一套里，别把本类型当规则数据解析。\n\nid 是**固定单例名** `\"PREFERENCE\"`（这类**固定单例 id** 见 `TSingletonElementId`）。"
 }

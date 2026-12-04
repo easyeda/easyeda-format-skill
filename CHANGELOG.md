@@ -4,6 +4,28 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [1.5.0] - 2026-12-04
+
+### 新增
+
+- 新增整文件校验器 `validate-source.js`（零依赖 CJS，随 skill 提供）：对**完整的** eprj3 源码文本（多行原子 / 多个 DOCHEAD 段，后缀不限）校验行结构、JSON、文档头、必填字段、跨原子引用（`lineGroup → WIRE/BUS`、`groupId → GROUP`、`PAD_NET → COMPONENT` 等）与成组关系；支持 `--doc` / `--json` / `--no-schema` / `--lenient` / `--quiet` / `--max-problems` / `--fail-on-warning`。SKILL.md 与 README 增加「整文件必须 `ok: true`」的流程与检查项
+- 新增 `ESnapScope` 吸附范围枚举（`ALL_LAYERS` / `CURRENT_LAYER`），用于 `TPreference.snapScope`（PCB / FOOTPRINT），缺省按 `ALL_LAYERS` 处理；补齐 `schemas/e-snap-scope.json`、`primitives/REFERENCE/e-snap-scope.md`、`examples/REFERENCE/e-snap-scope.md`，并同步 `documents/REFERENCE.md`、`types-index.md`、`validate.js` 映射与 `TPreference`
+- `schemas/index.json` 由类型名清单扩充为完整 Schema 注册索引（199 项，含 `name` / `file` / `docTypes` / `primitiveType`）
+
+### 修复
+
+- 依据真实导出语料放宽一批字段的必填约束（解码端本就允许缺省）：
+  - 原理图三域（SCH_PAGE / SYMBOL / SIMULATION）：基类 `groupId`；`TEXT` / `OBJ` / `CIRCLE` / `ATTR` 的 `locked`；`TSchAttr.strikeout`、`TSchPoly.startShape` / `endShape`；`tm-sch-component` 的 `groupId` / `locked`
+  - PCB / FOOTPRINT：`VIA` 的 `zIndex` / `unusedInnerLayers` / `propagationDelay`；`IMAGE` / `REGION` / `SHELL_ENTITY` 的 `zIndex`；`PAD` / `PAD_NET` 的 `propagationDelay`；`CANVAS` 的 `altSnapXSize` / `altSnapYSize` / `multiGridRatio`；`PREFERENCE` 的 `pushVia` / `currentPathOptimization4BePushed` / `removeCircuitsContainingVias` / `removeAntenna`；`PANELIZE` 的镜像 / 旋转 / v 割字段与 `panelizeVersion`；`PANELIZE_SIDE.borderRadius`
+  - 面板：`PANEL_CANVAS.backgroundColor`、`PANEL_STRING.italic` / `underline`
+- 补全退化图元的读盘丢弃规则：PCB `ARC`（首尾重合、角度退化、半径异常、字段缺失或坐标越界）、`LINE`（零长或 `width ≤ 0`）、`STRING` 的 `text` 为空串；SCH `TEXT` 的 `value` 为空串——均整条丢弃且不报错。`POLY` 的 `ARC` / `CARC` 指令遇退化角度只跳过该弧段；要求闭合的 `POUR` / `REGION` / `TEARDROP` / `PROHIBITAREA` / `SLOT` / `FPC_STIFFENER` / `D3_*` 首尾不相接时整条丢弃
+- 澄清 `PRIMITIVE` 的层号编码：写盘统一为 `["PRIMITIVE", 名称, 层号]` 且载荷不再带 `layerId`；存量 FOOTPRINT 的「两段 id + 载荷 layerId」旧形态读盘仍需兼容，删除墓碑必须与写入同形
+
+### 变更
+
+- 品牌与文案统一去掉「Pro」：包名 `easyeda-pro-format-skill` → `easyeda-format-skill`，README / SKILL.md / package.json 描述统一为 EasyEDA（技能名 `easyeda-format-skill` 不变）
+- 全部 Schema 描述统一为 LF 行尾（清除 `\r\n`），并据此全量刷新 primitives / examples 的字段表与校验规则表
+
 ## [1.4.0] - 2026-10-22
 
 ### 新增

@@ -107,6 +107,7 @@ const TYPE_TO_SCHEMA = {
   "e-layer-code": require("./schemas/e-layer-code.json"),
   "e-layer-type": require("./schemas/e-layer-type.json"),
   "e-panel-layer": require("./schemas/e-panel-layer.json"),
+  "e-snap-scope": require("./schemas/e-snap-scope.json"),
   "t-user": require("./schemas/t-user.json"),
   "t-doc-head": require("./schemas/t-doc-head.json"),
   "t-edit-head": require("./schemas/t-edit-head.json"),
@@ -328,6 +329,7 @@ const DOC_TYPE_MAP = {
   "reference_e-layer-code": "e-layer-code",  // ELayerCode
   "reference_e-layer-type": "e-layer-type",  // ELayerType
   "reference_e-panel-layer": "e-panel-layer",  // EPanelLayer
+  "reference_e-snap-scope": "e-snap-scope",  // ESnapScope
   "reference_t-doc-uuid": "t-doc-uuid",  // TDocUuid
   "reference_t-constant-doc-uuid": "t-constant-doc-uuid",  // TConstantDocUuid
   "reference_t-embedded-doc-uuid": "t-embedded-doc-uuid",  // TEmbeddedDocUuid
@@ -986,6 +988,8 @@ const TYPE_MAP = {
   "reference_e-show-status": "e-show-status",  // EShowStatus
   "REFERENCE_E-SLOT-OPTION": "e-slot-option",  // ESlotOption
   "reference_e-slot-option": "e-slot-option",  // ESlotOption
+  "REFERENCE_E-SNAP-SCOPE": "e-snap-scope",  // ESnapScope
+  "reference_e-snap-scope": "e-snap-scope",  // ESnapScope
   "REFERENCE_E-SPECIFICATION": "e-specification",  // ESpecification
   "reference_e-specification": "e-specification",  // ESpecification
   "REFERENCE_E-STROKE-STYLE": "e-stroke-style",  // EStrokeStyle

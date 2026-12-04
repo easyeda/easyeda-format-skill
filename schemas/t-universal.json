@@ -89,5 +89,5 @@
     "relevanceLocation",
     "multipartCrossLayer"
   ],
-  "description": "通用设置\r\n\r\n工程设置文档（CONFIG）里的**通用设置行**，一行一条（`type:\"UNIVERSAL\"`）：工程内的全局开关集合——\r\n工程库命名、原理图侧的网络名 / 导线多网络 / 网络标识跨层连接 / 跨页连接 / 总线生成网络类，\r\n以及「关联信息」的三个显示口径（`relevanceDisplayRow` / `relevanceBelongSchPage` / `relevanceLocation`）。\r\n\r\n工程内只有一条通用设置行，其 id 是**固定单例名** `UNIVERSAL`（属**固定单例 id**，见 `TSingletonElementId`）。\r\n\r\n末尾两个无电气标识相关的开关（`nonElectronicAddIntoBom` / `nonElectronicUpdatePcb`）是**可选**字段，\r\n盘上可能整键缺失，读取端不要按必填处理。"
+  "description": "通用设置\n\n工程设置文档（CONFIG）里的**通用设置行**，一行一条（`type:\"UNIVERSAL\"`）：工程内的全局开关集合——\n工程库命名、原理图侧的网络名 / 导线多网络 / 网络标识跨层连接 / 跨页连接 / 总线生成网络类，\n以及「关联信息」的三个显示口径（`relevanceDisplayRow` / `relevanceBelongSchPage` / `relevanceLocation`）。\n\n工程内只有一条通用设置行，其 id 是**固定单例名** `UNIVERSAL`（属**固定单例 id**，见 `TSingletonElementId`）。\n\n末尾两个无电气标识相关的开关（`nonElectronicAddIntoBom` / `nonElectronicUpdatePcb`）是**可选**字段，\n盘上可能整键缺失，读取端不要按必填处理。"
 }

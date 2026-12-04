@@ -25,5 +25,5 @@
     "stopValue",
     "increment"
   ],
-  "description": "仿真图页 - 仿真设置源数据\r\n\r\n注意：这是**内嵌结构**，不是数据流里的独立图元（随 `NG_SETTING` 的\r\n`dcSetting.dcSourceData1/2` 字段一起写盘），因此这里不声明 primitiveType 标签。"
+  "description": "仿真图页 - 仿真设置源数据\n\n注意：这是**内嵌结构**，不是数据流里的独立图元（随 `NG_SETTING` 的\n`dcSetting.dcSourceData1/2` 字段一起写盘），因此这里不声明 primitiveType 标签。"
 }

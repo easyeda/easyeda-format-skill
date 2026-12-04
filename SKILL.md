@@ -1,14 +1,14 @@
 ---
 name: easyeda-format-skill
 description: >-
-  Generate EasyEDA Pro format data for schematic/PCB/symbol/footprint.
+  Generate EasyEDA format data for schematic/PCB/symbol/footprint.
   Reads type definitions and JSON schemas, outputs to format/{type}_{timestamp}.txt.
   Trigger: "生成过孔的格式", "生成电阻元件的格式", "画导线的格式",
   "创建电容元件", "添加焊盘", "画圆形", "创建总线", "生成TBus的格式",
   "生成过孔", "创建矩形", "画多边形", "添加文字标注", "生成TSchText的格式",
   "生成TNetClass的格式", "生成EasyEDA格式", "生成嘉立创EDA格式",
   "generate via format", "create component", "draw wire", "add pad"
-when_to_use: 当需要生成任何嘉立创EDA/EasyEDA Pro 格式数据时使用。包括原理图元素（TSchLine、TSchPin、TSchComponent 等）、PCB 元素（TPcbVia、TPcbPad、TPcbLine、TPcbPoly 等）、面板元素（TPanelPoly、TPanelString 等）、规则元素（TRuleSelector、TRule、TRuleTemplate 等）、元数据（TMFont、TMBlob、TMBoard 等）及其他类型定义中的格式。
+when_to_use: 当需要生成任何嘉立创EDA/EasyEDA 格式数据时使用。包括原理图元素（TSchLine、TSchPin、TSchComponent 等）、PCB 元素（TPcbVia、TPcbPad、TPcbLine、TPcbPoly 等）、面板元素（TPanelPoly、TPanelString 等）、规则元素（TRuleSelector、TRule、TRuleTemplate 等）、元数据（TMFont、TMBlob、TMBoard 等）及其他类型定义中的格式。
 argument-hint: <type> [field-values]
 allowed-tools: Bash Read Write Edit Glob
 license: MIT
@@ -43,8 +43,11 @@ metadata:
 - [ ] 关联图元的坐标和参数已自动推断（未询问用户）
 - [ ] 已调用 `node validate.js` 验证所有生成的图元
 - [ ] 验证结果 `valid: true`
+- [ ] 若输出是**整份源码文件**（多行原子 / 多个 DOCHEAD 段；后缀不限）：已用独立校验器 `node validate-source.js <file> --json`（随本 skill 提供）跑通，且 `ok: true`
 - [ ] 已保存格式到文件
 - [ ] 返回完整格式 + 验证结果
+
+> **写 eprj3 源码文件时，单图元通过 `validate.js` 不等于整份文件通过**：原子之间还有引用（如 `lineGroup → WIRE/BUS`、`groupId → GROUP`、`PAD_NET → COMPONENT`）与成组约束。整份文件生成/修改后**必须**再用独立校验器 `node validate-source.js <file> --json`（随本 skill 提供，零依赖）跑一遍；`"ok": true` 才可交付（`--lenient` 可把必填字段缺失降为 warning，仅用于存量文件）。
 
 ---
 
@@ -268,8 +271,9 @@ CANVAS 是每个文档的第二行，定义画布的原点和配置信息。根�
    - 如果需要，同时生成关联图元（每行一个图元格式）
    - ⚠️ 关联图元的坐标和参数由 AI 自动推断，不要询问用户
 6. **验证格式**：
-   - 对每个生成的图元调用验证脚本校验
+   - 对每个生成的图元调用 `validate.js` 校验
    - 主图元和所有关联图元都必须通过验证
+   - **若输出是整份源码文件**（多行原子 / 多个 DOCHEAD 段）：再跑独立校验器 `node validate-source.js <file> --json`（随本 skill 提供，零依赖），要求 `ok: true`
 7. **存档**：
    - 验证通过后，保存所有格式到文件
    - 每行格式保存为一个文件，或多个格式保存为一个文件

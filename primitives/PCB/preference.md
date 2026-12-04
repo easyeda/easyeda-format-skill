@@ -25,6 +25,7 @@ id 是**固定单例名** `"PREFERENCE"`（这类**固定单例 id** 见 [TSingl
 | lastViaInnerDiameter | `number` | ✓ | - | 上次打孔内径（mil） |
 | lastViaDiameter | `number` | ✓ | - | 上次打孔外径（mil） |
 | snap | `boolean` | ✓ | - | 是否自动吸附 |
+| snapScope | [ESnapScope](../REFERENCE/e-snap-scope.md) |  | enum: ALL_LAYERS, CURRENT_LAYER | 取值范围：ALL_LAYERS（所有层：任意可见层上的对象都可作为吸附目标）、CURRENT_LAYER（仅当前激活层：只吸附当前激活层上的对象） |
 | routingMode | [ERoutingMode](../REFERENCE/e-routing-mode.md) | ✓ | - | 取值范围：NONE（无）、PUSH（推挤）、SURROUND（环绕）、OBSTRUCT（阻挡）、SURROUND&PUSH（环绕并推挤） |
 | routingCorner | [ERoutingConner](../REFERENCE/e-routing-conner.md) | ✓ | - | 取值范围：L45（线条 45 度）、L90（线条 90 度）、L（线条自由角度）、R45（圆弧 45 度）、R90（圆弧 90 度）、R（圆弧自由角度） |
 | removeLoop | `boolean` | ✓ | - | 布线是否自动移除回路 |
@@ -34,11 +35,11 @@ id 是**固定单例名** `"PREFERENCE"`（这类**固定单例 id** 见 [TSingl
 | preferenceConfig | `string` | ✓ | - | 层堆叠偏好来源 |
 | realTimeUpdateUnusedLayers | `boolean` | ✓ | - | 是否自动移除未使用焊盘 |
 | unusedPadRange | [EUnusedPadRange](../REFERENCE/e-unused-pad-range.md) | ✓ | - | 取值范围：ALL（所有）、PAD（仅焊盘）、VIA（仅过孔） |
-| pushVia | [EPushViaOptimization](../REFERENCE/e-push-via-optimization.md) | ✓ | - | 取值范围：OPTIMIZA_OPEN（开启）、OPTIMIZA_NONE（关闭） |
+| pushVia | [EPushViaOptimization](../REFERENCE/e-push-via-optimization.md) |  | - | 取值范围：OPTIMIZA_OPEN（开启）、OPTIMIZA_NONE（关闭） |
 | pathOptimization4BePushed | [EPathOptimization](../REFERENCE/e-path-optimization.md) | ✓ | - | 取值范围：NONE（无）、SINGLE（单段）、ALL（整段） |
-| currentPathOptimization4BePushed | [ECurrentPathOptimization](../REFERENCE/e-current-path-optimization.md) | ✓ | - | 取值范围：OPTIMIZA_STRONG（强优化）、OPTIMIZA_WEAK（弱优化）、OPTIMIZA_NONE（不优化） |
-| removeCircuitsContainingVias | `boolean` | ✓ | - | 移除有过孔的回路 |
-| removeAntenna | `boolean` | ✓ | - | 移除天线 |
+| currentPathOptimization4BePushed | [ECurrentPathOptimization](../REFERENCE/e-current-path-optimization.md) |  | - | 取值范围：OPTIMIZA_STRONG（强优化）、OPTIMIZA_WEAK（弱优化）、OPTIMIZA_NONE（不优化） |
+| removeCircuitsContainingVias | `boolean` |  | - | 移除有过孔的回路 |
+| removeAntenna | `boolean` |  | - | 移除天线 |
 
 ## JSON Schema
 
@@ -63,11 +64,8 @@ id 是**固定单例名** `"PREFERENCE"`（这类**固定单例 id** 见 [TSingl
 | required | ERROR | `preferenceConfig`: 必需字段 |
 | required | ERROR | `realTimeUpdateUnusedLayers`: 必需字段 |
 | required | ERROR | `unusedPadRange`: 必需字段 |
-| required | ERROR | `pushVia`: 必需字段 |
 | required | ERROR | `pathOptimization4BePushed`: 必需字段 |
-| required | ERROR | `currentPathOptimization4BePushed`: 必需字段 |
-| required | ERROR | `removeCircuitsContainingVias`: 必需字段 |
-| required | ERROR | `removeAntenna`: 必需字段 |
+| enum | ERROR | `snapScope`: 允许值: ALL_LAYERS, CURRENT_LAYER |
 | enum | ERROR | `routingMode`: 允许值: NONE, PUSH, SURROUND, OBSTRUCT, SURROUND&PUSH |
 | enum | ERROR | `routingCorner`: 允许值: L45, L90, L, R45, R90, R |
 | enum | ERROR | `unusedPadRange`: 允许值: ALL, PAD, VIA |

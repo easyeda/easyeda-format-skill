@@ -45,7 +45,7 @@ id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](..
 | spokeAngle | `number \| null` | ✓ | - | 热焊-发散角度（角度制，**逆时针为正**）：null 为遵循规则，其他数据定义同设计规则 |
 | unusedInnerLayers | `number[]` |  | - | 隐藏焊盘层（可选）：被隐藏焊盘的层数组 |
 | padLen | `number` | ✓ | - | 引脚长度：**单位 mil**（写盘 ×10，编码为 `toFix(pad.padLen * 10, 4)`） |
-| propagationDelay | `number` | ✓ | - | 传播延迟，3.3+ 新增：**单位 ps（皮秒）**。 表示信号经过本焊盘所引入的延迟，参与网络总延迟/等长分析。 默认 0 表示不额外贡献延迟。 |
+| propagationDelay | `number` |  | - | 传播延迟，3.3+ 新增：**单位 ps（皮秒）**。 表示信号经过本焊盘所引入的延迟，参与网络总延迟/等长分析。 默认 0 表示不额外贡献延迟。 |
 | attrsMap | `{ [key: string]: any }` |  | - | 自定义属性 |
 | refs | [TElementId](../REFERENCE/t-element-id.md)[] |  | - | **反向**关联的图元编号：记录的是「哪些图元引用了本焊盘」 （与 TPcbFill/TPcbShell*.refs 的「本图元引用了谁」方向相反） |
 
@@ -97,7 +97,6 @@ id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](..
 | required | ERROR | `spokeWidth`: 必需字段 |
 | required | ERROR | `spokeAngle`: 必需字段 |
 | required | ERROR | `padLen`: 必需字段 |
-| required | ERROR | `propagationDelay`: 必需字段 |
 | enum | ERROR | `padType`: 允许值: NORMAL, TEST, MARKER |
 | enum | ERROR | `connectMode`: 允许值: DIVERGENCE, DIRECT, NON_CONNECT, null |
 

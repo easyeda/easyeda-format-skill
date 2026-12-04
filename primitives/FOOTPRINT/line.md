@@ -15,6 +15,9 @@ PCB / 封装域里的**直线段**，一行一条（`type:"LINE"`）：由**两�
 ⚠️ 它只能是一条**直线**，表达不了弧：圆弧要用 [TPcbArc](./arc.md)，
 而要保留「连续的一条线」的概念则用 [TPcbPoly](./poly.md)。
 
+⚠️ **退化线段会被整条丢弃**：`startX/startY` 与 `endX/endY` 相距不足约 `0.1` mil（零长度线），
+或 `width ≤ 0` 时，读盘会**整条丢弃**该 `LINE`（不报错）。绘制时确保起终点不重合。
+
 id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](../REFERENCE/t-element-id.md)。
 
 ## 字段

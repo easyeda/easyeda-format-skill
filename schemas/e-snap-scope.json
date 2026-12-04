@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "ALL_LAYERS",
+    "CURRENT_LAYER"
+  ],
+  "enumDescriptions": {
+    "ALL_LAYERS": "所有层：任意可见层上的对象都可作为吸附目标",
+    "CURRENT_LAYER": "仅当前激活层：只吸附当前激活层上的对象"
+  },
+  "description": "吸附范围\n\nPCB / 封装画布的「对象吸附范围」，被 `TPreference` 的 `snapScope` 字段使用 ——\n决定鼠标吸附时**在哪些层上找吸附目标**。\n\n⚠️ **盘上写的就是成员值本身**（`\"ALL_LAYERS\"` / `\"CURRENT_LAYER\"`），**不是数字编号** ——\n生成数据时别写成 `\"0\"` / `\"1\"`。"
+}

@@ -2,17 +2,9 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "type": "object",
   "properties": {
-    "partId": {
-      "description": "所属部件编号（**可选**，真机存在整键缺失的 COMPONENT）：\r\n**符号页**上表示自身归属于哪个部件，**图页**的元件则指向它**关联的符号文档**里的部件。\r\n取值即目标 `PART` 行的 `id`（`PART` 行只存在于 SYMBOL 文档，见 `TPart`）。",
-      "type": "string"
-    },
     "groupId": {
-      "description": "分组编号；**两种「未成组」形态都表示未成组**：\r\n- **3.0 写盘时该键根本不存在**：写入端取 `model.combination?.id`，未成组即 `undefined`，\r\n  经 `JSON.stringify` 后整键被丢弃，消费方须**按可选键处理**；\r\n- **`\"\"` 只出现在 2.0 迁移数据里**（2.0 → 3.0 转换腿原样带着它）。",
+      "description": "分组编号；**两种「未成组」形态都表示未成组**：\n- **3.0 写盘时该键根本不存在**：写入端取 `model.combination?.id`，未成组即 `undefined`，\n  经 `JSON.stringify` 后整键被丢弃，消费方须**按可选键处理**；\n- **`\"\"` 只出现在 2.0 迁移数据里**（2.0 → 3.0 转换腿原样带着它）。\n\n⇒ 类型上标为**可选**（`groupId?:`），与写盘端「未成组不产出该键」一致。",
       "type": "string"
-    },
-    "locked": {
-      "description": "是否锁定。\r\n\r\n⚠️ **原理图侧目前只是数据字段**：pro-sch 里没有任何按它拦截拖拽 / 删除 / 改大小 /\r\n改形状的实现（连「锁定 / 解锁」命令本身都是空实现，只 publish 属性面板刷新）。\r\n那四条行为特征只在 **PCB / 面板**侧落实。生成数据时照常写入本字段，\r\n但**不要指望原理图端会因为它而禁止操作**。",
-      "type": "boolean"
     },
     "zIndex": {
       "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）",
@@ -21,13 +13,21 @@
         "null"
       ]
     },
+    "partId": {
+      "description": "所属部件编号（**可选**，真机存在整键缺失的 COMPONENT）：\n**符号页**上表示自身归属于哪个部件，**图页**的元件则指向它**关联的符号文档**里的部件。\n取值即目标 `PART` 行的 `id`（`PART` 行只存在于 SYMBOL 文档，见 `TPart`）。",
+      "type": "string"
+    },
     "yAxisDirection": {
-      "description": "Y 轴方向标记：**仅 eprj3 本地文件格式会带**，读盘时被剥离。\r\n\r\n取值：`up` = **笛卡尔坐标系（Y 向上）**，本行坐标已按它写出（本地文件固定用它），`down` = **屏幕坐标系（Y 向下）**（编辑器内部与云端的常态）\r\n——**字段缺失等价于它**，两者是同一件事；两套坐标系下同一个形状的 y **互为相反数**。完整语义见 `TYAxisDirection`。\r\n\r\n⚠️ 本基类被多个图元继承，**各自被翻转的字段不同**——完整对照表见 `TYAxisDirection`。\r\n本基类直接覆盖的：`ATTR`/`TEXT`/`PIN`/`COMPONENT` 翻 `y`；`OBJ`/`TABLE` 翻 `startY`；\r\n`ARC` 翻 `startY`/`referY`/`endY`；`CIRCLE`/`ELLIPSE` 翻 `centerY` + 内嵌 `text.y`；\r\n`RECT` 翻 `dotY1`/`dotY2` + `text.y`；`MASK_REGION` 翻 `dotY1`/`dotY2`；`POLY` 翻\r\n`points` 各项的 `y`；`BEZIER` 翻 `controls` 的奇数下标。\r\n`rotation` / `isMirror` / `zIndex` 与所有幅值字段**不翻**。",
+      "description": "Y 轴方向标记：**仅 eprj3 本地文件格式会带**，读盘时被剥离。\n\n取值：`up` = **笛卡尔坐标系（Y 向上）**，本行坐标已按它写出（本地文件固定用它），`down` = **屏幕坐标系（Y 向下）**（编辑器内部与云端的常态）\n——**字段缺失等价于它**，两者是同一件事；两套坐标系下同一个形状的 y **互为相反数**。完整语义见 `TYAxisDirection`。\n\n⚠️ 本基类被多个图元继承，**各自被翻转的字段不同**——完整对照表见 `TYAxisDirection`。\n本基类直接覆盖的：`ATTR`/`TEXT`/`PIN`/`COMPONENT` 翻 `y`；`OBJ`/`TABLE` 翻 `startY`；\n`ARC` 翻 `startY`/`referY`/`endY`；`CIRCLE`/`ELLIPSE` 翻 `centerY` + 内嵌 `text.y`；\n`RECT` 翻 `dotY1`/`dotY2` + `text.y`；`MASK_REGION` 翻 `dotY1`/`dotY2`；`POLY` 翻\n`points` 各项的 `y`；`BEZIER` 翻 `controls` 的奇数下标。\n`rotation` / `isMirror` / `zIndex` 与所有幅值字段**不翻**。",
       "type": "string",
       "enum": [
         "up",
         "down"
       ]
+    },
+    "locked": {
+      "description": "是否锁定。存量真实导出里该键系统性缺失，故本类型标为可选（其余字段口径同 `TSchBase.locked`）。",
+      "type": "boolean"
     },
     "fileName": {
       "description": "文件名",
@@ -42,12 +42,12 @@
       "type": "number"
     },
     "width": {
-      "description": "宽\r\n单位：**0.01 inch**",
+      "description": "宽\n单位：**0.01 inch**",
       "type": "number",
       "minimum": 0
     },
     "height": {
-      "description": "高\r\n单位：**0.01 inch**",
+      "description": "高\n单位：**0.01 inch**",
       "type": "number",
       "minimum": 0
     },
@@ -68,8 +68,6 @@
     }
   },
   "required": [
-    "groupId",
-    "locked",
     "zIndex",
     "fileName",
     "startX",
@@ -80,5 +78,5 @@
     "isMirror",
     "content"
   ],
-  "description": "原理图二进制内嵌对象\r\n\r\n**内嵌在画布上的图片 / 附件**，一行一条（`type:\"OBJ\"`）：由 `fileName`、左上角 `startX` / `startY`、\r\n`width` / `height`、旋转与镜像定位，`content` 存二进制数据本体或指向它的引用。\r\n\r\n`content` 按前缀分两种口径：`data:<mediatype>;base64,...` 是**内联**（Data URL 形态）；\r\n`blob:<hash>` 是**引用**——二进制本体**不在这行里**，而在**全工程共用**的 BLOB 文档中，\r\n那份文档的 id 就是这个 hash。⚠️ 引用模式下少了 BLOB 文档，本行就只剩一个悬空引用。\r\n\r\n本行的 `id` 由编辑器生成（随机 16 位小写十六进制），图元 id 的几类形态与判别见 `TElementId`。"
+  "description": "原理图二进制内嵌对象\n\n**内嵌在画布上的图片 / 附件**，一行一条（`type:\"OBJ\"`）：由 `fileName`、左上角 `startX` / `startY`、\n`width` / `height`、旋转与镜像定位，`content` 存二进制数据本体或指向它的引用。\n\n`content` 按前缀分两种口径：`data:<mediatype>;base64,...` 是**内联**（Data URL 形态）；\n`blob:<hash>` 是**引用**——二进制本体**不在这行里**，而在**全工程共用**的 BLOB 文档中，\n那份文档的 id 就是这个 hash。⚠️ 引用模式下少了 BLOB 文档，本行就只剩一个悬空引用。\n\n⚠️ **`content` 必须存在**：解码时会对 `content` 调 `startsWith`，缺字段会抛错并**中断同一批剩余图元的加载**；\n另外 `width` / `height` 必须**有限且 `≥ 0`**（负值或非有限会被整条丢弃）。\n\n本行的 `id` 由编辑器生成（随机 16 位小写十六进制），图元 id 的几类形态与判别见 `TElementId`。"
 }

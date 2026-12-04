@@ -8,3 +8,6 @@ format/
 .DS_Store
 Thumbs.db
 *.log
+
+# 临时文件
+tmp/

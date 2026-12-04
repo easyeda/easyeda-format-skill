@@ -51,6 +51,7 @@
     "ESettingType",
     "EShowStatus",
     "ESlotOption",
+    "ESnapScope",
     "ESpecification",
     "EStrokeStyle",
     "ETHoleType",
@@ -201,5 +202,1632 @@
     "TWCSetting",
     "TWire",
     "TYAxisDirection"
+  ],
+  "entries": [
+    {
+      "name": "E3DShellOutlineType",
+      "file": "e3d-shell-outline-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "E3DShellPushCoverDir",
+      "file": "e3d-shell-push-cover-dir",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EAlign",
+      "file": "e-align",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EArcType",
+      "file": "e-arc-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EAutoRoutingCorner",
+      "file": "e-auto-routing-corner",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EAutoRoutingPriority",
+      "file": "e-auto-routing-priority",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EAutoRoutingViaQuantity",
+      "file": "e-auto-routing-via-quantity",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EBothEndShape",
+      "file": "e-both-end-shape",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ECurrentPathOptimization",
+      "file": "e-current-path-optimization",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EDimensionType",
+      "file": "e-dimension-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EEntityBelong",
+      "file": "e-entity-belong",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EEntityType",
+      "file": "e-entity-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EFpcMaterial",
+      "file": "e-fpc-material",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EGridType",
+      "file": "e-grid-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EHAlign",
+      "file": "eh-align",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EHeaderType",
+      "file": "e-header-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ELayerBrightness",
+      "file": "e-layer-brightness",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ELayerCode",
+      "file": "e-layer-code",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ELayerType",
+      "file": "e-layer-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPadConnect",
+      "file": "e-pad-connect",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPadFuncType",
+      "file": "e-pad-func-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPadShapeType",
+      "file": "e-pad-shape-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPanelDataType",
+      "file": "e-panel-data-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPanelLayer",
+      "file": "e-panel-layer",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPanelTransScope",
+      "file": "e-panel-trans-scope",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPanelizeVersion",
+      "file": "e-panelize-version",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPathOptimization",
+      "file": "e-path-optimization",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPcbDataType",
+      "file": "e-pcb-data-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPcbFillStyle",
+      "file": "e-pcb-fill-style",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPinShape",
+      "file": "e-pin-shape",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPolyType",
+      "file": "e-poly-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPrimitiveViewMode",
+      "file": "e-primitive-view-mode",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EProhibitType",
+      "file": "e-prohibit-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EPushViaOptimization",
+      "file": "e-push-via-optimization",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ERegionType",
+      "file": "e-region-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ERelevanceBelongSchPage",
+      "file": "e-relevance-belong-sch-page",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ERelevanceDisplayRowType",
+      "file": "e-relevance-display-row-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ERelevanceLocation",
+      "file": "e-relevance-location",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ERoutingConner",
+      "file": "e-routing-conner",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ERoutingMode",
+      "file": "e-routing-mode",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ERuleStatus",
+      "file": "e-rule-status",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ERuleType",
+      "file": "e-rule-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ESchDataType",
+      "file": "e-sch-data-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ESchFillStyle",
+      "file": "e-sch-fill-style",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ESchematicType",
+      "file": "e-schematic-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ESettingType",
+      "file": "e-setting-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EShowStatus",
+      "file": "e-show-status",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ESlotOption",
+      "file": "e-slot-option",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ESnapScope",
+      "file": "e-snap-scope",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ESpecification",
+      "file": "e-specification",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EStrokeStyle",
+      "file": "e-stroke-style",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ETHoleType",
+      "file": "et-hole-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "ETrackConnect",
+      "file": "e-track-connect",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EUnitName",
+      "file": "e-unit-name",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EUnusedPadRange",
+      "file": "e-unused-pad-range",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EVAlign",
+      "file": "ev-align",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "EViaType",
+      "file": "e-via-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "FontStyleBase",
+      "file": "font-style-base",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TAcAnalysisType",
+      "file": "t-ac-analysis-type",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TActiveLayer",
+      "file": "t-active-layer",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "ACTIVE_LAYER"
+    },
+    {
+      "name": "TAuxLine",
+      "file": "t-aux-line",
+      "docTypes": [
+        "PANEL",
+        "PANEL_LIB"
+      ],
+      "primitiveType": "AUXLINE"
+    },
+    {
+      "name": "TBaseXNetsGroup",
+      "file": "t-base-x-nets-group",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "X_NET_GROUP"
+    },
+    {
+      "name": "TBus",
+      "file": "t-bus",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "BUS"
+    },
+    {
+      "name": "TCanvas",
+      "file": "t-canvas",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "CANVAS"
+    },
+    {
+      "name": "TCompatMode",
+      "file": "t-compat-mode",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TCompositeElementId",
+      "file": "t-composite-element-id",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TConstantDocUuid",
+      "file": "t-constant-doc-uuid",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TCurrentSetting",
+      "file": "t-current-setting",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TD3Attribute",
+      "file": "td3attribute",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "D3_ATTRIBUTE"
+    },
+    {
+      "name": "TDCSourceData",
+      "file": "tdc-source-data",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TDifferentialPairWire",
+      "file": "t-differential-pair-wire",
+      "docTypes": [
+        "SCH",
+        "SIMULATION_SCH"
+      ],
+      "primitiveType": "DIFFERENTIAL_PAIR"
+    },
+    {
+      "name": "TDocHead",
+      "file": "t-doc-head",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TDocUuid",
+      "file": "t-doc-uuid",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TDot",
+      "file": "t-dot",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TEQLenGrp",
+      "file": "teq-len-grp",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "EQLEN_GRP"
+    },
+    {
+      "name": "TEQLenNetGrpWire",
+      "file": "teq-len-net-grp-wire",
+      "docTypes": [
+        "SCH",
+        "SIMULATION_SCH"
+      ],
+      "primitiveType": "EQL_NET_GRP"
+    },
+    {
+      "name": "TEditHead",
+      "file": "t-edit-head",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TElementId",
+      "file": "t-element-id",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TEmbeddedDocUuid",
+      "file": "t-embedded-doc-uuid",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TExpectedPhase",
+      "file": "t-expected-phase",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TExpectedRange",
+      "file": "t-expected-range",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TFontStyle",
+      "file": "t-font-style",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TFootprintNetWire",
+      "file": "t-footprint-net-wire",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "FOOTPRINT_NET"
+    },
+    {
+      "name": "TGroupDataDocUuid",
+      "file": "t-group-data-doc-uuid",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "THoleDef",
+      "file": "t-hole-def",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TInstanceDocUuid",
+      "file": "t-instance-doc-uuid",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TKeyedElementId",
+      "file": "t-keyed-element-id",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TLayerFill",
+      "file": "t-layer-fill",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "LAYER_FILL"
+    },
+    {
+      "name": "TLayerPhys",
+      "file": "t-layer-phys",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "LAYER_PHYS"
+    },
+    {
+      "name": "TLayerWire",
+      "file": "t-layer-wire",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "LAYER"
+    },
+    {
+      "name": "TLineStyle",
+      "file": "t-line-style",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TLocalElementId",
+      "file": "t-local-element-id",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TMBlob",
+      "file": "tm-blob",
+      "docTypes": [
+        "BLOB"
+      ],
+      "primitiveType": "BLOB"
+    },
+    {
+      "name": "TMBoard",
+      "file": "tm-board",
+      "docTypes": [
+        "BOARD"
+      ],
+      "primitiveType": "META"
+    },
+    {
+      "name": "TMCSetting",
+      "file": "tmc-setting",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TMComponent",
+      "file": "tm-component",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TMConfig",
+      "file": "tm-config",
+      "docTypes": [
+        "CONFIG"
+      ],
+      "primitiveType": "META"
+    },
+    {
+      "name": "TMDevice",
+      "file": "tm-device",
+      "docTypes": [
+        "DEVICE"
+      ],
+      "primitiveType": "META"
+    },
+    {
+      "name": "TMDocument",
+      "file": "tm-document",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TMFont",
+      "file": "tm-font",
+      "docTypes": [
+        "FONT"
+      ],
+      "primitiveType": "FONT"
+    },
+    {
+      "name": "TMFootprint",
+      "file": "tm-footprint",
+      "docTypes": [
+        "FOOTPRINT"
+      ],
+      "primitiveType": "META"
+    },
+    {
+      "name": "TMPanel",
+      "file": "tm-panel",
+      "docTypes": [
+        "PANEL"
+      ],
+      "primitiveType": "META"
+    },
+    {
+      "name": "TMPanelLib",
+      "file": "tm-panel-lib",
+      "docTypes": [
+        "PANEL_LIB"
+      ],
+      "primitiveType": "META"
+    },
+    {
+      "name": "TMPcb",
+      "file": "tm-pcb",
+      "docTypes": [
+        "PCB"
+      ],
+      "primitiveType": "META"
+    },
+    {
+      "name": "TMPcbComponent",
+      "file": "tm-pcb-component",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "COMPONENT"
+    },
+    {
+      "name": "TMSchComponent",
+      "file": "tm-sch-component",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "COMPONENT"
+    },
+    {
+      "name": "TMSchematic",
+      "file": "tm-schematic",
+      "docTypes": [
+        "SCH"
+      ],
+      "primitiveType": "META"
+    },
+    {
+      "name": "TMSheet",
+      "file": "tm-sheet",
+      "docTypes": [
+        "SCH_PAGE"
+      ],
+      "primitiveType": "META"
+    },
+    {
+      "name": "TMSimSchematic",
+      "file": "tm-sim-schematic",
+      "docTypes": [
+        "SIMULATION_SCH"
+      ],
+      "primitiveType": "META"
+    },
+    {
+      "name": "TMSimulation",
+      "file": "tm-simulation",
+      "docTypes": [
+        "SIMULATION"
+      ],
+      "primitiveType": "META"
+    },
+    {
+      "name": "TMSymbol",
+      "file": "tm-symbol",
+      "docTypes": [
+        "SYMBOL"
+      ],
+      "primitiveType": "META"
+    },
+    {
+      "name": "TNGSetting",
+      "file": "tng-setting",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "NG_SETTING"
+    },
+    {
+      "name": "TNet",
+      "file": "t-net",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "NET"
+    },
+    {
+      "name": "TNetClassWire",
+      "file": "t-net-class-wire",
+      "docTypes": [
+        "SCH",
+        "SIMULATION_SCH"
+      ],
+      "primitiveType": "NET_CLASS"
+    },
+    {
+      "name": "TPadDef",
+      "file": "t-pad-def",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPadNetWire",
+      "file": "t-pad-net-wire",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "PAD_NET"
+    },
+    {
+      "name": "TPanelBase",
+      "file": "t-panel-base",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPanelCanvas",
+      "file": "t-panel-canvas",
+      "docTypes": [
+        "PANEL",
+        "PANEL_LIB"
+      ],
+      "primitiveType": "CANVAS"
+    },
+    {
+      "name": "TPanelComplexPolygon",
+      "file": "t-panel-complex-polygon",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPanelDimension",
+      "file": "t-panel-dimension",
+      "docTypes": [
+        "PANEL",
+        "PANEL_LIB"
+      ],
+      "primitiveType": "DIMENSION"
+    },
+    {
+      "name": "TPanelGroup",
+      "file": "t-panel-group",
+      "docTypes": [
+        "PANEL",
+        "PANEL_LIB"
+      ],
+      "primitiveType": "GROUP"
+    },
+    {
+      "name": "TPanelPoly",
+      "file": "t-panel-poly",
+      "docTypes": [
+        "PANEL",
+        "PANEL_LIB"
+      ],
+      "primitiveType": "POLY"
+    },
+    {
+      "name": "TPanelSinglePolygon",
+      "file": "t-panel-single-polygon",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPanelString",
+      "file": "t-panel-string",
+      "docTypes": [
+        "PANEL",
+        "PANEL_LIB"
+      ],
+      "primitiveType": "STRING"
+    },
+    {
+      "name": "TPanelize",
+      "file": "t-panelize",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "PANELIZE"
+    },
+    {
+      "name": "TPanelizeSide",
+      "file": "t-panelize-side",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "PANELIZE_SIDE"
+    },
+    {
+      "name": "TPanelizeStamp",
+      "file": "t-panelize-stamp",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "PANELIZE_STAMP"
+    },
+    {
+      "name": "TPart",
+      "file": "t-part",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "PART"
+    },
+    {
+      "name": "TPartId",
+      "file": "t-part-id",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPartition",
+      "file": "t-partition",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "PARTITION"
+    },
+    {
+      "name": "TPcbArc",
+      "file": "t-pcb-arc",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "ARC"
+    },
+    {
+      "name": "TPcbAttr",
+      "file": "t-pcb-attr",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "ATTR"
+    },
+    {
+      "name": "TPcbBase",
+      "file": "t-pcb-base",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPcbBoard",
+      "file": "t-pcb-board",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "BOARD"
+    },
+    {
+      "name": "TPcbBoss",
+      "file": "t-pcb-boss",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "BOSS"
+    },
+    {
+      "name": "TPcbComplexPolygon",
+      "file": "t-pcb-complex-polygon",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPcbCrease",
+      "file": "t-pcb-crease",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "CREASE"
+    },
+    {
+      "name": "TPcbDimension",
+      "file": "t-pcb-dimension",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "DIMENSION"
+    },
+    {
+      "name": "TPcbFill",
+      "file": "t-pcb-fill",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "FILL"
+    },
+    {
+      "name": "TPcbFpcFill",
+      "file": "t-pcb-fpc-fill",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "FPC_FILL"
+    },
+    {
+      "name": "TPcbGroup",
+      "file": "t-pcb-group",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "GROUP"
+    },
+    {
+      "name": "TPcbImage",
+      "file": "t-pcb-image",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "IMAGE"
+    },
+    {
+      "name": "TPcbLine",
+      "file": "t-pcb-line",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "LINE"
+    },
+    {
+      "name": "TPcbObj",
+      "file": "t-pcb-obj",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "OBJ"
+    },
+    {
+      "name": "TPcbPad",
+      "file": "t-pcb-pad",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "PAD"
+    },
+    {
+      "name": "TPcbPoly",
+      "file": "t-pcb-poly",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "POLY"
+    },
+    {
+      "name": "TPcbPour",
+      "file": "t-pcb-pour",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "POUR"
+    },
+    {
+      "name": "TPcbPoured",
+      "file": "t-pcb-poured",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "POURED"
+    },
+    {
+      "name": "TPcbRegion",
+      "file": "t-pcb-region",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "REGION"
+    },
+    {
+      "name": "TPcbShell",
+      "file": "t-pcb-shell",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "SHELL"
+    },
+    {
+      "name": "TPcbShellCut",
+      "file": "t-pcb-shell-cut",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "SHELLCUT"
+    },
+    {
+      "name": "TPcbShellEntity",
+      "file": "t-pcb-shell-entity",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "SHELL_ENTITY"
+    },
+    {
+      "name": "TPcbSinglePolygon",
+      "file": "t-pcb-single-polygon",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPcbString",
+      "file": "t-pcb-string",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "STRING"
+    },
+    {
+      "name": "TPcbTeardrop",
+      "file": "t-pcb-teardrop",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "TEARDROP"
+    },
+    {
+      "name": "TPcbVia",
+      "file": "t-pcb-via",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "VIA"
+    },
+    {
+      "name": "TPcbXNetNode",
+      "file": "t-pcb-x-net-node",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPcbXNets",
+      "file": "t-pcb-x-nets",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "X_NET"
+    },
+    {
+      "name": "TPcbXNetsGroup",
+      "file": "t-pcb-x-nets-group",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPourDef",
+      "file": "t-pour-def",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPourFill",
+      "file": "t-pour-fill",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPourType",
+      "file": "t-pour-type",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TPreference",
+      "file": "t-preference",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "PREFERENCE"
+    },
+    {
+      "name": "TPrimitive",
+      "file": "t-primitive",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "PRIMITIVE"
+    },
+    {
+      "name": "TRuleContext",
+      "file": "t-rule-context",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TRuleSelectorWire",
+      "file": "t-rule-selector-wire",
+      "docTypes": [
+        "PCB",
+        "SCH"
+      ],
+      "primitiveType": "RULE_SELECTOR"
+    },
+    {
+      "name": "TRuleTemplate",
+      "file": "t-rule-template",
+      "docTypes": [
+        "PCB",
+        "SCH"
+      ],
+      "primitiveType": "RULE_TEMPLATE"
+    },
+    {
+      "name": "TRuleWire",
+      "file": "t-rule-wire",
+      "docTypes": [
+        "PCB",
+        "SCH"
+      ],
+      "primitiveType": "RULE"
+    },
+    {
+      "name": "TSchArc",
+      "file": "t-sch-arc",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "ARC"
+    },
+    {
+      "name": "TSchAttr",
+      "file": "t-sch-attr",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "ATTR"
+    },
+    {
+      "name": "TSchBase",
+      "file": "t-sch-base",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TSchBezier",
+      "file": "t-sch-bezier",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "BEZIER"
+    },
+    {
+      "name": "TSchBusEntry",
+      "file": "t-sch-bus-entry",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TSchCanvas",
+      "file": "t-sch-canvas",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "CANVAS"
+    },
+    {
+      "name": "TSchCircle",
+      "file": "t-sch-circle",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "CIRCLE"
+    },
+    {
+      "name": "TSchEllipse",
+      "file": "t-sch-ellipse",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "ELLIPSE"
+    },
+    {
+      "name": "TSchGroup",
+      "file": "t-sch-group",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "GROUP"
+    },
+    {
+      "name": "TSchLine",
+      "file": "t-sch-line",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "LINE"
+    },
+    {
+      "name": "TSchMaskRegion",
+      "file": "t-sch-mask-region",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "MASK_REGION"
+    },
+    {
+      "name": "TSchObj",
+      "file": "t-sch-obj",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "OBJ"
+    },
+    {
+      "name": "TSchPin",
+      "file": "t-sch-pin",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "PIN"
+    },
+    {
+      "name": "TSchPoly",
+      "file": "t-sch-poly",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "POLY"
+    },
+    {
+      "name": "TSchRect",
+      "file": "t-sch-rect",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "RECT"
+    },
+    {
+      "name": "TSchTable",
+      "file": "t-sch-table",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "TABLE"
+    },
+    {
+      "name": "TSchText",
+      "file": "t-sch-text",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "TEXT"
+    },
+    {
+      "name": "TSilkOpts",
+      "file": "t-silk-opts",
+      "docTypes": [
+        "PCB",
+        "FOOTPRINT"
+      ],
+      "primitiveType": "SILK_OPTS"
+    },
+    {
+      "name": "TSingletonElementId",
+      "file": "t-singleton-element-id",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TStatisticalBaseAnalysis",
+      "file": "t-statistical-base-analysis",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TTableCell",
+      "file": "t-table-cell",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    },
+    {
+      "name": "TTableFontStyle",
+      "file": "t-table-font-style",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TToleranceDistribution",
+      "file": "t-tolerance-distribution",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TToleranceItem",
+      "file": "t-tolerance-item",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TToleranceType",
+      "file": "t-tolerance-type",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TTrnCtrl",
+      "file": "t-trn-ctrl",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TUniversal",
+      "file": "t-universal",
+      "docTypes": [
+        "CONFIG"
+      ],
+      "primitiveType": "UNIVERSAL"
+    },
+    {
+      "name": "TUser",
+      "file": "t-user",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TWCSetting",
+      "file": "twc-setting",
+      "docTypes": [],
+      "primitiveType": ""
+    },
+    {
+      "name": "TWire",
+      "file": "t-wire",
+      "docTypes": [
+        "SCH_PAGE",
+        "SYMBOL",
+        "SIMULATION"
+      ],
+      "primitiveType": "WIRE"
+    },
+    {
+      "name": "TYAxisDirection",
+      "file": "ty-axis-direction",
+      "docTypes": [
+        "REFERENCE"
+      ],
+      "primitiveType": ""
+    }
   ]
 }

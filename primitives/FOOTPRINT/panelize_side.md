@@ -23,7 +23,7 @@
 | positionHoleDiameter | `number` | ✓ | - | 定位孔直径（0 表示无定位孔）（mil） |
 | markDiameter | `number` | ✓ | - | Mark 点直径（0 表示不启用 Mark 点）（mil） |
 | markExpansion | `number` | ✓ | - | Mark 点阻焊扩展 |
-| borderRadius | `number \| undefined` | ✓ | - | 工艺边圆角半径（mil） |
+| borderRadius | `number \| undefined` |  | - | 工艺边圆角半径（mil） |
 
 ## JSON Schema
 
@@ -38,7 +38,6 @@
 | required | ERROR | `positionHoleDiameter`: 必需字段 |
 | required | ERROR | `markDiameter`: 必需字段 |
 | required | ERROR | `markExpansion`: 必需字段 |
-| required | ERROR | `borderRadius`: 必需字段 |
 
 ## 关联图元
 

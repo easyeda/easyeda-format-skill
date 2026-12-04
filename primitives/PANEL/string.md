@@ -34,8 +34,8 @@
 | fontFamily | `string` | ✓ | - | 字体名称 |
 | fontSize | `number` | ✓ | min: 0 | 字号 单位：**0.01 inch** |
 | fontWeight | `number` | ✓ | - | 字体粗细：以数字表达的布尔值（0 常规 / 1 加粗），解析时按真假处理 |
-| italic | `boolean` | ✓ | - | 是否斜体 |
-| underline | `boolean` | ✓ | - | 是否下划线 |
+| italic | `boolean` |  | - | 是否斜体 |
+| underline | `boolean` |  | - | 是否下划线 |
 | strikeout | `boolean` | ✓ | - | 是否删除线 注：当前未启用——3.0 编辑器写盘恒为 false，解析端虽然会取到该值但不并入文本数据 |
 | align | [EAlign](../REFERENCE/e-align.md) | ✓ | - | 取值范围：LEFT_BOTTOM（左底）、CENTER_BOTTOM（中底）、RIGHT_BOTTOM（右底）、LEFT_MIDDLE（左中）、CENTER_MIDDLE（中中）、RIGHT_MIDDLE（右中）、LEFT_TOP（左顶）、CENTER_TOP（中顶）、RIGHT_TOP（右顶） |
 | strokeColor | `string` | ✓ | pattern: ^(#[0-9A-Fa-f]{6})\|(rgb\(\d{1,3},\d{1,3},\d{1,3}\))\|(cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\))\|$ | 颜色 |
@@ -68,8 +68,6 @@
 | required | ERROR | `fontFamily`: 必需字段 |
 | required | ERROR | `fontSize`: 必需字段 |
 | required | ERROR | `fontWeight`: 必需字段 |
-| required | ERROR | `italic`: 必需字段 |
-| required | ERROR | `underline`: 必需字段 |
 | required | ERROR | `strikeout`: 必需字段 |
 | required | ERROR | `align`: 必需字段 |
 | required | ERROR | `strokeColor`: 必需字段 |

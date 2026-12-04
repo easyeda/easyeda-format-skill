@@ -36,7 +36,7 @@
       "type": "object",
       "properties": {
         "strokeColor": {
-          "description": "描边颜色：`\"#RRGGBB\"` 十六进制色值；**null 表示采用主题默认色**\r\n\r\n注：本文件各示例中的该字段**一律为 null**，非空色的具体串格式未在示例中出现；\r\n可参照同文件 `TSchPin.color` 的 `@pattern ^$|^#[0-9A-Fa-f]{6}$`。",
+          "description": "描边颜色：`\"#RRGGBB\"` 十六进制色值；**null 表示采用主题默认色**\n\n注：本文件各示例中的该字段**一律为 null**，非空色的具体串格式未在示例中出现；\n可参照同文件 `TSchPin.color` 的 `@pattern ^$|^#[0-9A-Fa-f]{6}$`。",
           "type": [
             "string",
             "null"
@@ -64,14 +64,14 @@
           "default": null
         },
         "fillColor": {
-          "description": "填充颜色：`\"#RRGGBB\"` 十六进制色值；`\"\"` 表示不填充（填充会自动闭合起始点与结束点）；\r\nnull 表示采用主题默认",
+          "description": "填充颜色：`\"#RRGGBB\"` 十六进制色值；`\"\"` 表示不填充（填充会自动闭合起始点与结束点）；\nnull 表示采用主题默认",
           "type": [
             "string",
             "null"
           ]
         },
         "strokeWidth": {
-          "description": "宽度：null 表示采用主题默认线宽\r\n单位：**0.01 inch**",
+          "description": "宽度：null 表示采用主题默认线宽\n单位：**0.01 inch**",
           "type": [
             "number",
             "null"
@@ -121,7 +121,7 @@
       "type": "object",
       "properties": {
         "strokeColor": {
-          "description": "描边颜色：`\"#RRGGBB\"` 十六进制色值；**null 表示采用主题默认色**\r\n\r\n注：本文件各示例中的该字段**一律为 null**，非空色的具体串格式未在示例中出现；\r\n可参照同文件 `TSchPin.color` 的 `@pattern ^$|^#[0-9A-Fa-f]{6}$`。",
+          "description": "描边颜色：`\"#RRGGBB\"` 十六进制色值；**null 表示采用主题默认色**\n\n注：本文件各示例中的该字段**一律为 null**，非空色的具体串格式未在示例中出现；\n可参照同文件 `TSchPin.color` 的 `@pattern ^$|^#[0-9A-Fa-f]{6}$`。",
           "type": [
             "string",
             "null"
@@ -149,14 +149,14 @@
           "default": null
         },
         "fillColor": {
-          "description": "填充颜色：`\"#RRGGBB\"` 十六进制色值；`\"\"` 表示不填充（填充会自动闭合起始点与结束点）；\r\nnull 表示采用主题默认",
+          "description": "填充颜色：`\"#RRGGBB\"` 十六进制色值；`\"\"` 表示不填充（填充会自动闭合起始点与结束点）；\nnull 表示采用主题默认",
           "type": [
             "string",
             "null"
           ]
         },
         "strokeWidth": {
-          "description": "宽度：null 表示采用主题默认线宽\r\n单位：**0.01 inch**",
+          "description": "宽度：null 表示采用主题默认线宽\n单位：**0.01 inch**",
           "type": [
             "number",
             "null"
@@ -206,7 +206,7 @@
       "type": "object",
       "properties": {
         "strokeColor": {
-          "description": "描边颜色：`\"#RRGGBB\"` 十六进制色值；**null 表示采用主题默认色**\r\n\r\n注：本文件各示例中的该字段**一律为 null**，非空色的具体串格式未在示例中出现；\r\n可参照同文件 `TSchPin.color` 的 `@pattern ^$|^#[0-9A-Fa-f]{6}$`。",
+          "description": "描边颜色：`\"#RRGGBB\"` 十六进制色值；**null 表示采用主题默认色**\n\n注：本文件各示例中的该字段**一律为 null**，非空色的具体串格式未在示例中出现；\n可参照同文件 `TSchPin.color` 的 `@pattern ^$|^#[0-9A-Fa-f]{6}$`。",
           "type": [
             "string",
             "null"
@@ -234,14 +234,14 @@
           "default": null
         },
         "fillColor": {
-          "description": "填充颜色：`\"#RRGGBB\"` 十六进制色值；`\"\"` 表示不填充（填充会自动闭合起始点与结束点）；\r\nnull 表示采用主题默认",
+          "description": "填充颜色：`\"#RRGGBB\"` 十六进制色值；`\"\"` 表示不填充（填充会自动闭合起始点与结束点）；\nnull 表示采用主题默认",
           "type": [
             "string",
             "null"
           ]
         },
         "strokeWidth": {
-          "description": "宽度：null 表示采用主题默认线宽\r\n单位：**0.01 inch**",
+          "description": "宽度：null 表示采用主题默认线宽\n单位：**0.01 inch**",
           "type": [
             "number",
             "null"
@@ -291,7 +291,7 @@
       "type": "object",
       "properties": {
         "strokeColor": {
-          "description": "描边颜色：`\"#RRGGBB\"` 十六进制色值；**null 表示采用主题默认色**\r\n\r\n注：本文件各示例中的该字段**一律为 null**，非空色的具体串格式未在示例中出现；\r\n可参照同文件 `TSchPin.color` 的 `@pattern ^$|^#[0-9A-Fa-f]{6}$`。",
+          "description": "描边颜色：`\"#RRGGBB\"` 十六进制色值；**null 表示采用主题默认色**\n\n注：本文件各示例中的该字段**一律为 null**，非空色的具体串格式未在示例中出现；\n可参照同文件 `TSchPin.color` 的 `@pattern ^$|^#[0-9A-Fa-f]{6}$`。",
           "type": [
             "string",
             "null"
@@ -319,14 +319,14 @@
           "default": null
         },
         "fillColor": {
-          "description": "填充颜色：`\"#RRGGBB\"` 十六进制色值；`\"\"` 表示不填充（填充会自动闭合起始点与结束点）；\r\nnull 表示采用主题默认",
+          "description": "填充颜色：`\"#RRGGBB\"` 十六进制色值；`\"\"` 表示不填充（填充会自动闭合起始点与结束点）；\nnull 表示采用主题默认",
           "type": [
             "string",
             "null"
           ]
         },
         "strokeWidth": {
-          "description": "宽度：null 表示采用主题默认线宽\r\n单位：**0.01 inch**",
+          "description": "宽度：null 表示采用主题默认线宽\n单位：**0.01 inch**",
           "type": [
             "number",
             "null"
@@ -383,7 +383,7 @@
           ]
         },
         "fillColor": {
-          "description": "字体背景色：`\"#RRGGBB\"` 十六进制色值；null 表示无背景 / 采用主题默认\r\n\r\n⚠️ **语义随宿主而变**：只有 **TABLE 单元格**上的它才是真正的背景色；\r\n在 TEXT / ATTR 上它与 `color` 同源（同一个颜色字段），且**解码端根本不读它**\r\n（只读 `color`），不要把它当独立字段依赖。",
+          "description": "字体背景色：`\"#RRGGBB\"` 十六进制色值；null 表示无背景 / 采用主题默认\n\n⚠️ **语义随宿主而变**：只有 **TABLE 单元格**上的它才是真正的背景色；\n在 TEXT / ATTR 上它与 `color` 同源（同一个颜色字段），且**解码端根本不读它**\n（只读 `color`），不要把它当独立字段依赖。",
           "type": [
             "string",
             "null"
@@ -482,7 +482,7 @@
       ]
     },
     "lineHeight": {
-      "description": "行高倍数：相对字号的倍数（默认 1.2），实际行高 = lineHeight × fontSize；null 表示用主题默认\r\n（**写入端未设置时即产出 `null`**，判空一律用 `== null`）\r\n⚠️ **它不是长度、没有单位**——别拿「0.01 inch」之类的口径去乘它。",
+      "description": "行高倍数：相对字号的倍数（默认 1.2），实际行高 = lineHeight × fontSize；null 表示用主题默认\n（**写入端未设置时即产出 `null`**，判空一律用 `== null`）\n⚠️ **它不是长度、没有单位**——别拿「0.01 inch」之类的口径去乘它。",
       "type": [
         "number",
         "null"
@@ -512,5 +512,5 @@
     "lineHeight",
     "zIndex"
   ],
-  "description": "表格单元格\r\n\r\n注意：这是**内嵌结构**，不是数据流里的独立图元（表格的原子类型 TABLE 由 `TSchTable` 描述），\r\n因此这里不声明 primitiveType 标签。"
+  "description": "表格单元格\n\n注意：这是**内嵌结构**，不是数据流里的独立图元（表格的原子类型 TABLE 由 `TSchTable` 描述），\n因此这里不声明 primitiveType 标签。"
 }

@@ -10,7 +10,7 @@
           "description": "扫描类型：DEC 十倍频程 / OCT 倍频程 / LIN 线性"
         },
         "freMult": {
-          "description": "每档采样点数（**无量纲**，直接作为 `.ac` 的第 2 个参数），如 `10`\r\n——配合 DEC 即每十倍频程 10 点"
+          "description": "每档采样点数（**无量纲**，直接作为 `.ac` 的第 2 个参数），如 `10`\n——配合 DEC 即每十倍频程 10 点"
         },
         "startFrequency": {
           "description": "起始频率：带单位的数值，如 `500`、`1k`"
@@ -34,7 +34,7 @@
           "description": "第二个扫描源：只在 `sourceStatus` 为 `false`（双源嵌套）时参与扫描"
         },
         "sourceStatus": {
-          "description": "⚠️ **极性容易记反**：`true` ⇒ **只扫 `dcSourceData1`**（命令里只出现\r\n`d1.sourceName` / `startValue` / `stopValue` / `increment`）；`false` ⇒ **两源做嵌套扫描**\r\n（命令含 8 个参数，`dcSourceData1` 与 `dcSourceData2` 拼接）。\r\n依据：仿真网表生成时 `DC` 分支的行为。"
+          "description": "⚠️ **极性容易记反**：`true` ⇒ **只扫 `dcSourceData1`**（命令里只出现\n`d1.sourceName` / `startValue` / `stopValue` / `increment`）；`false` ⇒ **两源做嵌套扫描**\n（命令含 8 个参数，`dcSourceData1` 与 `dcSourceData2` 拼接）。\n依据：仿真网表生成时 `DC` 分支的行为。"
         },
         "compatMode": {
           "description": "兼容模式"
@@ -460,5 +460,5 @@
     "currentSetting",
     "startDisable"
   ],
-  "description": "仿真图页 - 仿真设置\r\n\r\n**仿真图页专有的仿真设置**，一个仿真页只有一行（`type:\"NG_SETTING\"`）：把 AC / DC / TR 三类基础\r\n分析的参数、蒙特卡洛（`mcSetting`）与最坏情况（`wcSetting`）两类统计分析设置、当前选中的分析\r\n类型（`currentSetting`）以及各分析启动按钮的禁用状态收在一处。\r\n\r\n载荷含 7 个字段：`acSetting` / `dcSetting` / `trSetting` / `mcSetting` / `wcSetting` /\r\n`currentSetting` / `startDisable`。\r\n⚠️ 参数取值是**带单位的字符串**（如 `500`、`5G`、`25m`）而不是数字；`dcSetting.sourceStatus`\r\n的极性也容易记反（见字段说明）。\r\n外壳的 `id` **固定为类型名 `NG_SETTING`**（同 CANVAS），不是随机 16 位十六进制；\r\n这类固定单例 id 的形态与判别见 `TSingletonElementId`。"
+  "description": "仿真图页 - 仿真设置\n\n**仿真图页专有的仿真设置**，一个仿真页只有一行（`type:\"NG_SETTING\"`）：把 AC / DC / TR 三类基础\n分析的参数、蒙特卡洛（`mcSetting`）与最坏情况（`wcSetting`）两类统计分析设置、当前选中的分析\n类型（`currentSetting`）以及各分析启动按钮的禁用状态收在一处。\n\n载荷含 7 个字段：`acSetting` / `dcSetting` / `trSetting` / `mcSetting` / `wcSetting` /\n`currentSetting` / `startDisable`。\n⚠️ 参数取值是**带单位的字符串**（如 `500`、`5G`、`25m`）而不是数字；`dcSetting.sourceStatus`\n的极性也容易记反（见字段说明）。\n外壳的 `id` **固定为类型名 `NG_SETTING`**（同 CANVAS），不是随机 16 位十六进制；\n这类固定单例 id 的形态与判别见 `TSingletonElementId`。"
 }

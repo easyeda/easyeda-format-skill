@@ -3,20 +3,20 @@
   "type": "object",
   "properties": {
     "groupId": {
-      "description": "分组编号：**无组合时写 `\"0\"`**（仅 2.0 转 3.0 转换腿产生的数据可能是**空串**）。\r\n\r\n3.0 格式下是所属组合的 id，无组合时恒为 `\"0\"`；\r\n2.0 位置化格式下是数字序号（非 0 为组标志，相同组标志的为一组），\r\n由此转换而来的数据是 `e<数字序号>` 形式。",
+      "description": "分组编号：**无组合时写 `\"0\"`**（仅 2.0 转 3.0 转换腿产生的数据可能是**空串**）。\n\n3.0 格式下是所属组合的 id，无组合时恒为 `\"0\"`；\n2.0 位置化格式下是数字序号（非 0 为组标志，相同组标志的为一组），\n由此转换而来的数据是 `e<数字序号>` 形式。",
       "type": "string"
     },
     "layer": {
-      "description": "层：**第几号是哪一层见 `EPanelLayer`**（`1` 打印层、`3` 板框层、`99` 适应所有 …）。\r\n辅助线恒落「辅助绘制层」；`99` 是**虚构层**，属于它的一律导出。",
+      "description": "层：**第几号是哪一层见 `EPanelLayer`**（`1` 打印层、`3` 板框层、`99` 适应所有 …）。\n辅助线恒落「辅助绘制层」；`99` 是**虚构层**，属于它的一律导出。",
       "type": "number",
       "minimum": -1
     },
     "locked": {
-      "description": "是否锁定：锁定后**不能拖拽、不能删除、不能用鼠标键盘调整大小、不能调整形状**，\r\n命中即弹锁告警。⚠️ **已知例外**：`Ctrl` + 拖拽锚点改形那条路径没有锁检查\r\n（需先勾选「锁定图元也可选」的过滤项才能触发）。",
+      "description": "是否锁定：锁定后**不能拖拽、不能删除、不能用鼠标键盘调整大小、不能调整形状**，\n命中即弹锁告警。⚠️ **已知例外**：`Ctrl` + 拖拽锚点改形那条路径没有锁检查\n（需先勾选「锁定图元也可选」的过滤项才能触发）。",
       "type": "boolean"
     },
     "zIndex": {
-      "description": "叠放次序：越大越靠上。检测到重复值时会按图元顺序整体重编号（index+1），\r\n无重复时原样保留。\r\n\r\n**缺省表示是 `null`**（不写 0），读取端把 `null` 当 0 处理。\r\n⚠️ `null` 与「下限 0」互斥，故本字段**不设下限**，只保留缺省标签。",
+      "description": "叠放次序：越大越靠上。检测到重复值时会按图元顺序整体重编号（index+1），\n无重复时原样保留。\n\n**缺省表示是 `null`**（不写 0），读取端把 `null` 当 0 处理。\n⚠️ `null` 与「下限 0」互斥，故本字段**不设下限**，只保留缺省标签。",
       "type": [
         "number",
         "null"
@@ -32,7 +32,7 @@
       "type": "boolean"
     },
     "cover": {
-      "description": "是否加盖遮盖层：0/1 的布尔开关（属性面板的 Cover），与透明度无关。\r\n透明度见 transScope/transPrint/transWhite，遮盖颜色见 `TPanelCanvas` 的 `coverColor`",
+      "description": "是否加盖遮盖层：0/1 的布尔开关（属性面板的 Cover），与透明度无关。\n透明度见 transScope/transPrint/transWhite，遮盖颜色见 `TPanelCanvas` 的 `coverColor`",
       "type": [
         "number",
         "null"
@@ -57,7 +57,7 @@
       "type": "string"
     },
     "fontSize": {
-      "description": "字号\r\n单位：**0.01 inch**",
+      "description": "字号\n单位：**0.01 inch**",
       "type": "number",
       "minimum": 0
     },
@@ -74,7 +74,7 @@
       "type": "boolean"
     },
     "strikeout": {
-      "description": "是否删除线\r\n\r\n注：当前未启用——3.0 编辑器写盘恒为 false，解析端虽然会取到该值但不并入文本数据",
+      "description": "是否删除线\n\n注：当前未启用——3.0 编辑器写盘恒为 false，解析端虽然会取到该值但不并入文本数据",
       "type": "boolean"
     },
     "align": {
@@ -115,7 +115,7 @@
       "maximum": 1
     },
     "matrix": {
-      "description": "变换矩阵：口径同 `TPanelPoly` 的 `matrix`\r\n\r\n⚠️ **STRING 同样没有 `x` / `y`，图元位置只在本矩阵的平移分量（第 5 / 6 元）里**——\r\n写纯平移用 `[1, 0, x, 0, 1, y]`（会经 Y 镜像共轭）；旋转 / 缩放也在矩阵中。",
+      "description": "变换矩阵：口径同 `TPanelPoly` 的 `matrix`\n\n⚠️ **STRING 同样没有 `x` / `y`，图元位置只在本矩阵的平移分量（第 5 / 6 元）里**——\n写纯平移用 `[1, 0, x, 0, 1, y]`（会经 Y 镜像共轭）；旋转 / 缩放也在矩阵中。",
       "type": [
         "array",
         "null"
@@ -129,7 +129,7 @@
       "type": "boolean"
     },
     "path": {
-      "description": "字形轮廓缓存：把文字的字形轮廓预先展开成路径，使解析端无需加载字体即可渲染。\r\n\r\n注意这是**字体轮廓的缓存**，不是用户绘制的图形；外层数组的每个元素是\r\n**字形轮廓的一条轮廓环**（单条即 `TPanelSinglePolygon`，整份即 `TPanelComplexPolygon`），\r\n**不按字切分**——一个带内洞的字符本身就会占多个元素。",
+      "description": "字形轮廓缓存：把文字的字形轮廓预先展开成路径，使解析端无需加载字体即可渲染。\n\n注意这是**字体轮廓的缓存**，不是用户绘制的图形；外层数组的每个元素是\n**字形轮廓的一条轮廓环**（单条即 `TPanelSinglePolygon`，整份即 `TPanelComplexPolygon`），\n**不按字切分**——一个带内洞的字符本身就会占多个元素。",
       "type": "array"
     },
     "transScope": {
@@ -175,8 +175,6 @@
     "fontFamily",
     "fontSize",
     "fontWeight",
-    "italic",
-    "underline",
     "strikeout",
     "align",
     "strokeColor",
@@ -185,5 +183,5 @@
     "strokes",
     "path"
   ],
-  "description": "面板文字\r\n\r\n面板族（PANEL / PANEL_LIB）里的**文字图元**，一行一条（`type:\"STRING\"`）。\r\n内容在 `value`，字体族 / 字号 / 粗斜体 / 下划线 / 对齐都在自身字段里；\r\n文字颜色走 `strokeColor`（本类型没有独立的填充色字段）。\r\n\r\n⚠️ 与 `TPanelPoly` 一样**没有 `x` / `y`**，位置只在 `matrix` 的平移分量里；`rotation` 是控制点角度。\r\n\r\n`path` 是**字形轮廓的缓存**：把文字预先展开成路径，解析端**不加载字体也能渲染**。\r\n注意它是字体轮廓、不是用户绘制的图形，轮廓环**不按字切分**（一个带内洞的字符本身就会占多个元素）。\r\n\r\n行外壳的 `id` 口径同 `TPanelPoly`，也是 `TElementId` 的面板形态（`e` + 16 位小写十六进制、共 17 字符）。"
+  "description": "面板文字\n\n面板族（PANEL / PANEL_LIB）里的**文字图元**，一行一条（`type:\"STRING\"`）。\n内容在 `value`，字体族 / 字号 / 粗斜体 / 下划线 / 对齐都在自身字段里；\n文字颜色走 `strokeColor`（本类型没有独立的填充色字段）。\n\n⚠️ 与 `TPanelPoly` 一样**没有 `x` / `y`**，位置只在 `matrix` 的平移分量里；`rotation` 是控制点角度。\n\n`path` 是**字形轮廓的缓存**：把文字预先展开成路径，解析端**不加载字体也能渲染**。\n注意它是字体轮廓、不是用户绘制的图形，轮廓环**不按字切分**（一个带内洞的字符本身就会占多个元素）。\n\n行外壳的 `id` 口径同 `TPanelPoly`，也是 `TElementId` 的面板形态（`e` + 16 位小写十六进制、共 17 字符）。"
 }

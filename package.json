@@ -1,7 +1,7 @@
 {
-  "name": "easyeda-pro-format-skill",
+  "name": "easyeda-format-skill",
   "version": "1.0.0",
-  "description": "EasyEDA Pro format data generation skill for AI agents",
+  "description": "EasyEDA format data generation skill for AI agents",
   "license": "MIT",
   "private": true,
   "dependencies": {

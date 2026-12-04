@@ -8,6 +8,25 @@
 
 ---
 
+## V4 细节补充：吸附范围、退化图元与字段可缺省（2026-12-04）
+
+### 15. 吸附范围 snapScope / Snap Scope
+
+- **中文**：`TPreference`（PCB / FOOTPRINT 的 `PREFERENCE` 行）新增可选字段 `snapScope`，取 `ALL_LAYERS`（任意可见层上的对象都可作为吸附目标）或 `CURRENT_LAYER`（只吸附当前激活层上的对象）。盘上写的就是**成员值字符串本身**，不是 `0` / `1` 数字编号；缺省按 `ALL_LAYERS` 处理，与编辑器默认值一致。该枚举独立为 `ESnapScope`。
+- **English**: `TPreference` (the `PREFERENCE` row in PCB / FOOTPRINT) gains an optional `snapScope` field, either `ALL_LAYERS` (objects on any visible layer can be snap targets) or `CURRENT_LAYER` (only objects on the active layer). The disk value is the **member string itself**, never a numeric `0` / `1`; when absent it defaults to `ALL_LAYERS`, matching the editor default. The enum is exposed as `ESnapScope`.
+
+### 16. 退化图元与闭合约束 / Degenerate Primitives and Closure Requirements
+
+- **中文**：V4 解码端对几何退化的处理是**静默丢弃整条记录**（不报错、不中断文档），资料层现已逐类写清：① PCB `ARC`——首尾重合（想用一条弧表示整圆）、`angle` 缺省 / 非有限数或距 0、距 360 不足 `0.01°`、由两点式算出的半径 ≤ 0 或 > `1e6`、圆心非有限、关键字段缺失或任一坐标绝对值 > `1e15`；② PCB `LINE`——起终点相距不足约 `0.1` mil，或 `width ≤ 0`；③ 文字——PCB `STRING.text` 或原理图 `TEXT.value` 为空串。相比之下 `POLY` 的 `ARC` / `CARC` 指令更宽容：`angle` 为 0 / ±360 时只跳过该弧段，整条 `POLY` 保留。要求闭合的图元（`POUR` / `REGION` / `TEARDROP` / `PROHIBITAREA` / `SLOT` / `FPC_STIFFENER` / `D3_*`）若 `path` 首尾相距超过约 `0.1` mil 或形状无法闭合，同样整条丢弃；普通层 `POLY` 不要求闭合（落在板框层 `SHEETFRAME` 时除外）。
+- **English**: The V4 decoder handles degenerate geometry by **silently dropping the whole record** (no error, the document continues), and the docs now spell this out per type: (1) PCB `ARC` — start and end coincide (a one-arc full circle), `angle` missing / non-finite or within `0.01°` of 0 or 360, a two-point radius ≤ 0 or > `1e6`, a non-finite center, missing key fields, or any coordinate with absolute value > `1e15`; (2) PCB `LINE` — endpoints less than about `0.1` mil apart, or `width ≤ 0`; (3) text — an empty `STRING.text` or schematic `TEXT.value`. By contrast, `ARC` / `CARC` instructions inside `POLY` are more forgiving: an `angle` of 0 / ±360 only skips that segment and keeps the `POLY`. Closure-required primitives (`POUR` / `REGION` / `TEARDROP` / `PROHIBITAREA` / `SLOT` / `FPC_STIFFENER` / `D3_*`) are likewise dropped whole when the `path` endpoints are more than about `0.1` mil apart or the shape cannot close; an ordinary-layer `POLY` need not close (except on the board-outline `SHEETFRAME` layer).
+
+### 17. 字段可缺省与 PRIMITIVE 层号编码 / Optional Fields and PRIMITIVE Layer Encoding
+
+- **中文**：依据真实导出语料，V4 把一批**解码端本就允许缺省**的字段从必填放宽为可选，生成数据时可以不写：原理图侧的 `groupId`（未成组时写盘端根本不产出该键）、`locked`（存量导出系统性缺失）、`strikeout`、`startShape` / `endShape`；PCB / 面板侧的 `VIA.zIndex`（编码端无对应分支）、`unusedInnerLayers`、`propagationDelay`、`IMAGE` / `REGION` / `SHELL_ENTITY.zIndex`、`CANVAS.altSnapXSize` / `altSnapYSize` / `multiGridRatio`、`PREFERENCE` 的若干布线选项、`PANELIZE` 的镜像 / 旋转 / v 割字段与 `panelizeVersion`、`PANELIZE_SIDE.borderRadius`、`PANEL_CANVAS.backgroundColor`、`PANEL_STRING.italic` / `underline`。另一处是图元配置 `PRIMITIVE` 的外层 id：写盘统一把层号放进 id（`["PRIMITIVE", 名称, 层号]`）并从载荷移除 `layerId`；存量 FOOTPRINT 文件仍有「两段 id + 载荷 `layerId`」的旧形态，读盘必须两种都认，且删除墓碑必须与写入同形。
+- **English**: Based on real export corpora, V4 relaxes a set of fields that the decoder **already allowed to be absent** from required to optional, so generated data may omit them: on the schematic side `groupId` (the writer does not emit the key when ungrouped), `locked` (systematically missing in existing exports), `strikeout`, and `startShape` / `endShape`; on the PCB / panel side `VIA.zIndex` (no encoder branch), `unusedInnerLayers`, `propagationDelay`, `IMAGE` / `REGION` / `SHELL_ENTITY.zIndex`, `CANVAS.altSnapXSize` / `altSnapYSize` / `multiGridRatio`, several `PREFERENCE` routing options, `PANELIZE`'s mirror / rotation / V-cut fields and `panelizeVersion`, `PANELIZE_SIDE.borderRadius`, `PANEL_CANVAS.backgroundColor`, and `PANEL_STRING.italic` / `underline`. The other change concerns the `PRIMITIVE` config row's outer id: on write the layer number always goes into the id (`["PRIMITIVE", name, layer]`) and `layerId` is removed from the payload; legacy FOOTPRINT files still carry the two-segment id with `layerId` in the payload, so readers must accept both forms, and deletion tombstones must match the write form exactly.
+
+---
+
 ## V4 细节补充：统计仿真、孔与槽孔、多部件（2026-10-22）
 
 ### 11. 仿真设置 NG_SETTING 扩展 / NG_SETTING Simulation Settings Expanded
@@ -93,3 +112,4 @@
 | 2026-09-22 | V3 → V4 | 初版：基于 V3（2025.10.21）规范与本仓库 V4 格式资料对比总结 / Initial entry: comparison of the V3 (2025.10.21) spec against the V4 format in this repository |
 | 2026-09-22 | V3 → V4（修订） | 依据刷新后的 SKILL.md：修正平票判优方向（client 大者胜）、补充 DOCHEAD 外层 ticket 与 16 位十六进制约束、细化删除语义易错点 / Revision per the refreshed SKILL.md: tie-break direction corrected (larger client wins), DOCHEAD outer ticket and 16-hex constraints added, deletion pitfalls refined |
 | 2026-10-22 | V4 细节补充 | 新增第 11–14 节：NG_SETTING 统计仿真（MC/WC）、THoleDef 孔定义与多层 FILL 槽孔、层类型阻焊/助焊更正、多部件与属性语义（Multi-Part Group、`~` 上划线、内置字体）/ New sections 11–14: statistical simulation (MC/WC) in NG_SETTING, THoleDef holes and multi-layer FILL slots, solder-mask/paste-mask naming correction, multi-part and attribute semantics (Multi-Part Group, `~` overline, built-in fonts) |
+| 2026-12-04 | V4 细节补充 | 新增第 15–17 节：`snapScope` 吸附范围（`ESnapScope`）、退化图元静默丢弃与闭合约束、字段可缺省与 `PRIMITIVE` 层号编码 / New sections 15–17: `snapScope` snap scope (`ESnapScope`), silent rejection of degenerate primitives and closure requirements, optional fields and `PRIMITIVE` layer encoding |

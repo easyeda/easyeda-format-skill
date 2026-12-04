@@ -30,11 +30,11 @@ PCB 属性
 
 | 字段 | 类型 | 必需 | 约束 | 说明 |
 |------|------|------|------|------|
-| partitionId | [TElementId](../REFERENCE/t-element-id.md) \| null |  | - | 所属分区编号，为null表示无分区：**值是 `PARTITION` 行的外壳 `id`**（图元 id，不是 uuid） |
-| groupId | [TElementId](../REFERENCE/t-element-id.md) | ✓ | - | 分组编号：相同值的图元属于同一组；**未分组时的取值见下**。 ⚠️ **未分组写的是数字 `0`**（不是字符串 `"0"`）——真实数据里 `"groupId":0` 出现 5 千余次，而 `"groupId":"0"` **一次都没有**；FOOTPRINT 文档下该字段**恒为 0**。 成组时才是字符串（组合 id）；未分组的判定是「`groupId` 为空或 FOOTPRINT 文档」，此时写**数字 0**。 ⚠️ 上方的类型 `string` 比实际形态窄（装不下数字 0）——**放宽类型会波及 pro-* 仓的 消费方，需跨仓协调后再改**，故此处暂以说明为准。本文件各 `@example` 里的 `"groupId":"0"` 也是同一问题，同理按“说明为准”处理。 |
-| layerId | number \| [ELayerCode](../REFERENCE/e-layer-code.md) | ✓ | - | 层编号。 **第几号是哪一层见 [ELayerCode](../REFERENCE/e-layer-code.md)** —— 那是层编号的枚举（`1` = 顶层、`47` = 孔层 …）， 里面逐条写了每个编号对应的**层类型字符串名**。 ⚠️ 类型写成 **`number \| ELayerCode`** 而不是单用枚举：实际数据里层号本来就是普通数字， 消费方大量按 `number` 传值，收紧成枚举会让那些构造点编译不过。 |
 | locked | `boolean` | ✓ | - | 是否锁定：锁定后**不能拖拽、不能删除、不能用鼠标键盘调整大小、不能调整形状**。 实际是以**锁弹窗**（`ActionForLockedObjectsDialog`）拦截，用户可在弹窗里选 「解锁并继续」，所以不是硬禁止。 |
 | zIndex | `number \| null` | ✓ | default: -1 | 同层内的叠放次序（渲染排序键，格式里没有高度语义）。 **它是独立字段，不由 id 推导**：3.0 里未设置时写盘为 **-1**（内部实现即 `_zIndex \|\| -1`；真实数据 `"zIndex":-1` 出现 4 千余次）。**例外**：`ATTR` / `META` 的默认体直接写 `null`。 「由 id 尾部数字推导」是 **2.0 的语义**（2.0 的 `getZIndex` + `idReg`；那个正则也 匹配不了 3.0 的随机 16 位十六进制 id）。**不要照它推导 3.0 的值。** ⚠️ **VIA 是个特例：3.0 写盘不会产出该键**——写盘端的 switch 里**没有** zIndex 分支 （虽然槽位表里有该槽位），取值为 `undefined` 时会被 JSON 序列化整个丢弃。 但**真机存量里仍能遇到 2.0 遗留的带 `zIndex` 的 VIA 行**（样本 15455 条 VIA 中 10404 条载荷含该键，其值恰好等于 id 尾部的数字——正是上面说的「2.0 语义」）。 **读盘时不要假设它不存在。** |
+| layerId | number \| [ELayerCode](../REFERENCE/e-layer-code.md) | ✓ | - | 层编号。 **第几号是哪一层见 [ELayerCode](../REFERENCE/e-layer-code.md)** —— 那是层编号的枚举（`1` = 顶层、`47` = 孔层 …）， 里面逐条写了每个编号对应的**层类型字符串名**。 ⚠️ 类型写成 **`number \| ELayerCode`** 而不是单用枚举：实际数据里层号本来就是普通数字， 消费方大量按 `number` 传值，收紧成枚举会让那些构造点编译不过。 |
+| partitionId | [TElementId](../REFERENCE/t-element-id.md) \| null |  | - | 所属分区编号，为null表示无分区：**值是 `PARTITION` 行的外壳 `id`**（图元 id，不是 uuid） |
+| groupId | [TElementId](../REFERENCE/t-element-id.md) |  | - | 分组编号：**标为可选**——PCB 侧 ATTR 的写盘键实际是**大写 `groupID`** （见 `AttrEnum.GroupID`），按约定字段名不改，故这里只把 `groupId` 标为可缺省。 |
 | parentId | [TElementId](../REFERENCE/t-element-id.md) | ✓ | - | 宿主元件的**行标识**：本字段的值 **= 某条 `type:"COMPONENT"` 记录的外壳 `id`**。 ## 怎么用它 把所有 `type:"COMPONENT"` 的行捞出来，**哪一条的 `id` 等于本字段，哪一条就是宿主元件**。 一句话：它是**指向另一条数据行的 `id` 的外键**，不是任何"名字"。 真实的一对（注意两行的 id 关系）： ``` {"type":"COMPONENT","ticket":190967,"id":"8b03d289a7c042ac"}\|\|{…} {"type":"ATTR","ticket":190969,"id":"8b03d289a7c042acbfce15"}\|\|{"parentId":"8b03d289a7c042ac",…} ``` ↑ 指向上面那条 COMPONENT 的 id ## ⚠️ 不是什么（三个最容易混的） - **不是位号**。位号是 `key:"Designator"` 那条属性的 **`value`**（如 `"C4"`）。 - **不是器件 uuid**。器件 uuid 是 `key:"Device"` 那条属性的 **`value`**。 - **不是封装 uuid**。封装 uuid 是 `key:"Footprint"` 那条属性的 **`value`**。 本字段与这三者无关 —— 它永远指向**元件的行 id**。 ## 两个边界情况 - **空串 `""` = 游离属性**：不挂任何元件，由封装模板自带（编码端硬编码 `parentId: ''`，用于封装里预置的 `Designator` / `Footprint` 等）。 这类属性解码后不会被任何元件收纳。 - **PCB 文档内**的元件属性如此：实测 3 千余条 ATTR 中，非空 `parentId` 命中某个 `COMPONENT` 的 id（编码端取 `attr.getParent().globalIndex`；解码端用 `componentMap.get(attr.parentIndex)` 把属性挂回元件）。 - ⚠️ **但同一份文件里，原理图 / 符号域的 ATTR 同名字段另有其父**：样本里 762 个不同的 非空 `parentId` 只有 494 个等于某条 `COMPONENT` 的 id，另外约 268 个指向 **原理图域的 `PIN` / `PART` / `WIRE`**。 **不要把两侧的 `parentId` 当成同一种东西**，解析时必须按所在文档域区分。 ## 与"合成 id"的关系 本行的**外壳 `id` 通常以本字段为前缀**（`<parentId><局部 id>`，见上方类型说明）。 ⚠️ 但这不是绝对的：老数据里也存在**独立的随机 16 位十六进制** id。无论哪种写法， `parentId` 的含义都不变。 |
 | x | `number \| null` | ✓ | - | 位置 X：未显示过的属性位置固定为 null（mil） |
 | y | `number \| null` | ✓ | - | 位置 Y：未显示过的属性位置固定为 null（mil） |
@@ -62,10 +62,9 @@ PCB 属性
 
 | 规则 | 级别 | 说明 |
 |------|------|------|
-| required | ERROR | `groupId`: 必需字段 |
-| required | ERROR | `layerId`: 必需字段 |
 | required | ERROR | `locked`: 必需字段 |
 | required | ERROR | `zIndex`: 必需字段 |
+| required | ERROR | `layerId`: 必需字段 |
 | required | ERROR | `parentId`: 必需字段 |
 | required | ERROR | `x`: 必需字段 |
 | required | ERROR | `y`: 必需字段 |

@@ -30,7 +30,7 @@
 | partitionId | [TElementId](../REFERENCE/t-element-id.md) \| null |  | - | 所属分区编号，为null表示无分区：**值是 `PARTITION` 行的外壳 `id`**（图元 id，不是 uuid） |
 | padNet | `string` | ✓ | - | 网络名 |
 | padLen | `number` | ✓ | - | 引脚长度（mil） |
-| propagationDelay | `number` | ✓ | - | 传播延迟，3.3+ 新增：**单位 ps（皮秒）**。 表示该焊盘（网络节点）对所属网络总延迟的贡献，与 `padLen` 一起参与等长/时序分析。 默认 0 表示不额外贡献延迟。 |
+| propagationDelay | `number` |  | - | 传播延迟，3.3+ 新增：**单位 ps（皮秒）**。 表示该焊盘（网络节点）对所属网络总延迟的贡献，与 `padLen` 一起参与等长/时序分析。 默认 0 表示不额外贡献延迟。 |
 | attrsMap | `{ [key: string]: any }` |  | - | 自定义属性 |
 
 ## JSON Schema
@@ -43,7 +43,6 @@
 |------|------|------|
 | required | ERROR | `padNet`: 必需字段 |
 | required | ERROR | `padLen`: 必需字段 |
-| required | ERROR | `propagationDelay`: 必需字段 |
 
 ## 关联图元
 

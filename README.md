@@ -1,12 +1,12 @@
-# EasyEDA Pro Format Skill
+# EasyEDA Format Skill
+
+[English](#english) | [简体中文](#简体中文)
 
 # English
 
-English | [简体中文](#简体中文)
+An EasyEDA (嘉立创EDA) format data generation skill for AI agents such as Claude Code.
 
-An EasyEDA (嘉立创EDA) Pro format data generation skill for AI agents such as Claude Code.
-
-It generates schematic / PCB / symbol / footprint data conforming to the EasyEDA Pro format from type definitions and JSON Schemas, with a built-in validation script to guarantee correct output.
+It generates schematic / PCB / symbol / footprint data conforming to the EasyEDA format from type definitions and JSON Schemas, with a built-in validation script to guarantee correct output.
 
 ## Features
 
@@ -14,6 +14,7 @@ It generates schematic / PCB / symbol / footprint data conforming to the EasyEDA
 - **Progressive context loading**: type index → document layer → primitive layer → examples / JSON Schema, loaded on demand to avoid context explosion
 - **Automatic related primitives**: related primitives (parent-child, container members, embedded structures, references) are inferred together with the main primitive — no user intervention needed
 - **Mandatory validation**: every generation must be validated with `validate.js`; results may only be returned when `valid: true`
+- **Whole-file validation**: after generating or editing a complete eprj3 source text file (any extension), run `node validate-source.js <file>` to check structure, JSON, document headers, required fields, cross-atom references and grouping (zero-dependency)
 - **Document-type-aware type names**: `LINE` is a wire in SCH_PAGE but a track in PCB — validate with a `<DOCTYPE>_<PRIMITIVE>` prefixed name or `--doc`
 - **Automatic archiving**: validated results are saved to `format/{type}_{timestamp}.txt`
 
@@ -25,6 +26,7 @@ easyeda-format-skill/
 ├── README.md           # This file
 ├── types-index.md      # Index of all primitive types (Chinese name → type name → document path)
 ├── validate.js         # Format validation script (based on ajv)
+├── validate-source.js  # Whole-file validator for complete eprj3 source text files (any extension, zero-dependency, CJS)
 ├── package.json        # Dependencies for the validation script (ajv / ajv-formats)
 ├── package-lock.json   # Locked dependency versions
 ├── .gitignore          # Ignores node_modules/ and the runtime format/ directory
@@ -151,13 +153,13 @@ The generated line format is `{type, id, ticket}||{data}`. Every document must s
 
 [MIT](LICENSE)
 
+---
+
 # 简体中文
 
-简体中文 | [English](#english)
+嘉立创EDA（EasyEDA）格式数据生成技能，供 Claude Code 等 AI Agent 使用。
 
-嘉立创EDA（EasyEDA）Pro 格式数据生成技能，供 Claude Code 等 AI Agent 使用。
-
-根据类型定义和 JSON Schema，生成符合 EasyEDA Pro 格式的原理图 / PCB / 符号 / 封装数据，并通过内置验证脚本保证输出格式正确。
+根据类型定义和 JSON Schema，生成符合 EasyEDA 格式的原理图 / PCB / 符号 / 封装数据，并通过内置验证脚本保证输出格式正确。
 
 ## 功能特性
 
@@ -165,6 +167,7 @@ The generated line format is `{type, id, ticket}||{data}`. Every document must s
 - **渐进式资料加载**：类型索引 → 文档层 → 图元层 → 示例层 / JSON Schema，按需加载，避免上下文爆炸
 - **关联图元自动推断**：生成主图元时自动推断并生成关联图元（父子、容器成员、内嵌结构、引用关联），无需用户干预
 - **强制验证**：每次生成后必须调用 `validate.js` 校验，`valid: true` 才允许返回结果
+- **整文件校验**：生成/修改**完整的** eprj3 源码文本文件后（后缀不限），用 `node validate-source.js <file>` 检查结构、JSON、文档头、必填字段、跨原子引用与成组关系（零依赖）
 - **同名图元按文档类型区分**：`LINE` 在原理图页是导线、在 PCB 是走线，校验时用 `<文档类型>_<图元名>` 前缀名或 `--doc` 指定
 - **自动存档**：验证通过后保存到 `format/{type}_{timestamp}.txt`
 
@@ -176,6 +179,7 @@ easyeda-format-skill/
 ├── README.md           # 本文件
 ├── types-index.md      # 全部图元类型索引（中文名 → 类型名 → 文档层路径）
 ├── validate.js         # 格式验证脚本（基于 ajv）
+├── validate-source.js  # 整文件校验器（任意完整源码文本文件，零依赖 CJS）
 ├── package.json        # 验证脚本的依赖声明（ajv / ajv-formats）
 ├── package-lock.json   # 依赖版本锁定
 ├── .gitignore          # 忽略 node_modules/ 与运行时的 format/ 目录

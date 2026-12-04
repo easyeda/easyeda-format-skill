@@ -51,7 +51,7 @@
       }
     },
     "uuid": {
-      "description": "文档唯一标识，按形态分成几类（**不要按「恒为 16 位十六进制」解析**）：\r\n- **普通文档**：16 位小写十六进制，如 `\"ae038fff0b42ee51\"`\r\n- **常量文档**：直接用类型名，如 `FONT` / `CONFIG` / `BLOB`\r\n- **宿主内嵌文档**：`<宿主 uuid>_<宿主内壳 id>`，真机如 `\"52caa9452ee66dee_ie6750\"`\r\n- **实例文档**：含 `_$` 与 `~` 两级分隔符，真机如\r\n  `\"3c810a1544706db5_$30968987fbc1647d~ie0_$bbbca101b360e299\"`\r\n- **分组数据**：`<instancePath>@<groupUuid>`\r\n\r\n⚠️ 以上只是**形态模板**，不是字段白名单——见到 `_` / `~` / `@` 或非 hex 字符都属正常。",
+      "description": "文档唯一标识，按形态分成几类（**不要按「恒为 16 位十六进制」解析**）：\n- **普通文档**：16 位小写十六进制，如 `\"ae038fff0b42ee51\"`\n- **常量文档**：直接用类型名，如 `FONT` / `CONFIG` / `BLOB`\n- **宿主内嵌文档**：`<宿主 uuid>_<宿主内壳 id>`，真机如 `\"52caa9452ee66dee_ie6750\"`\n- **实例文档**：含 `_$` 与 `~` 两级分隔符，真机如\n  `\"3c810a1544706db5_$30968987fbc1647d~ie0_$bbbca101b360e299\"`\n- **分组数据**：`<instancePath>@<groupUuid>`\n\n⚠️ 以上只是**形态模板**，不是字段白名单——见到 `_` / `~` / `@` 或非 hex 字符都属正常。",
       "type": "string"
     },
     "client": {
@@ -60,11 +60,11 @@
       "pattern": "^[a-f0-9]{16}$"
     },
     "updateTime": {
-      "description": "文档最后更新时间：保存时写入的时间戳（毫秒）\r\n\r\n同时充作文档版本的取值来源——写盘时若未显式传 version，则用本字段的字符串形式填充。",
+      "description": "文档最后更新时间：保存时写入的时间戳（毫秒）\n\n同时充作文档版本的取值来源——写盘时若未显式传 version，则用本字段的字符串形式填充。",
       "type": "number"
     },
     "version": {
-      "description": "文档版本字符串：写盘时若未显式传入，则回落为 updateTime 的字符串形式，\r\n因此通常与 updateTime 一致；显式传入时可用于表示该文档来源于哪个版本",
+      "description": "文档版本字符串：写盘时若未显式传入，则回落为 updateTime 的字符串形式，\n因此通常与 updateTime 一致；显式传入时可用于表示该文档来源于哪个版本",
       "type": "string"
     },
     "user": {
@@ -72,7 +72,7 @@
       "type": "object",
       "properties": {
         "uuid": {
-          "description": "用户 uuid：**账号级标识**（同一用户跨工程、跨文档稳定），由服务端下发。\r\n文档头里以 `user.uuid` 出现；`EDIT_HEAD.uuid` 也是它（见 `TEditHead.uuid`）。",
+          "description": "用户 uuid：**账号级标识**（同一用户跨工程、跨文档稳定），由服务端下发。\n文档头里以 `user.uuid` 出现；`EDIT_HEAD.uuid` 也是它（见 `TEditHead.uuid`）。",
           "type": "string"
         },
         "nickname": {
@@ -112,5 +112,5 @@
     "uuid",
     "client"
   ],
-  "description": "文档头 类型\r\n\r\n⚠️ 它是**每个文档的第一行**：外壳形如 `{\"type\":\"DOCHEAD\"}||{...}` 或\r\n`{\"type\":\"DOCHEAD\",\"ticket\":N}||{...}`——**没有 `id`**，`ticket` 由写入方决定，\r\n保存路径**会写**（`ProConsistencyManager` 里的\r\n`JSON.stringify({ type: EHeaderType.DOCHEAD, ticket })`），解析侧也会读。\r\n\r\n【最终一致性 / 删除语义】这两套规则是**框架级**的、适用全部文档域，不写在本类型上——\r\n见 format-skill 产物的 `SKILL.md`「最终一致性」「删除怎么表达」两节。"
+  "description": "文档头 类型\n\n⚠️ 它是**每个文档的第一行**：外壳形如 `{\"type\":\"DOCHEAD\"}||{...}` 或\n`{\"type\":\"DOCHEAD\",\"ticket\":N}||{...}`——**没有 `id`**，`ticket` 由写入方决定，\n保存路径**会写**（`ProConsistencyManager` 里的\n`JSON.stringify({ type: EHeaderType.DOCHEAD, ticket })`），解析侧也会读。\n\n【最终一致性 / 删除语义】这两套规则是**框架级**的、适用全部文档域，不写在本类型上——\n见 format-skill 产物的 `SKILL.md`「最终一致性」「删除怎么表达」两节。"
 }

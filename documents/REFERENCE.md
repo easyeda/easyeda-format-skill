@@ -58,6 +58,7 @@
 | [ELayerCode](../primitives/REFERENCE/e-layer-code.md) | 层编号（`LAYER` 行的 `layerId`，以及各处按层索引的「层号」） | [详细](../primitives/REFERENCE/e-layer-code.md) |
 | [ELayerType](../primitives/REFERENCE/e-layer-type.md) | 层类型（`LAYER` 行的 `layerType` 字段） | [详细](../primitives/REFERENCE/e-layer-type.md) |
 | [EPanelLayer](../primitives/REFERENCE/e-panel-layer.md) | 面板图元的所在层（面板图元 `layer` 字段的取值） | [详细](../primitives/REFERENCE/e-panel-layer.md) |
+| [ESnapScope](../primitives/REFERENCE/e-snap-scope.md) | 吸附范围 | [详细](../primitives/REFERENCE/e-snap-scope.md) |
 | [TDocUuid](../primitives/REFERENCE/t-doc-uuid.md) | 文档 uuid —— **普通文档** | [详细](../primitives/REFERENCE/t-doc-uuid.md) |
 | [TConstantDocUuid](../primitives/REFERENCE/t-constant-doc-uuid.md) | 文档 uuid —— **常量文档** | [详细](../primitives/REFERENCE/t-constant-doc-uuid.md) |
 | [TEmbeddedDocUuid](../primitives/REFERENCE/t-embedded-doc-uuid.md) | 文档 uuid —— **宿主内嵌文档** | [详细](../primitives/REFERENCE/t-embedded-doc-uuid.md) |
