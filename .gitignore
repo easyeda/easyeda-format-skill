@@ -11,3 +11,8 @@ Thumbs.db
 
 # 临时文件
 tmp/
+
+# 文档站点（site/ 的依赖与生成物）
+site/node_modules/
+site/docs/
+site/dist/

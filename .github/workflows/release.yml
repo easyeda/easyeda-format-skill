@@ -1,0 +1,114 @@
+name: release
+
+# 每次推送 main 都构建并发布 skill 发布包（GitHub Release）。
+# 版本号取 FORMATLOG.md 最新条目日期 + commit 短 sha，例如 v2026-12-04-a1b2c3d。
+# 只读取仓库内容并打包，不修改仓库里的任何文件。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  # 每次推送都要产出 Release，不取消进行中的任务
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 计算版本号
+        id: version
+        run: |
+          set -euo pipefail
+          DATE=$(grep -oE '20[0-9]{2}-[0-9]{2}-[0-9]{2}' FORMATLOG.md | sort -r | head -n 1 || true)
+          if [ -z "$DATE" ]; then
+            echo "::error::FORMATLOG.md 中找不到 YYYY-MM-DD 日期"
+            exit 1
+          fi
+          SHA="${GITHUB_SHA::7}"
+          TAG="v${DATE}-${SHA}"
+          HEADING=$(grep -m1 -E '^## ' FORMATLOG.md | sed -E 's/^## //' || true)
+          {
+            echo "date=$DATE"
+            echo "sha=$SHA"
+            echo "tag=$TAG"
+            echo "heading=$HEADING"
+          } >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG  heading=$HEADING"
+
+      - name: 打包 skill
+        id: package
+        run: |
+          set -euo pipefail
+          NAME=easyeda-format-skill
+          STAGE="dist/$NAME"
+          FILES=(SKILL.md types-index.md README.md LICENSE CHANGELOG.md FORMATLOG.md \
+                 validate.js validate-source.js package.json package-lock.json)
+          DIRS=(documents primitives examples schemas)
+
+          mkdir -p "$STAGE"
+          for f in "${FILES[@]}"; do
+            [ -f "$f" ] || { echo "::error::缺少文件 $f"; exit 1; }
+            cp "$f" "$STAGE/"
+          done
+          for d in "${DIRS[@]}"; do
+            [ -d "$d" ] || { echo "::error::缺少目录 $d"; exit 1; }
+            cp -r "$d" "$STAGE/"
+          done
+
+          # 产物文件名固定（不带 tag），这样 releases/latest/download 才是稳定的最新下载链接
+          ZIP="$NAME.zip"
+          (cd dist && zip -qr "../$ZIP" "$NAME")
+          echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
+          echo "打包完成：$ZIP（$(du -h "$ZIP" | cut -f1)）"
+          unzip -l "$ZIP" | tail -n 3
+
+      - name: 打 tag
+        id: tag
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
+            echo "tag $TAG 已存在于远端，跳过创建"
+          else
+            git tag "$TAG" "$GITHUB_SHA"
+            git push origin "$TAG"
+          fi
+
+      - name: 创建 GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+          ZIP: ${{ steps.package.outputs.zip }}
+          HEADING: ${{ steps.version.outputs.heading }}
+          FULL_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          NOTES=$(cat <<EOF
+          自动构建自 \`main\` 分支 commit ${FULL_SHA}。
+
+          格式更新日志最新条目：${HEADING}
+
+          ### 安装
+
+          1. 下载 \`${ZIP}\` 并解压
+          2. 把解压出的 \`easyeda-format-skill\` 整个目录放到 \`~/.claude/skills/\`（或项目根目录的 \`.claude/skills/\`）
+          3. 在该目录内执行 \`npm install ajv ajv-formats\`（校验脚本依赖）
+          EOF
+          )
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG 已存在，覆盖上传产物"
+            gh release upload "$TAG" "$ZIP" --clobber
+          else
+            gh release create "$TAG" "$ZIP" \
+              --verify-tag \
+              --title "EasyEDA Format Skill $TAG" \
+              --notes "$NOTES"
+          fi

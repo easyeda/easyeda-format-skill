@@ -4,6 +4,18 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [1.6.0] - 2026-12-05
+
+### 新增
+
+- 新增在线文档站点：`.github/workflows/docs.yml` 在每次推送 `main` 时用 VitePress 构建并发布到 GitHub Pages；构建脚本与依赖全部隔离在 `site/`，只读取仓库内容，不影响 skill 本体
+- `site/build-docs.mjs` 为 `schemas/*.json` 各生成一个可读页面（语法高亮 + 原始 JSON 链接），生成目录索引页，改写 `.json` / 目录链接，并配置分域侧边栏与中文本地搜索
+- 新增 `.github/workflows/release.yml`：每次推送 `main` 自动打包 skill（仅必需文件，排除 `site/`、`.github/`、`node_modules/`）并创建 GitHub Release，tag 取 `FORMATLOG.md` 最新条目日期 + commit 短 sha；产物文件名固定为 `easyeda-format-skill.zip`，因此 `releases/latest/download/easyeda-format-skill.zip` 是稳定的最新下载链接
+
+### 变更
+
+- README 安装方式三改为「下载发布包（无需 git）」，中英双语同步，并给出上述固定下载链接
+
 ## [1.5.0] - 2026-12-04
 
 ### 新增

@@ -1,0 +1,60 @@
+name: docs
+
+# 文档站点：把仓库内容构建成 GitHub Pages 在线文档。
+# 只读取仓库内容（site/build-docs.mjs 组装到 site/docs），不改动任何 skill 文件。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: 安装站点依赖
+        working-directory: site
+        run: npm ci
+
+      - name: 组装文档源
+        working-directory: site
+        env:
+          # 仓库名即 Pages 子路径，例如 /easyeda-format-skill/
+          BASE_PATH: /${{ github.event.repository.name }}/
+        run: node build-docs.mjs
+
+      - name: 构建静态站点
+        working-directory: site
+        run: npx vitepress build docs
+
+      - name: 上传产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/docs/.vitepress/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 发布到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
