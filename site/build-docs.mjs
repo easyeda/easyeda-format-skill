@@ -546,7 +546,60 @@ export default defineConfig({
   writeOut('.vitepress/config.mts', config)
 }
 
-// ───────────────────────── 6. 原始资源 ─────────────────────────
+// ───────────────────────── 6. 主题样式覆盖 ─────────────────────────
+
+/**
+ * 布局：左侧导航与右侧「本页目录」贴边，中间内容区随窗口自适应铺满。
+ * VitePress 默认在 ≥1440px 时把整页居中限宽 1440px、正文限宽 688px，
+ * 宽屏上导航会离开边缘、内容区偏窄，这里全部放开。
+ * 用 !important 是因为主题的 scoped 样式带 [data-v-*]，特异性更高。
+ */
+function writeTheme() {
+  writeOut(
+    '.vitepress/theme/index.js',
+    `// 由 site/build-docs.mjs 生成，请勿手改。
+import DefaultTheme from 'vitepress/theme'
+import './custom.css'
+
+export default DefaultTheme
+`
+  )
+  writeOut(
+    '.vitepress/theme/custom.css',
+    `/* 由 site/build-docs.mjs 生成，请勿手改。 */
+
+/* 整页铺满：默认 1440px 居中会把侧边栏和右侧目录挤到中间 */
+:root {
+  --vp-layout-max-width: 100% !important;
+}
+
+/* 正文不再限制 688px，随窗口自适应 */
+.VPDoc .content-container,
+.VPDoc.has-aside .content-container {
+  max-width: none !important;
+}
+
+/* 收窄正文左右留白，把空间让给内容 */
+@media (min-width: 960px) {
+  .VPDoc {
+    padding: 48px 16px 0 !important;
+  }
+
+  .VPDoc .content {
+    padding: 0 16px 128px !important;
+  }
+}
+
+/* 右侧「本页目录」贴近右边缘 */
+.VPDoc .aside {
+  padding-left: 24px !important;
+  padding-right: 8px !important;
+}
+`
+  )
+}
+
+// ───────────────────────── 7. 原始资源 ─────────────────────────
 
 function copyRawAssets() {
   for (const f of listFiles('schemas', (p) => p.endsWith('.json'))) {
@@ -579,6 +632,7 @@ for (const [k, v] of buildSchemaPages()) titleMap.set(k, v)
 buildDirIndexes(titleMap)
 buildHome(titleMap)
 writeConfig(buildSidebar(titleMap))
+writeTheme()
 copyRawAssets()
 
 console.log(
