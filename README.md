@@ -8,6 +8,8 @@ An EasyEDA (嘉立创EDA) format data generation skill for AI agents such as Cla
 
 It generates schematic / PCB / symbol / footprint data conforming to the EasyEDA format from type definitions and JSON Schemas, with a built-in validation script to guarantee correct output.
 
+> 📖 **Online documentation**: <https://easyeda.github.io/easyeda-format-skill/> — browse and search all format references (document layer / primitive layer / examples / JSON Schema).
+
 ## Features
 
 - **Full domain coverage**: 14 document domains including schematic (SCH_PAGE / SYMBOL), PCB (PCB / FOOTPRINT), panels (PANEL / PANEL_LIB), simulation (SIMULATION / SIMULATION_SCH), fonts, rules, and metadata
@@ -164,6 +166,8 @@ The generated line format is `{type, id, ticket}||{data}`. Every document must s
 嘉立创EDA（EasyEDA）格式数据生成技能，供 Claude Code 等 AI Agent 使用。
 
 根据类型定义和 JSON Schema，生成符合 EasyEDA 格式的原理图 / PCB / 符号 / 封装数据，并通过内置验证脚本保证输出格式正确。
+
+> 📖 **在线文档**：<https://easyeda.github.io/easyeda-format-skill/> —— 在线浏览与搜索全部格式资料（文档层 / 图元层 / 示例层 / JSON Schema）。
 
 ## 功能特性
 
