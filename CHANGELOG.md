@@ -4,6 +4,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [1.6.1] - 2026-12-05
+
+### 变更
+
+- Release 版本号改为只取日期：`v<FORMATLOG.md 最新条目日期>`（如 `v2026-12-04`），去掉 commit 短 sha；同一天多次推送时把 tag 强制移到最新 commit，并刷新 Release 说明与 zip 产物
+
 ## [1.6.0] - 2026-12-05
 
 ### 新增

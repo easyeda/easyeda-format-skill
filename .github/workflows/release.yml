@@ -1,7 +1,8 @@
 name: release
 
 # 每次推送 main 都构建并发布 skill 发布包（GitHub Release）。
-# 版本号取 FORMATLOG.md 最新条目日期 + commit 短 sha，例如 v2026-12-04-a1b2c3d。
+# 版本号只取 FORMATLOG.md 最新条目日期，例如 v2026-12-04。
+# 同一天多次推送时，把 tag 强制移到最新 commit 并覆盖 zip 与 Release 说明。
 # 只读取仓库内容并打包，不修改仓库里的任何文件。
 on:
   push:
@@ -32,7 +33,7 @@ jobs:
             exit 1
           fi
           SHA="${GITHUB_SHA::7}"
-          TAG="v${DATE}-${SHA}"
+          TAG="v${DATE}"
           HEADING=$(grep -m1 -E '^## ' FORMATLOG.md | sed -E 's/^## //' || true)
           {
             echo "date=$DATE"
@@ -40,7 +41,7 @@ jobs:
             echo "tag=$TAG"
             echo "heading=$HEADING"
           } >> "$GITHUB_OUTPUT"
-          echo "tag=$TAG  heading=$HEADING"
+          echo "tag=$TAG  sha=$SHA  heading=$HEADING"
 
       - name: 打包 skill
         id: package
@@ -76,7 +77,9 @@ jobs:
         run: |
           set -euo pipefail
           if git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null 2>&1; then
-            echo "tag $TAG 已存在于远端，跳过创建"
+            echo "tag $TAG 已存在于远端，强制移动到 $GITHUB_SHA"
+            git tag -f "$TAG" "$GITHUB_SHA"
+            git push --force origin "refs/tags/$TAG"
           else
             git tag "$TAG" "$GITHUB_SHA"
             git push origin "$TAG"
@@ -104,7 +107,8 @@ jobs:
           EOF
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG 已存在，覆盖上传产物"
+            echo "Release $TAG 已存在，刷新说明并覆盖产物"
+            gh release edit "$TAG" --title "EasyEDA Format Skill $TAG" --notes "$NOTES"
             gh release upload "$TAG" "$ZIP" --clobber
           else
             gh release create "$TAG" "$ZIP" \

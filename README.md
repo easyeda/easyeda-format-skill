@@ -69,7 +69,7 @@ git clone https://github.com/easyeda/easyeda-format-skill.git \
 
 Every push to `main` publishes a GitHub Release with the packaged skill:
 
-1. Download the latest package: [easyeda-format-skill.zip](https://github.com/easyeda/easyeda-format-skill/releases/latest/download/easyeda-format-skill.zip) (permanent link, always points to the newest release). Each release is tagged with the latest `FORMATLOG.md` entry date plus the commit short sha, e.g. `v2026-12-04-a1b2c3d`.
+1. Download the latest package: [easyeda-format-skill.zip](https://github.com/easyeda/easyeda-format-skill/releases/latest/download/easyeda-format-skill.zip) (permanent link, always points to the newest release). Each release is tagged with the latest `FORMATLOG.md` entry date, e.g. `v2026-12-04`; further pushes on the same day update that same tag.
 2. Unzip it — you get an `easyeda-format-skill/` folder.
 3. Move that folder into either skills directory above (`~/.claude/skills/` or `<your-project>/.claude/skills/`).
 
@@ -226,7 +226,7 @@ git clone https://github.com/easyeda/easyeda-format-skill.git \
 
 每次推送 `main` 都会自动发布一个 GitHub Release，内含打包好的 skill：
 
-1. 下载最新发布包：[easyeda-format-skill.zip](https://github.com/easyeda/easyeda-format-skill/releases/latest/download/easyeda-format-skill.zip)（固定链接，始终指向最新一次 Release）。每个 Release 的 tag 为 `FORMATLOG.md` 最新条目日期 + commit 短 sha，例如 `v2026-12-04-a1b2c3d`。
+1. 下载最新发布包：[easyeda-format-skill.zip](https://github.com/easyeda/easyeda-format-skill/releases/latest/download/easyeda-format-skill.zip)（固定链接，始终指向最新一次 Release）。每个 Release 的 tag 为 `FORMATLOG.md` 最新条目日期，例如 `v2026-12-04`；同一天再次推送会更新同一个 tag。
 2. 解压后得到 `easyeda-format-skill/` 目录。
 3. 把该目录放到上面任一 skills 目录（`~/.claude/skills/` 或 `<你的项目>/.claude/skills/`）。
 
