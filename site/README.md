@@ -3,6 +3,35 @@
 把仓库里的格式资料（`types-index.md`、`FORMATLOG.md`、`documents/`、`primitives/`、
 `examples/`、`schemas/`）构建成 GitHub Pages 在线文档（VitePress）。
 
+## 分支约定
+
+- **站点脚本只存在于 `site` 分支**（本分支，孤儿分支，只含 `site/`）。
+- `main` 分支不包含 `site/`，并且 `.gitignore` 忽略整个 `site/`：
+  clone `main` 装 skill 的用户不会在技能目录里看到任何站点文件。
+- 格式资料（`documents/`、`primitives/`、`examples/`、`schemas/`、`types-index.md`、
+  `FORMATLOG.md`）始终在 `main`，本分支不复制它们，构建时从 `main` 的检出读取。
+- CI（`main` 上的 `.github/workflows/docs.yml`）在构建前把本分支的 `site/` 取出来：
+
+  ```bash
+  git fetch --depth=1 origin site
+  git checkout FETCH_HEAD -- site/
+  ```
+
+### 改站点脚本的流程
+
+```bash
+# 方式一：单独开一个 worktree 编辑 site 分支（推荐）
+git worktree add ../easyeda-format-skill-site site
+cd ../easyeda-format-skill-site/site && npm install
+# 改完 commit / push 到 site 分支
+
+# 方式二：在 main 的检出里临时取出脚本（main 忽略 site/，不会污染工作区）
+git fetch origin site
+git checkout FETCH_HEAD -- site/
+```
+
+脚本改完推 `site` 分支即可；想让线上生效，在 Actions 里手动触发 `docs`，或往 `main` 推一次。
+
 ## 站点范围：只展示格式资料
 
 - 仓库的 `README.md`、`SKILL.md`、`CHANGELOG.md` **不发布**（属于 skill / 仓库说明，不是格式资料）。
@@ -28,6 +57,9 @@ npm install
 npm run docs:dev      # 组装 + 本地预览（http://localhost:5173）
 npm run docs:build    # 组装 + 构建到 site/docs/.vitepress/dist
 ```
+
+> 注意：脚本读取的是**上一级目录**（仓库根）的格式资料。在 `site` 分支里没有这些文件，
+> 本地预览要在 `main` 的检出里做（先按上面的「方式二」取出 `site/`）。
 
 本地想按线上的子路径预览：
 
