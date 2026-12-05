@@ -350,6 +350,8 @@ function buildHome(titleMap) {
 
 skill 的安装与使用说明、仓库 README、仓库更新日志不属于格式资料，不在本站展示。
 
+内容来自 GitHub 仓库 [easyeda/easyeda-format-skill](https://github.com/easyeda/easyeda-format-skill)（\`main\` 分支），每次推送后自动重新构建；skill 本体与发布包也在该仓库。
+
 ## 建议的阅读顺序
 
 左侧导航按下面的顺序排列，可以从「开始」一路往下看：
