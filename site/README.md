@@ -110,6 +110,7 @@ MSYS_NO_PATHCONV=1 BASE_PATH=/easyeda-format-skill/ npm run docs:build
 7. 生成 `.vitepress/config.mts`：顶部导航、全站统一侧边栏、本地搜索（中文按「单字 + 双字」分词）。
 8. 生成 `.vitepress/theme/index.js` + `custom.css`：覆盖默认布局（取消 1440px 居中限宽与正文 688px 上限，
    左右导航贴边、中间内容区随窗口自适应）。
+9. 生成 `public/favicon.svg`（蓝底白色 E）并在 `head` 里用带 base 的地址引用。
 
 ## 触发
 

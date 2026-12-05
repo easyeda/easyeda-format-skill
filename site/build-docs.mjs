@@ -523,6 +523,7 @@ export default defineConfig({
   title: 'EasyEDA 格式资料',
   description: '嘉立创EDA（EasyEDA）文件格式在线文档：类型索引 / 文档层 / 图元层 / 示例层 / JSON Schema / 格式更新日志',
   ignoreDeadLinks: [(url) => !/\\.md(\\?|#|$)/.test(url)],
+  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: BASE + 'favicon.svg' }]],
   themeConfig: {
     nav: NAV,
     sidebar: SIDEBAR,
@@ -603,6 +604,18 @@ export default DefaultTheme
   )
 }
 
+/** 站点图标：蓝底白色 E（EasyEDA），SVG 矢量，浏览器标签页与书签用 */
+function writeFavicon() {
+  writeOut(
+    'public/favicon.svg',
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EasyEDA 格式资料">
+  <rect width="64" height="64" rx="14" fill="#1f6feb" />
+  <path d="M18 16h28v7H26v7h17v7H26v7h20v7H18z" fill="#ffffff" />
+</svg>
+`
+  )
+}
+
 // ───────────────────────── 7. 原始资源 ─────────────────────────
 
 function copyRawAssets() {
@@ -637,6 +650,7 @@ buildDirIndexes(titleMap)
 buildHome(titleMap)
 writeConfig(buildSidebar(titleMap))
 writeTheme()
+writeFavicon()
 copyRawAssets()
 
 console.log(
