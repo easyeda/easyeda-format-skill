@@ -89,6 +89,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
+          DATE: ${{ steps.version.outputs.date }}
           ZIP: ${{ steps.package.outputs.zip }}
           HEADING: ${{ steps.version.outputs.heading }}
           FULL_SHA: ${{ github.sha }}
@@ -108,11 +109,11 @@ jobs:
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG 已存在，刷新说明并覆盖产物"
-            gh release edit "$TAG" --title "EasyEDA Format Skill $TAG" --notes "$NOTES"
+            gh release edit "$TAG" --title "$DATE" --notes "$NOTES"
             gh release upload "$TAG" "$ZIP" --clobber
           else
             gh release create "$TAG" "$ZIP" \
               --verify-tag \
-              --title "EasyEDA Format Skill $TAG" \
+              --title "$DATE" \
               --notes "$NOTES"
           fi

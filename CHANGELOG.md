@@ -4,6 +4,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [1.7.2] - 2026-12-05
+
+### 变更
+
+- GitHub Release 标题由 `EasyEDA Format Skill v2026-12-04` 改为仅日期 `2026-12-04`（tag 仍为 `v2026-12-04`）
+
 ## [1.7.1] - 2026-12-05
 
 ### 变更
