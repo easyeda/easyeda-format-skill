@@ -20,6 +20,15 @@ const REPO = path.resolve(SITE_DIR, '..')
 const OUT = path.join(SITE_DIR, 'docs')
 const BASE = normalizeBase(process.env.BASE_PATH)
 
+/**
+ * 站点图标：优先用随 site 分支提交的 site/public/favicon.png，缺失时退回脚本生成的 SVG。
+ * site/public/ 是源文件目录，生成目录里的 public/ 由 writeFavicon() 负责。
+ */
+const FAVICON_PNG = path.join(SITE_DIR, 'public', 'favicon.png')
+const FAVICON = fs.existsSync(FAVICON_PNG)
+  ? { file: 'favicon.png', type: 'image/png' }
+  : { file: 'favicon.svg', type: 'image/svg+xml' }
+
 /** 整棵拷贝的 Markdown 目录 */
 const MD_TREES = ['documents', 'primitives', 'examples']
 /**
@@ -523,8 +532,10 @@ export default defineConfig({
   title: 'EasyEDA 格式资料',
   description: '嘉立创EDA（EasyEDA）文件格式在线文档：类型索引 / 文档层 / 图元层 / 示例层 / JSON Schema / 格式更新日志',
   ignoreDeadLinks: [(url) => !/\\.md(\\?|#|$)/.test(url)],
-  head: [['link', { rel: 'icon', type: 'image/svg+xml', href: BASE + 'favicon.svg' }]],
+  head: [['link', { rel: 'icon', type: ${JSON.stringify(FAVICON.type)}, href: BASE + ${JSON.stringify(FAVICON.file)} }]],
   themeConfig: {
+    // 左上角 logo：与 favicon 同一张图（VitePress 会自动加上 base）
+    logo: ${JSON.stringify('/' + FAVICON.file)},
     nav: NAV,
     sidebar: SIDEBAR,
     outline: { level: [2, 3], label: '本页目录' },
@@ -600,14 +611,34 @@ export default DefaultTheme
   padding-left: 24px !important;
   padding-right: 8px !important;
 }
+
+/* 代码块自动换行：站内代码块都是 JSON / 格式数据，长行不再需要横向滚动。
+   主题默认 white-space: pre + code 宽度 fit-content，这里改成 pre-wrap 并让 code 跟随容器宽度。
+   无语言标注的代码块外层是 <div class="language-">，同样能被 [class*='language-'] 命中。 */
+.vp-doc [class*='language-'] pre,
+.vp-doc [class*='language-'] code {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+}
+
+.vp-doc [class*='language-'] code {
+  width: auto !important;
+  max-width: 100% !important;
+}
 `
   )
 }
 
-/** 站点图标：蓝底白色 E（EasyEDA），SVG 矢量，浏览器标签页与书签用 */
+/** 站点图标：site/public/favicon.png 存在就拷贝，否则生成 SVG（蓝底白色 E） */
 function writeFavicon() {
-  writeOut(
-    'public/favicon.svg',
+  fs.mkdirSync(outAbs('public'), { recursive: true })
+  if (fs.existsSync(FAVICON_PNG)) {
+    fs.copyFileSync(FAVICON_PNG, outAbs('public/favicon.png'))
+    return
+  }
+  fs.writeFileSync(
+    outAbs('public/favicon.svg'),
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="EasyEDA 格式资料">
   <rect width="64" height="64" rx="14" fill="#1f6feb" />
   <path d="M18 16h28v7H26v7h17v7H26v7h20v7H18z" fill="#ffffff" />

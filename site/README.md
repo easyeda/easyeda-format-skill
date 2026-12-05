@@ -36,6 +36,7 @@ npm run docs:dev            # 改 build-docs.mjs 后刷新即可预览
 # 2. 把改好的文件同步到 site 分支的 worktree
 cp build-docs.mjs ../../easyeda-format-skill-site/site/
 cp README.md       ../../easyeda-format-skill-site/site/     # 改了就一起同步
+cp -r public       ../../easyeda-format-skill-site/site/     # 站点图标等静态源文件
 
 # 3. 在 worktree 里提交并推送（已跟踪 origin/site，直接 git push）
 cd ../../easyeda-format-skill-site
@@ -109,8 +110,10 @@ MSYS_NO_PATHCONV=1 BASE_PATH=/easyeda-format-skill/ npm run docs:build
 6. 在代码块 / 行内代码之外把 `<tag>`、`{{ }}` 转成实体，避免被 Vue 当成组件或插值。
 7. 生成 `.vitepress/config.mts`：顶部导航、全站统一侧边栏、本地搜索（中文按「单字 + 双字」分词）。
 8. 生成 `.vitepress/theme/index.js` + `custom.css`：覆盖默认布局（取消 1440px 居中限宽与正文 688px 上限，
-   左右导航贴边、中间内容区随窗口自适应）。
-9. 生成 `public/favicon.svg`（蓝底白色 E）并在 `head` 里用带 base 的地址引用。
+   左右导航贴边、中间内容区随窗口自适应），并让代码块自动换行（`white-space: pre-wrap`，
+   长 JSON 行不再需要横向滚动）。
+9. 站点图标与左上角 logo：把 `site/public/favicon.png`（随本分支提交的静态源文件）拷进生成目录的
+   `public/`，`head` 里用带 base 的地址引用，导航栏 `logo` 用同一张图；该文件缺失时退回生成 `favicon.svg`。
 
 ## 触发
 
