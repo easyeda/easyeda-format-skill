@@ -4,6 +4,19 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [1.7.0] - 2026-12-05
+
+### 新增
+
+- 站点脚本迁移到独立分支 `site`（孤儿分支，只含 `site/`）：`main` 不再包含站点文件，`.gitignore` 忽略整个 `site/`，clone `main` 安装 skill 的用户不会在技能目录里看到站点脚本
+- `.github/workflows/docs.yml` 在构建前从 `site` 分支取出 `site/`（`git fetch --depth=1 origin site` + `git checkout FETCH_HEAD -- site/`）
+
+### 变更
+
+- 在线文档站点只展示格式资料：仓库 `README.md`、`SKILL.md`、`CHANGELOG.md` 不再生成页面；首页改为脚本生成的「站点介绍 + 说明 + 建议阅读顺序」普通文档页（保留左侧导航）
+- 侧边栏改为全站统一的一条，顺序即阅读顺序：开始（站点介绍 / 类型索引 / 格式更新日志）→ 文档层 → 图元层 → 示例层 → JSON Schema；顶部导航同步去掉「更新日志」
+- 站点副本中剔除 `documents/*.md` 里指向 `SKILL.md` 的整行返回链接（共 30 处），行内链接改指向站点首页
+
 ## [1.6.1] - 2026-12-05
 
 ### 变更

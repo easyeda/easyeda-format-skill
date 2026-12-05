@@ -12,7 +12,5 @@ Thumbs.db
 # 临时文件
 tmp/
 
-# 文档站点（site/ 的依赖与生成物）
-site/node_modules/
-site/docs/
-site/dist/
+# 文档站点（脚本在 site 分支，main 整体忽略，本地取出后不会污染工作区）
+site/
