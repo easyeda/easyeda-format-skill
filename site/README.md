@@ -17,20 +17,51 @@
   git checkout FETCH_HEAD -- site/
   ```
 
-### 改站点脚本的流程
+### 改站点脚本的流程（调试 → 同步 → 推送 → 生效）
+
+站点脚本有两个副本：
+
+| 位置 | 作用 | 是否受版本控制 |
+|---|---|---|
+| `main` 工作区里的 `site/` | 本地调试 / 预览（要读上一级目录的格式资料，只能在这里预览） | 否（`main` 忽略 `site/`） |
+| `site` 分支 worktree 里的 `site/` | 唯一受版本控制的副本，CI 取的就是它 | 是 |
+
+所以流程是「在 main 工作区调好 → 同步到 worktree → 提交推送」：
 
 ```bash
-# 方式一：单独开一个 worktree 编辑 site 分支（推荐）
-git worktree add ../easyeda-format-skill-site site
-cd ../easyeda-format-skill-site/site && npm install
-# 改完 commit / push 到 site 分支
+# 1. 在 main 工作区调试（改动不会出现在 git status）
+cd site
+npm run docs:dev            # 改 build-docs.mjs 后刷新即可预览
 
-# 方式二：在 main 的检出里临时取出脚本（main 忽略 site/，不会污染工作区）
-git fetch origin site
-git checkout FETCH_HEAD -- site/
+# 2. 把改好的文件同步到 site 分支的 worktree
+cp build-docs.mjs ../../easyeda-format-skill-site/site/
+cp README.md       ../../easyeda-format-skill-site/site/     # 改了就一起同步
+
+# 3. 在 worktree 里提交并推送（已跟踪 origin/site，直接 git push）
+cd ../../easyeda-format-skill-site
+git add -A && git commit -m "..." && git push
+
+# 4. 让线上生效：Actions → docs → Run workflow（或往 main 推一次）
 ```
 
-脚本改完推 `site` 分支即可；想让线上生效，在 Actions 里手动触发 `docs`，或往 `main` 推一次。
+首次准备 worktree（只需一次）：
+
+```bash
+git worktree add ../easyeda-format-skill-site site
+cd ../easyeda-format-skill-site/site && npm install
+```
+
+不想用 worktree 时，可以直接在主工作区 `git switch site` 改完提交再 `git switch main`，代价是：
+
+- 切到 `site` 期间 `main` 的格式资料会从工作区消失，**无法本地预览**
+- 切回 `main` 后 `site/` 只剩 `node_modules/`、`docs/`，源文件要重新取回：`git checkout site -- site/`
+
+实测要注意的两点：
+
+- 从 `main` 切到 `site`，或执行 `git checkout site -- site/` / `git checkout FETCH_HEAD -- site/`，
+  会**静默覆盖** `main` 工作区里 `site/` 的未提交改动（这些文件在 `main` 上是「未跟踪 + 被忽略」，
+  git 不给任何提示）。有未提交改动时先备份，或先提交到 `site` 分支。
+- `site/node_modules`、`site/docs` 是被忽略的目录，来回切分支不会丢，不用重装依赖。
 
 ## 站点范围：只展示格式资料
 
@@ -77,6 +108,8 @@ MSYS_NO_PATHCONV=1 BASE_PATH=/easyeda-format-skill/ npm run docs:build
 5. 改写链接：`.json` → 对应页面、`dir/` → `dir/index.md`、未发布页面 → 站点首页；并剔除整行的「返回 SKILL.md」链接。
 6. 在代码块 / 行内代码之外把 `<tag>`、`{{ }}` 转成实体，避免被 Vue 当成组件或插值。
 7. 生成 `.vitepress/config.mts`：顶部导航、全站统一侧边栏、本地搜索（中文按「单字 + 双字」分词）。
+8. 生成 `.vitepress/theme/index.js` + `custom.css`：覆盖默认布局（取消 1440px 居中限宽与正文 688px 上限，
+   左右导航贴边、中间内容区随窗口自适应）。
 
 ## 触发
 
