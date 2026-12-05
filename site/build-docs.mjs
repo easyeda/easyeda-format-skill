@@ -454,6 +454,8 @@ function buildSidebar(titleMap) {
     },
     {
       text: '文档层',
+      // collapsed: false —— 可折叠但默认展开（省略 collapsed 则完全不可折叠）
+      collapsed: false,
       items: [{ text: '总览', link: '/documents/' }, ...groupItems(docFiles, titleMap)]
     },
     { text: '图元层', collapsed: true, items: treeItems('primitives') },
