@@ -66,11 +66,11 @@ const SCHEMA_GROUPS = [
 ]
 
 const ZH = {
-  siteTitle: 'EasyEDA 格式资料',
+  siteTitle: 'EasyEDA 格式文档',
   siteDesc:
-    '嘉立创EDA（EasyEDA）文件格式在线文档：类型索引 / 文档层 / 图元层 / 示例层 / JSON Schema / 格式更新日志',
+    '嘉立创EDA专业版（EasyEDA Pro）文件格式在线文档：类型索引 / 文档层 / 图元层 / 示例层 / JSON Schema / 格式更新日志',
   homeH1: 'EasyEDA 格式资料',
-  homeIntro: '嘉立创EDA（EasyEDA）文件格式在线文档，由仓库内容自动构建。',
+  homeIntro: '嘉立创EDA专业版（EasyEDA Pro）文件格式在线文档，由仓库内容自动构建。',
   whatTitle: '这个站点是什么',
   what: [
     '本站点**只收录格式资料**：类型索引、文档层、图元层、示例层、JSON Schema 与格式更新日志。',
@@ -128,11 +128,11 @@ const ZH = {
 }
 
 const EN = {
-  siteTitle: 'EasyEDA Format Reference',
+  siteTitle: 'EasyEDA Format Docs',
   siteDesc:
-    'Online reference for the EasyEDA (JLCEDA) file format: type index / document layer / primitive layer / examples / JSON Schema / format update log',
+    'Online reference for the EasyEDA Pro(JLCEDA Pro) file format: type index / document layer / primitive layer / examples / JSON Schema / format update log',
   homeH1: 'EasyEDA Format Reference',
-  homeIntro: 'Online documentation of the EasyEDA (JLCEDA) file format, built automatically from the repository.',
+  homeIntro: 'Online documentation of the EasyEDA Pro(JLCEDA Pro) file format, built automatically from the repository.',
   whatTitle: 'What this site is',
   what: [
     'This site **only contains format material**: the type index, document layer, primitive layer, examples, JSON Schema and the format update log.',
