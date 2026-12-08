@@ -8,8 +8,8 @@
  * 首页）都只发生在 site/docs 这个生成目录里。
  *
  * 语言：
- *   root（简体中文）→ site/docs/            来源 skill_zh-cn/
- *   en  （English） → site/docs/en/         来源 skill_en/
+ *   root （English）  → site/docs/            来源 skill_en/
+ *   zh-cn（简体中文） → site/docs/zh-cn/      来源 skill_zh-cn/
  *
  * 用法：node build-docs.mjs
  * 环境变量：
@@ -98,10 +98,10 @@ const ZH = {
   scaleSchema: '字段级约束（类型 / 枚举 / 必填 / 取值范围），每页附原始 JSON',
   scaleSchemaUnit: (n) => `${n} 份`,
   tipsTitle: '查找技巧',
-  tips: [
+  tips: (prefix) => [
     '顶部搜索框支持中文关键词（如「过孔」「吸附范围」「槽孔」）与类型名（如 `TVia`、`ESnapScope`）',
     '每个页面右侧的「本页目录」可快速跳到字段表',
-    '目录索引页（[文档层](/documents/)、[图元层](/primitives/)、[示例层](/examples/)、[Schema](/schemas/)）按领域列出全部页面'
+    `目录索引页（[文档层](${prefix}/documents/)、[图元层](${prefix}/primitives/)、[示例层](${prefix}/examples/)、[Schema](${prefix}/schemas/)）按领域列出全部页面`
   ],
   nav: ['首页', '类型索引', '文档层', '图元层', '示例层', 'Schema', '格式更新日志'],
   sideStart: '开始',
@@ -161,10 +161,10 @@ const EN = {
   scaleSchema: 'Field-level constraints (type / enum / required / range), each page with its raw JSON',
   scaleSchemaUnit: (n) => `${n} files`,
   tipsTitle: 'Search tips',
-  tips: [
+  tips: (prefix) => [
     'The search box accepts Chinese keywords (e.g. 过孔, 吸附范围, 槽孔) as well as type names (e.g. `TVia`, `ESnapScope`)',
     'The "On this page" outline on the right jumps straight to a field table',
-    'Directory index pages ([Documents](/en/documents/), [Primitives](/en/primitives/), [Examples](/en/examples/), [Schema](/en/schemas/)) list every page by domain'
+    `Directory index pages ([Documents](${prefix}/documents/), [Primitives](${prefix}/primitives/), [Examples](${prefix}/examples/), [Schema](${prefix}/schemas/)) list every page by domain`
   ],
   nav: ['Home', 'Type Index', 'Documents', 'Primitives', 'Examples', 'Schema', 'Format Log'],
   sideStart: 'Start',
@@ -184,10 +184,10 @@ const EN = {
   searchTranslations: undefined
 }
 
-/** 站点语言：root（中文，/）与 en（英文，/en/） */
+/** 站点语言：root（English，/）与 zh-cn（简体中文，/zh-cn/） */
 const LOCALES = [
-  { key: 'root', dir: '', lang: 'zh-CN', label: '简体中文', src: 'skill_zh-cn', t: ZH, groupIdx: 1 },
-  { key: 'en', dir: 'en', lang: 'en-US', label: 'English', src: 'skill_en', t: EN, groupIdx: 2 }
+  { key: 'root', dir: '', lang: 'en-US', label: 'English', src: 'skill_en', t: EN, groupIdx: 2 },
+  { key: 'zh-cn', dir: 'zh-cn', lang: 'zh-CN', label: '简体中文', src: 'skill_zh-cn', t: ZH, groupIdx: 1 }
 ]
 
 // ───────────────────────── 工具函数 ─────────────────────────
@@ -541,7 +541,7 @@ ${order}
 
 ## ${t.tipsTitle}
 
-${t.tips.map((line) => `- ${line}`).join('\n')}
+${t.tips(prefix).map((line) => `- ${line}`).join('\n')}
 `
   writeOut(outRel(locale, 'index.md'), md)
   titleMapSet(locale, 'index.md', t.sideHome)
@@ -719,8 +719,8 @@ for (const locale of Object.values(LOCALES) as any[]) {
 
 export default defineConfig({
   base: BASE,
-  title: ${JSON.stringify(ZH.siteTitle)},
-  description: ${JSON.stringify(ZH.siteDesc)},
+  title: ${JSON.stringify(LOCALES[0].t.siteTitle)},
+  description: ${JSON.stringify(LOCALES[0].t.siteDesc)},
   ignoreDeadLinks: [(url) => !/\\.md(\\?|#|$)/.test(url)],
   head: [['link', { rel: 'icon', type: ${JSON.stringify(FAVICON.type)}, href: BASE + ${JSON.stringify(FAVICON.file)} }]],
   locales: LOCALES

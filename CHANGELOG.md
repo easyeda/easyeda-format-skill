@@ -4,6 +4,13 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [2.1.0] - 2026-12-08
+
+### 变更
+
+- 在线文档站点默认语言改为英文：根路径 `/` 为 English（来源 `skill_en/`），简体中文移到 `/zh-cn/`（来源 `skill_zh-cn/`）；生成目录相应变为 `site/docs/`（英文）与 `site/docs/zh-cn/`（中文），原始 Schema JSON 分别在 `public/schemas/` 与 `public/zh-cn/schemas/`
+- `site/build-docs.mjs` 的语言表调整为 `root` = English、`zh-cn` = 简体中文，站点标题 / 描述与首页「查找技巧」里的目录索引链接都按语言前缀生成，不再硬编码路径
+
 ## [2.0.0] - 2026-12-08
 
 ### 新增

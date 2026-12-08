@@ -15,8 +15,8 @@
 
 | 语言 | 站点路径 | 内容来源 |
 |------|------|------|
-| 简体中文（默认） | `/` | `skill_zh-cn/` |
-| English | `/en/` | `skill_en/` |
+| English（默认） | `/` | `skill_en/` |
+| 简体中文 | `/zh-cn/` | `skill_zh-cn/` |
 
 - 导航栏的语言切换菜单由 VitePress 根据 `locales` 的 `label` 自动生成。
 - 每个语言有自己的顶部导航、侧边栏、首页、目录索引页与界面文案（`ZH` / `EN` 两套字符串在 `build-docs.mjs` 里）。
@@ -56,17 +56,17 @@ MSYS_NO_PATHCONV=1 BASE_PATH=/easyeda-format-skill/ npm run docs:build
 
 ## 构建做了什么（build-docs.mjs）
 
-对每个语言各做一遍（`skill_zh-cn` → `site/docs/`，`skill_en` → `site/docs/en/`）：
+对每个语言各做一遍（`skill_en` → `site/docs/`，`skill_zh-cn` → `site/docs/zh-cn/`）：
 
 1. 拷贝 Markdown：`documents/`、`primitives/`、`examples/`、`types-index.md`，以及仓库根的 `FORMATLOG.md`。
 2. 为 `schemas/*.json` 各生成一个页面（语法高亮 + 复制按钮 + 原始 JSON 链接），
-   并把原始 JSON 放进 `public/`（英文在 `public/en/`）。
+   并把原始 JSON 放进 `public/`（中文在 `public/zh-cn/`）。
 3. 为 `documents|primitives|examples|schemas` 各生成一个目录索引页。
 4. 生成首页 `index.md`（介绍 / 说明 / 阅读顺序 / 内容规模 / 查找技巧）。
 5. 改写链接：`.json` → 对应页面、`dir/` → `dir/index.md`、未发布页面 → 该语言首页；
    并剔除整行的「返回 SKILL.md」链接。
 6. 在代码块 / 行内代码之外把 `<tag>`、`{{ }}` 转成实体，避免被 Vue 当成组件或插值。
-7. 生成 `.vitepress/config.mts`：`locales`（root / en）各自的导航与侧边栏、
+7. 生成 `.vitepress/config.mts`：`locales`（root / zh-cn）各自的导航与侧边栏、
    本地搜索（中文按「单字 + 双字」分词，中文界面文案）、favicon。
 8. 生成 `.vitepress/theme/index.js` + `custom.css`：覆盖默认布局（取消 1440px 居中限宽与正文 688px 上限，
    左右导航贴边、中间内容区随窗口自适应），并让代码块自动换行（`white-space: pre-wrap`）。
