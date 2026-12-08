@@ -11,6 +11,7 @@
 - 在线文档站点默认语言改为英文：根路径 `/` 为 English（来源 `skill_en/`），简体中文移到 `/zh-cn/`（来源 `skill_zh-cn/`）；生成目录相应变为 `site/docs/`（英文）与 `site/docs/zh-cn/`（中文），原始 Schema JSON 分别在 `public/schemas/` 与 `public/zh-cn/schemas/`
 - `site/build-docs.mjs` 的语言表调整为 `root` = English、`zh-cn` = 简体中文，站点标题 / 描述与首页「查找技巧」里的目录索引链接都按语言前缀生成，不再硬编码路径
 - 仓库根 `README.md` 改为英文在前、中文在后：顶部提供 `English` / `简体中文` 跳转链接，中文段落内可跳回英文；仓库结构、安装、使用、许可证各节两种语言各写一遍
+- 左侧导航的 JSON Schema 折叠分组标题去掉括号及括号内容（如「枚举（e*）（12）」→「枚举」），不再显示命名前缀提示与条目数量
 
 ## [2.0.0] - 2026-12-08
 

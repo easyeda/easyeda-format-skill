@@ -112,7 +112,6 @@ const ZH = {
   treeLabel: { documents: '文档层', primitives: '图元层', examples: '示例层', schemas: 'JSON Schema' },
   dirIndexCount: (n) => `共 ${n} 个页面。`,
   dirOverviewTitle: (label) => `${label}总览`,
-  countSuffix: (n) => `（${n}）`,
   dirIndexTop: '顶层',
   schemaIndexNote: 'Schema 注册索引（原始 JSON）：[index.json](./index.json)',
   rawFileNote: (base) => `> 原始文件：[${base}](./${base})`,
@@ -175,7 +174,6 @@ const EN = {
   treeLabel: { documents: 'Documents', primitives: 'Primitives', examples: 'Examples', schemas: 'JSON Schema' },
   dirIndexCount: (n) => `${n} pages in total.`,
   dirOverviewTitle: (label) => `${label} Overview`,
-  countSuffix: (n) => ` (${n})`,
   dirIndexTop: 'Top level',
   schemaIndexNote: 'Schema registry index (raw JSON): [index.json](./index.json)',
   rawFileNote: (base) => `> Raw file: [${base}](./${base})`,
@@ -567,6 +565,15 @@ function groupItems(locale, files, titleMap) {
   return files.map((f) => ({ text: titleMap.get(f) ?? fallbackTitle(f), link: linkOf(locale, f) }))
 }
 
+/** 侧边栏 Schema 分组标题：去掉括号及其内容（如「枚举（e*）（12）」→「枚举」） */
+function stripParens(label) {
+  return label
+    .replace(/（[^（）]*）/g, '')
+    .replace(/\([^()]*\)/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
 function buildSidebar(locale, titleMap) {
   const t = locale.t
   const treeItems = (tree) => {
@@ -632,7 +639,7 @@ function buildSidebar(locale, titleMap) {
         ...[...buckets.entries()]
           .filter(([, list]) => list.length)
           .map(([label, list]) => ({
-            text: `${label}${t.countSuffix(list.length)}`,
+            text: stripParens(label),
             collapsed: true,
             items: groupItems(locale, list, titleMap)
           }))
