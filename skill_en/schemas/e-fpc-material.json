@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "Polyimide",
+    "FR4",
+    "Stainless Steel",
+    "3M Tape",
+    "EMI Shielding Film"
+  ],
+  "enumDescriptions": {
+    "Stainless Steel": "Steel sheet",
+    "3M Tape": "3M double-sided tape",
+    "EMI Shielding Film": "EMI shielding film"
+  },
+  "description": "Flexible process stiffener material"
+}

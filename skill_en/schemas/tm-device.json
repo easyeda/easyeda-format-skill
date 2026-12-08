@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "title": {
+      "description": "Name",
+      "type": "string"
+    },
+    "source": {
+      "description": "Source: `<source-entry uuid>|<source-project uuid>` two-part form (project library only)\n\nSegment 1 is the entry's uuid in the source project, segment 2 is **the source project's uuid**\n(real devices look like `\"2eb7b89d891135ec|bac6e37798284239bedae653a8874016\"`).\n**An entry created inside the project is an empty string**.\n\nHow to use it for lookup: split on `|` into `[entry uuid, library identifier]`, then use segment 2 as the **`path` (library identifier)**\nto fetch the entry by segment 1 from that library — segment 2 **is not a file path**.",
+      "type": "string"
+    },
+    "tags": {
+      "description": "Custom category",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "images": {
+      "description": "Image link",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "attributes": {
+      "description": "Attributes",
+      "type": "object"
+    }
+  },
+  "required": [
+    "title",
+    "source",
+    "tags",
+    "images",
+    "attributes"
+  ],
+  "description": "Device META type\n\nThe META row of the device document (`DEVICE`), one per line (`type:\"META\"`): metadata of a device library entry —\nname, category tags, images, and a **free key-value attribute table** `attributes` (design attributes such as Value / Manufacturer live here).\nAmong the META of all document kinds, only the device carries this free attribute table.\n\nThe device document's META row id is the **fixed singleton name** `META` (a **fixed singleton id**; see `TSingletonElementId`)."
+}

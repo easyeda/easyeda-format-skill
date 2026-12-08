@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "groupId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": "string"
+    },
+    "locked": {
+      "description": "Whether locked: once locked it **cannot be dragged, deleted, resized with mouse/keyboard, or reshaped**.\nIt is actually intercepted by a **lock dialog** (`ActionForLockedObjectsDialog`); the user can choose\n\"unlock and continue\" in the dialog, so it is not a hard prohibition.",
+      "type": "boolean"
+    },
+    "partitionId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "zIndex": {
+      "description": "Stacking order within the same layer; **the VIA encoder has no ZIndex branch** (`FormatConfig` has the slot,\n`ViaEncode.getData` has no case), so writing does not emit this key, hence it is optional.",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "netName": {
+      "description": "NET, net name",
+      "type": "string"
+    },
+    "ruleName": {
+      "description": "Via layer type: design rule name, defining the start layer and end layer of the via",
+      "type": "string"
+    },
+    "centerX": {
+      "description": "Coordinate X (mil)",
+      "type": "number"
+    },
+    "centerY": {
+      "description": "Coordinate Y (mil)",
+      "type": "number"
+    },
+    "holeDiameter": {
+      "description": "Hole diameter (mil)",
+      "type": "number"
+    },
+    "viaDiameter": {
+      "description": "Pad diameter (mil)",
+      "type": "number"
+    },
+    "viaType": {
+      "description": "Via type",
+      "type": "string",
+      "enum": [
+        "NORMAL",
+        "BLIND",
+        "SUTURE"
+      ],
+      "enumDescriptions": {
+        "NORMAL": "Through hole (normal via)",
+        "BLIND": "Blind/buried via",
+        "SUTURE": "Stitching via"
+      }
+    },
+    "topSolderExpansion": {
+      "description": "Top solder-mask expansion: null means follow the rule",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "bottomSolderExpansion": {
+      "description": "Bottom solder-mask expansion: null means follow the rule",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unusedInnerLayers": {
+      "description": "Hidden pad layers (optional): array of layers whose pads are hidden",
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "propagationDelay": {
+      "description": "Propagation delay, added in 3.3+: **unit ps (picoseconds)**.\n\nThe delay a signal incurs passing through this via; participates in total-net delay / equal-length analysis (added to the track propagation delay).\nDefault 0 means no extra delay contribution.",
+      "type": "number"
+    }
+  },
+  "required": [
+    "groupId",
+    "locked",
+    "netName",
+    "ruleName",
+    "centerX",
+    "centerY",
+    "holeDiameter",
+    "viaDiameter",
+    "viaType",
+    "topSolderExpansion",
+    "bottomSolderExpansion"
+  ],
+  "description": "Via\n\nA **via** in the PCB / footprint domain, one record per line (`type:\"VIA\"`): connects layers, joining copper across different layers.\n\nThough all vias, they are classified by **start/end layer** into **through / blind / buried** (the start/end layers are determined by the design rule\nreferenced by `ruleName`); there is also a **stitching via** type used for reinforcement.\n\n⚠️ It **does not belong to any single layer**, so this type deliberately drops `layerId` — its \"layer\"\nis the start layer and end layer in the rule above.\n\nThe id is generated by the editor (random 16-char hex); see `TElementId` for its form."
+}

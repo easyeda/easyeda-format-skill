@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "title": {
+      "description": "Board name",
+      "type": "string"
+    },
+    "zIndex": {
+      "description": "Represents the sort level\n\nBoards are recommended to **write a negative number to sink to the bottom** (real devices have `-1`), so this field **has no lower bound**;\nreaders must tolerate `-1`.",
+      "type": "number"
+    }
+  },
+  "required": [
+    "title",
+    "zIndex"
+  ],
+  "description": "Board META type\n\nThe META row of the board document (`BOARD`), one per line (`type:\"META\"`): carries only the **board name** and **sort level**.\nA board is the unit that groups schematics and PCBs together in a project; it has no parent and no source field itself.\n\nThe board document's META row id is the **fixed singleton name** `META` (a **fixed singleton id**; see `TSingletonElementId`)."
+}

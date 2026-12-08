@@ -1,0 +1,251 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "on": {
+      "description": "Whether enabled",
+      "type": "boolean"
+    },
+    "row": {
+      "description": "Row count",
+      "type": "number"
+    },
+    "column": {
+      "description": "Column count",
+      "type": "number"
+    },
+    "rowSpacing": {
+      "description": "Row spacing (mil)",
+      "type": "number"
+    },
+    "columnSpacing": {
+      "description": "Column spacing (mil)",
+      "type": "number"
+    },
+    "onlyOutline": {
+      "description": "Whether to panelize outlines only",
+      "type": "boolean"
+    },
+    "horizontalStamp": {
+      "description": "Stamp-hole parameters\n\nOne way to **connect board to board / board to rail** during panelization: punch a **row of small holes** along the board edge (the boards snap apart along the holes).\nA row consists of `stampHoleGroupQuantity` groups, each with several holes; where each group lands on the edge is given by\n`center_percent`; when stamp holes are disabled, V-CUT is used instead (see the `on` field).\n\n⚠️ In 3.0 it is **not an independent data row**: it appears only as the **embedded** carrier of the `horizontalStamp` /\n`verticalStamp` fields of `TPanelize` (one horizontal, one vertical),\n**and the direction is expressed by its field position within `TPanelize`**.\n\nIts `id` (if it appears on disk on its own) is described in `TElementId` (normal form is random 16-char hex).",
+      "type": "object",
+      "properties": {
+        "on": {
+          "description": "Whether enabled (when disabled, V-CUT is used)",
+          "type": "boolean"
+        },
+        "stampHoleGroupQuantity": {
+          "description": "Number of stamp-hole groups",
+          "type": "number"
+        },
+        "stampHoleDiameter": {
+          "description": "Stamp-hole diameter (mil)",
+          "type": "number"
+        },
+        "stampHoleQuantityPerGroup": {
+          "description": "Stamp holes per group",
+          "type": "number"
+        },
+        "stampHoleSpacing": {
+          "description": "Stamp-hole spacing (mil)",
+          "type": "number"
+        },
+        "center_percent": {
+          "description": "Distance from each stamp-hole group to the left side of the board — **a ratio value (a decimal 0~1, not a percentage)**;\nactual coordinate = board outline left edge + ratio × board outline width; array elements correspond to each group.\nExample: `[0.3333, 0.6667]` means the two groups are at 1/3 and 2/3 of the board width respectively.\nWhen omitted, they are evenly distributed by group order: the i-th group takes `(i+1)/(group count+1)`.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "on",
+        "stampHoleGroupQuantity",
+        "stampHoleDiameter",
+        "stampHoleQuantityPerGroup",
+        "stampHoleSpacing"
+      ]
+    },
+    "verticalStamp": {
+      "description": "Stamp-hole parameters\n\nOne way to **connect board to board / board to rail** during panelization: punch a **row of small holes** along the board edge (the boards snap apart along the holes).\nA row consists of `stampHoleGroupQuantity` groups, each with several holes; where each group lands on the edge is given by\n`center_percent`; when stamp holes are disabled, V-CUT is used instead (see the `on` field).\n\n⚠️ In 3.0 it is **not an independent data row**: it appears only as the **embedded** carrier of the `horizontalStamp` /\n`verticalStamp` fields of `TPanelize` (one horizontal, one vertical),\n**and the direction is expressed by its field position within `TPanelize`**.\n\nIts `id` (if it appears on disk on its own) is described in `TElementId` (normal form is random 16-char hex).",
+      "type": "object",
+      "properties": {
+        "on": {
+          "description": "Whether enabled (when disabled, V-CUT is used)",
+          "type": "boolean"
+        },
+        "stampHoleGroupQuantity": {
+          "description": "Number of stamp-hole groups",
+          "type": "number"
+        },
+        "stampHoleDiameter": {
+          "description": "Stamp-hole diameter (mil)",
+          "type": "number"
+        },
+        "stampHoleQuantityPerGroup": {
+          "description": "Stamp holes per group",
+          "type": "number"
+        },
+        "stampHoleSpacing": {
+          "description": "Stamp-hole spacing (mil)",
+          "type": "number"
+        },
+        "center_percent": {
+          "description": "Distance from each stamp-hole group to the left side of the board — **a ratio value (a decimal 0~1, not a percentage)**;\nactual coordinate = board outline left edge + ratio × board outline width; array elements correspond to each group.\nExample: `[0.3333, 0.6667]` means the two groups are at 1/3 and 2/3 of the board width respectively.\nWhen omitted, they are evenly distributed by group order: the i-th group takes `(i+1)/(group count+1)`.",
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "on",
+        "stampHoleGroupQuantity",
+        "stampHoleDiameter",
+        "stampHoleQuantityPerGroup",
+        "stampHoleSpacing"
+      ]
+    },
+    "horizontalSize": {
+      "description": "Process rail parameters\n\n⚠️ **Do not add `direction` to the example**: real samples have no such key in `horizontalSize` / `verticalSize`;\nhorizontal / vertical is distinguished by its **position** within PANELIZE (whether `horizontalSize` or `verticalSize`).\nThe decoder injects a `direction` field itself (injecting `0` for horizontal and `1` for vertical),\nso **do not rely on this key when reading**.\n\nIn PCB / footprint documents it is the carrier of the `horizontalSize` / `verticalSize` fields of `TPanelize`;\nits `id` (if it appears on disk on its own) is described in `TElementId` (normal form is random 16-char hex).",
+      "type": "object",
+      "properties": {
+        "on": {
+          "description": "Whether enabled (when disabled, no process rails are used)",
+          "type": "boolean"
+        },
+        "sideHeight": {
+          "description": "Process rail height (mil)",
+          "type": "number"
+        },
+        "positionHoleDiameter": {
+          "description": "Locating-hole diameter (0 means no locating hole) (mil)",
+          "type": "number"
+        },
+        "markDiameter": {
+          "description": "Mark point diameter (0 means no Mark point) (mil)",
+          "type": "number"
+        },
+        "markExpansion": {
+          "description": "Mark point solder-mask expansion",
+          "type": "number"
+        },
+        "borderRadius": {
+          "description": "Process rail corner radius (mil)",
+          "type": "number"
+        }
+      },
+      "required": [
+        "on",
+        "sideHeight",
+        "positionHoleDiameter",
+        "markDiameter",
+        "markExpansion"
+      ]
+    },
+    "verticalSize": {
+      "description": "Process rail parameters\n\n⚠️ **Do not add `direction` to the example**: real samples have no such key in `horizontalSize` / `verticalSize`;\nhorizontal / vertical is distinguished by its **position** within PANELIZE (whether `horizontalSize` or `verticalSize`).\nThe decoder injects a `direction` field itself (injecting `0` for horizontal and `1` for vertical),\nso **do not rely on this key when reading**.\n\nIn PCB / footprint documents it is the carrier of the `horizontalSize` / `verticalSize` fields of `TPanelize`;\nits `id` (if it appears on disk on its own) is described in `TElementId` (normal form is random 16-char hex).",
+      "type": "object",
+      "properties": {
+        "on": {
+          "description": "Whether enabled (when disabled, no process rails are used)",
+          "type": "boolean"
+        },
+        "sideHeight": {
+          "description": "Process rail height (mil)",
+          "type": "number"
+        },
+        "positionHoleDiameter": {
+          "description": "Locating-hole diameter (0 means no locating hole) (mil)",
+          "type": "number"
+        },
+        "markDiameter": {
+          "description": "Mark point diameter (0 means no Mark point) (mil)",
+          "type": "number"
+        },
+        "markExpansion": {
+          "description": "Mark point solder-mask expansion",
+          "type": "number"
+        },
+        "borderRadius": {
+          "description": "Process rail corner radius (mil)",
+          "type": "number"
+        }
+      },
+      "required": [
+        "on",
+        "sideHeight",
+        "positionHoleDiameter",
+        "markDiameter",
+        "markExpansion"
+      ]
+    },
+    "mirrorBoard": {
+      "description": "Mirror board",
+      "type": "boolean"
+    },
+    "mirrorEvenRow": {
+      "description": "Flip even rows",
+      "type": "boolean"
+    },
+    "mirrorEvenCol": {
+      "description": "Flip even columns",
+      "type": "boolean"
+    },
+    "evenRowRotation": {
+      "description": "Rotation angle of even rows (degrees, **counter-clockwise positive**)",
+      "type": "number"
+    },
+    "evenColRotation": {
+      "description": "Rotation angle of even columns (degrees, **counter-clockwise positive**)",
+      "type": "number"
+    },
+    "showVCutIndicator": {
+      "description": "V-cut indicator",
+      "type": "boolean"
+    },
+    "vCutLayer": {
+      "description": "Layer",
+      "type": "number"
+    },
+    "markPosition": {
+      "description": "Mark point positions: **at most 4** (stored in the order top-left, top-right, bottom-left, bottom-right).\n\nEach element is **4 numbers**, giving the four distances from that mark point center to the outermost bbox:\n**`[to top, to right, to bottom, to left]`**.",
+      "type": "array",
+      "items": {
+        "type": "array"
+      }
+    },
+    "positionHolePosition": {
+      "description": "Locating-hole positions: same structure as `markPosition` (at most 4; each 4 numbers =\n`[to top, to right, to bottom, to left]` four distances), only carrying locating holes instead of mark points.",
+      "type": "array",
+      "items": {
+        "type": "array"
+      }
+    },
+    "panelizeVersion": {
+      "description": "Panelization version field",
+      "type": "string",
+      "enum": [
+        "1.0",
+        "1.1"
+      ],
+      "enumDescriptions": {
+        "1.0": "Panelization version 1.0",
+        "1.1": "Panelization version 1.1; Panelization version 1.1 (current default, same value as pro2; both members are intentional aliases)"
+      }
+    }
+  },
+  "required": [
+    "on",
+    "row",
+    "column",
+    "rowSpacing",
+    "columnSpacing",
+    "onlyOutline",
+    "horizontalStamp",
+    "verticalStamp",
+    "horizontalSize",
+    "verticalSize"
+  ],
+  "description": "Panelization\n\n**Only one per document** (`type:\"PANELIZE\"`), describing how this board is **panelized**: replicate the single board in a\n`row` × `column` array into one producible large board, and give the row/column spacing, whether to panelize outlines only,\nand the connection method between sub-boards.\n\nConnection and rail parameters are split into several sub-structures: stamp holes in `TPanelizeStamp` (one horizontal / one vertical),\nand the surrounding process rails in `TPanelizeSide` (one horizontal / one vertical); it also records the mirror board,\nthe even-row / even-column flip and rotation angles, the distance of Mark points and locating holes from the board edge, etc.\n\n⚠️ **This record is still persisted when panelization is disabled** (`on` false still carries a full payload) —\nit is a **settings snapshot**, not a switch for \"whether there is panelization\"; to check whether it is enabled, look at `on`.\n\nThe id is the **fixed singleton name** `\"PANELIZE\"` (for **fixed singleton ids** see `TSingletonElementId`)."
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "schematic": {
+      "description": "Document uuid — **ordinary document**\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written),\nand it **occupies no data line**.\n\n**16 lowercase hex characters**, randomly generated when the editor creates a document (or\nissued by the cloud). Ordinary documents (schematic / schematic page / PCB / panel / symbol /\nfootprint / device / board …) all use it.\nUse it to **fetch that document from the project library / cache**.\n\n⚠️ **Do not confuse it with a primitive id**: a primitive id identifies \"one line in a\ndocument\", a document uuid identifies \"which document\".",
+      "type": "string"
+    },
+    "title": {
+      "description": "Document name",
+      "type": "string"
+    },
+    "source": {
+      "description": "Source: `<source-entry uuid>|<source-project uuid>` two-part form (project library only)\n\nSegment 2 is **the source project's uuid** (not an in-library path); **an entry created inside the project is an empty string**.\n\nHow to use it for lookup: split on `|` into `[entry uuid, library identifier]`, then use segment 2 as the **`path` (library identifier)**\nto fetch the entry by segment 1 from that library.",
+      "type": "string"
+    },
+    "zIndex": {
+      "description": "Sort size: **may be `null`** (`null` means \"unset\", a normal value rather than a missing field)\n\n⚠️ **Write-side difference**: schematic / simulation schematic / PCB / panel write `null` for 0 or default when saving\n(`zIndex: data.zIndex || null`); only schematic pages and simulation pages pass through as-is.",
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "schematic",
+    "title",
+    "source",
+    "zIndex"
+  ],
+  "description": "Schematic page META type\n\nThe META row of the schematic page document (`SCH_PAGE`), one per line (`type:\"META\"`): document name, source, sort,\nplus `schematic` — **which schematic it belongs to** (a schematic is a container, and a page is one specific page within it).\n\n⚠️ This type's `zIndex` is **passed through as-is**; unlike other documents it does not rewrite 0 / default to `null`.\n\nThe schematic page document's META row id is the **fixed singleton name** `META` (a **fixed singleton id**; see `TSingletonElementId`)."
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "docType": {
+      "description": "File header type enum\n\nOriginally declared in `type/public.ts`, migrated here on 2026-09-18: the format-skill generator\ncollects types by glob and does not recurse along imports, so declarations under public.ts were\nnot picked up (causing DOCHEAD validation to fail as well). public.ts still re-exports them as-is,\nso the public API is unchanged. This also replaces the outdated copy in this file that lacked\nDOCHEAD / EDIT_HEAD.",
+      "type": "string",
+      "enum": [
+        "DOCHEAD",
+        "EDIT_HEAD",
+        "SCH",
+        "SCH_PAGE",
+        "PCB",
+        "PANEL",
+        "PANEL_LIB",
+        "SYMBOL",
+        "FOOTPRINT",
+        "DEVICE",
+        "BLOB",
+        "INSTANCE",
+        "CONFIG",
+        "BOARD",
+        "FONT",
+        "VARIANT",
+        "COMPONENT_GROUP",
+        "COMPONENT_GROUP_DATA",
+        "SIMULATION",
+        "SIMULATION_SCH"
+      ],
+      "enumDescriptions": {
+        "DOCHEAD": "Document header identifier",
+        "EDIT_HEAD": "Edit header identifier",
+        "SCH": "Schematic",
+        "SCH_PAGE": "Schematic page",
+        "PANEL": "Panel",
+        "PANEL_LIB": "Panel library",
+        "SYMBOL": "Symbol",
+        "FOOTPRINT": "Footprint",
+        "DEVICE": "Device",
+        "BLOB": "Binary data",
+        "INSTANCE": "Instance attribute",
+        "CONFIG": "Configuration file",
+        "BOARD": "Board",
+        "FONT": "Font",
+        "VARIANT": "Variant",
+        "COMPONENT_GROUP": "Component group",
+        "COMPONENT_GROUP_DATA": "Component group data",
+        "SIMULATION": "Simulation page",
+        "SIMULATION_SCH": "Simulation schematic"
+      }
+    },
+    "uuid": {
+      "description": "Document unique identifier, in several shapes (do **not parse it as \"always 16 hex\ncharacters\"**):\n- **Ordinary document**: 16 lowercase hex characters, e.g. `\"ae038fff0b42ee51\"`\n- **Constant document**: the type name itself, e.g. `FONT` / `CONFIG` / `BLOB`\n- **Host-embedded document**: `<host uuid>_<host inner-shell id>`, real sample `\"52caa9452ee66dee_ie6750\"`\n- **Instance document**: contains `_$` and `~` as two levels of separators, real sample\n`\"3c810a1544706db5_$30968987fbc1647d~ie0_$bbbca101b360e299\"`\n- **Group data**: `<instancePath>@<groupUuid>`\n\n⚠️ The above are only **shape templates**, not a field whitelist — seeing `_` / `~` / `@` or\nnon-hex characters is normal.",
+      "type": "string"
+    },
+    "client": {
+      "description": "Client identifier, 16 lowercase hex characters",
+      "type": "string",
+      "pattern": "^[a-f0-9]{16}$"
+    },
+    "updateTime": {
+      "description": "Document last-update time: the timestamp written on save (milliseconds).\n\nIt also serves as the source for the document version — when writing to disk, if\n`version` is not passed explicitly, this field's string form is used.",
+      "type": "number"
+    },
+    "version": {
+      "description": "Document version string: falls back to the string form of updateTime when not passed\nexplicitly on write, so it usually equals updateTime; when passed explicitly it can indicate\nwhich version this document came from.",
+      "type": "string"
+    },
+    "user": {
+      "description": "User information",
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "description": "User uuid: **account-level identifier** (stable for the same user across projects and\ndocuments), issued by the server. Appears as `user.uuid` in the document head;\n`EDIT_HEAD.uuid` is also this value (see `TEditHead.uuid`).",
+          "type": "string"
+        },
+        "nickname": {
+          "description": "User nickname",
+          "type": "string"
+        },
+        "username": {
+          "description": "User name",
+          "type": "string"
+        },
+        "avatar": {
+          "description": "User avatar",
+          "type": "string"
+        }
+      },
+      "required": [
+        "uuid",
+        "nickname",
+        "username"
+      ]
+    },
+    "ticket": {
+      "description": "Logical clock for this document head: from the same source as the outer ticket on the\ndocument head's line; used for ordering by the eventual-consistency framework.",
+      "type": "number"
+    },
+    "editVersion": {
+      "description": "Editor version that wrote this document (e.g. `4.1.54.b0965573`), injected automatically\non save.",
+      "type": "string"
+    },
+    "firstTicket": {
+      "description": "Logical clock when the document was first created, used for ordering to guarantee\nconsistency (Git-diff friendly).",
+      "type": "number"
+    }
+  },
+  "required": [
+    "docType",
+    "uuid",
+    "client"
+  ],
+  "description": "Document head type\n\n⚠️ It is the **first line of every document**: the shell looks like `{\"type\":\"DOCHEAD\"}||{...}`\nor `{\"type\":\"DOCHEAD\",\"ticket\":N}||{...}` — there is **no `id`**; the writer decides `ticket`,\nthe save path **does write it** (`JSON.stringify({ type: EHeaderType.DOCHEAD, ticket })` in\n`ProConsistencyManager`), and the parser reads it too.\n\n[Eventual consistency / deletion semantics]Both rule sets are **framework-level** and apply to\nall document domains, so they are not written on this type — see the \"Eventual consistency\" and\n\"How deletion is expressed\" sections of the format-skill output's `SKILL.md`."
+}

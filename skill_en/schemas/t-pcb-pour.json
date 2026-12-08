@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "partitionId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "groupId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": "string"
+    },
+    "layerId": {
+      "description": "Layer code.\n\n**See `ELayerCode` for which number is which layer** — that is the enum of layer codes (`1` = top layer, `47` = hole layer …),\nand it lists the **layer type string name** corresponding to each code.\n\n⚠️ The type is written as **`number | ELayerCode`** rather than the enum alone: in real data the layer code is just a plain number,\nand consumers widely pass values as `number`; narrowing to the enum would break those construction sites at compile time.",
+      "type": "number"
+    },
+    "locked": {
+      "description": "Whether locked: once locked it **cannot be dragged, deleted, resized with mouse/keyboard, or reshaped**.\nIt is actually intercepted by a **lock dialog** (`ActionForLockedObjectsDialog`); the user can choose\n\"unlock and continue\" in the dialog, so it is not a hard prohibition.",
+      "type": "boolean"
+    },
+    "zIndex": {
+      "description": "Stacking order within the same layer (render sort key; no height semantics in the format).\n\n**It is an independent field, not derived from id**: in 3.0 it is written as **-1** when unset (the implementation is\n`_zIndex || -1`; real data shows `\"zIndex\":-1` more than 4 thousand times). **Exception**: the default bodies of `ATTR` / `META`\nwrite `null` directly.\n\n\"Derived from the trailing number of the id\" is **2.0 semantics** (2.0 `getZIndex` + `idReg`; that regex also\ncannot match 3.0 random 16-char hex ids). **Do not derive 3.0 values that way.**\n\n⚠️ **VIA is a special case: 3.0 writing does not emit this key** — the writer switch has **no** zIndex branch\n(though the slot table has the slot); when the value is `undefined` it is dropped entirely by JSON serialization.\nBut **2.0-legacy VIA rows with `zIndex` still occur in real stored data** (of a 15455-row VIA sample,\n10404 payloads contain the key, whose value exactly equals the trailing number of the id — the \"2.0 semantics\" above).\n**Do not assume it is absent when reading.**",
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": -1
+    },
+    "netName": {
+      "description": "NET, net name",
+      "type": "string"
+    },
+    "width": {
+      "description": "Stroke width (mil)",
+      "type": "number"
+    },
+    "name": {
+      "description": "Pour name",
+      "type": "string"
+    },
+    "order": {
+      "description": "Pour priority",
+      "type": "number"
+    },
+    "path": {
+      "description": "PCB complex polygon\n\n⚠️ **This type is not a primitive and occupies no data line**: it is the **path field type for\nshapes with holes / multiple rings** (`BOARD` / `FILL` / `REGION` / `POUR` / `IMAGE` / `SHELL`,\netc.); no standalone record exists on disk.\n\n**Definition**: an array of several **single polygons** (`TPcbSinglePolygon`).\nTogether with a **fill rule** it combines multiple rings into one region, expressing the result\nof **boolean operations** such as `and` / `not`; the most common use is **a polygon with holes**\n(board-outline cutouts, pour keep-out regions, etc.).\n\n## Fill rule\nThe format has **no such field**, and the implementation is not single:\n- when **doing boolean operations / merging polygons** it explicitly passes `NONZERO`\n(`Simplify(NONZERO, …)`, `mergePolyline`);\n- when **deciding \"is a point inside this multi-ring shape\"** it uses the **even-odd rule**\n(`result = !result` across sub-rings).\n\nThe two rules agree under the canonical \"outer contour clockwise + inner hole counterclockwise\"\nconvention, so the difference is usually unobservable; but **do not treat it as \"always\nnonzero\"**. (⚠️ The 2.0 doc's `nonezero` is a typo; the implemented enum name is `NONZERO`.)\n\n## Same structure, read differently by primitives — two dimensions, one-to-one in the current implementation\n\n**1. Meaning of multiple elements in the array** (annotated per field):\n- **[outer contour + inner holes]**: the first sub-path is the outer contour, each following\nsub-path is an inner hole\n(`BOARD` / `PARTITION` / `REGION` / `POUR` / `SHELL` / `SHELLCUT` / `SHELL_ENTITY`);\n- **[side by side]**: each sub-path is an **independent** polygon, **not** a nested relation\n(`FILL` / `IMAGE` / `FPC_FILL` / `TPourFill.path`).\n\n**2. Whether the reader consumes all sub-paths**: one-to-one with item 1 — the\n[outer contour + inner holes] tier **takes only the first sub-path** (the decoder's `finish()`\ndoes `path = path[0]`), the [side by side] tier **parses the whole thing**.\n\n⚠️ Boundary: `path = path[0]` **happens only in `finish()` (initial load)**; the incremental\nupdate's `load()` does not trim and walks all sub-paths. That is, **inner holes are currently not\nrendered afterwards**; still write rings in full per convention when writing data, but do not\nexpect them to be used.\n\n## Direction convention\nSub-paths are written by convention: **outer contour clockwise, inner holes counterclockwise**\n(serving the fill rule above).",
+      "type": "array"
+    },
+    "pourType": {
+      "description": "Pour type definition",
+      "type": "object",
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "pourType": {
+              "description": "Solid fill",
+              "type": "string",
+              "enum": [
+                "SOLID"
+              ],
+              "enumDescriptions": {
+                "SOLID": "Solid fill"
+              }
+            },
+            "fineness": {
+              "description": "Minimum pour fineness",
+              "type": "number"
+            }
+          },
+          "required": [
+            "pourType",
+            "fineness"
+          ],
+          "description": "Solid fill"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "pourType": {
+              "description": "Line fill",
+              "type": "string",
+              "enum": [
+                "GRID_LINE",
+                "HORIZONTAL_LINE",
+                "VERTICAL_LINE"
+              ],
+              "enumDescriptions": {
+                "GRID_LINE": "Grid line fill",
+                "HORIZONTAL_LINE": "Horizontal line fill",
+                "VERTICAL_LINE": "Vertical line fill"
+              }
+            },
+            "angle": {
+              "description": "Fill line angle (**not** a freely rotatable angle): on disk it can only be `0` or `45`\n(`45` = 45° grid fill); any other value is judged invalid.",
+              "type": "number"
+            },
+            "strokeWidth": {
+              "description": "Stroke width (mil)",
+              "type": "number"
+            },
+            "strokeSpacing": {
+              "description": "Line spacing (mil)",
+              "type": "number"
+            }
+          },
+          "required": [
+            "pourType",
+            "angle",
+            "strokeWidth",
+            "strokeSpacing"
+          ],
+          "description": "Line fill"
+        }
+      ]
+    },
+    "keepIsland": {
+      "description": "Whether to keep islands",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "groupId",
+    "layerId",
+    "locked",
+    "zIndex",
+    "netName",
+    "width",
+    "name",
+    "order",
+    "path",
+    "pourType",
+    "keepIsland"
+  ],
+  "description": "Pour outline\n\nA **pour outline** in the PCB / footprint domain, one record per line (`type:\"POUR\"`): it describes \"where the copper is poured,\nwhat shape it is poured into, which net it belongs to\" (`path` + `netName`) — **not the final copper itself**;\nthe actually poured copper is carried by the separate **pour result** (see `TPcbPoured`).\n\nCompared with earlier pour implementations, the substantive difference is **support for complex polygons**: a pour region **can have holes**,\nso in principle a polygon converted from text outlines can also be used directly as a pour region.\n\nOne board has multiple pour outlines, whose coverage order is decided by `order` (pour priority).\n\nThe id is generated by the editor (random 16-char hex); see `TElementId` for its form."
+}

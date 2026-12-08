@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "LESS",
+    "MID",
+    "MORE"
+  ],
+  "enumDescriptions": {
+    "LESS": "Fewer",
+    "MID": "Medium",
+    "MORE": "More"
+  },
+  "description": "Auto routing - via quantity"
+}

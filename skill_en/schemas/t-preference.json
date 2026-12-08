@@ -1,0 +1,188 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "startTrackWidthFollowLast": {
+      "description": "Whether the initial track width follows the last setting",
+      "type": "boolean"
+    },
+    "lastTrackWidth": {
+      "description": "Last track width (mil)",
+      "type": "number"
+    },
+    "startViaSizeFollowLast": {
+      "description": "Whether the initial via size follows the last setting",
+      "type": "boolean"
+    },
+    "lastViaInnerDiameter": {
+      "description": "Last via inner diameter (mil)",
+      "type": "number"
+    },
+    "lastViaDiameter": {
+      "description": "Last via outer diameter (mil)",
+      "type": "number"
+    },
+    "snap": {
+      "description": "Whether to snap automatically",
+      "type": "boolean"
+    },
+    "snapScope": {
+      "description": "Snap scope\n\nThe \"object snap scope\" of PCB / footprint canvases, used by the `snapScope` field of `TPreference` --\nit decides **which layers to search for snap targets on** during mouse snapping.\n\n⚠️ **What is written on disk is the member value itself** (`\"ALL_LAYERS\"` / `\"CURRENT_LAYER\"`),\n**not a numeric code** -- do not write `\"0\"` / `\"1\"` when generating data.",
+      "type": "string",
+      "enum": [
+        "ALL_LAYERS",
+        "CURRENT_LAYER"
+      ],
+      "enumDescriptions": {
+        "ALL_LAYERS": "All layers: objects on any visible layer can be snap targets",
+        "CURRENT_LAYER": "Current active layer only: only snap to objects on the current active layer"
+      }
+    },
+    "routingMode": {
+      "description": "Routing mode",
+      "type": "string",
+      "enum": [
+        "NONE",
+        "PUSH",
+        "SURROUND",
+        "OBSTRUCT",
+        "SURROUND&PUSH"
+      ],
+      "enumDescriptions": {
+        "NONE": "None",
+        "PUSH": "Push",
+        "SURROUND": "Surround",
+        "OBSTRUCT": "Obstruct",
+        "SURROUND&PUSH": "Surround and push"
+      }
+    },
+    "routingCorner": {
+      "description": "Routing corner mode",
+      "type": "string",
+      "enum": [
+        "L45",
+        "L90",
+        "L",
+        "R45",
+        "R90",
+        "R"
+      ],
+      "enumDescriptions": {
+        "L45": "Line 45 degrees",
+        "L90": "Line 90 degrees",
+        "L": "Free-angle line",
+        "R45": "Arc 45 degrees",
+        "R90": "Arc 90 degrees",
+        "R": "Free-angle arc"
+      }
+    },
+    "removeLoop": {
+      "description": "Whether routing automatically removes loops",
+      "type": "boolean"
+    },
+    "rotatingObject": {
+      "description": "Whether single-object rotation",
+      "type": "boolean"
+    },
+    "trackFollow": {
+      "description": "Whether tracks follow footprint movement.\n\n⚠️ **In real data `null` is the norm** (project files show `\"trackFollow\":null` dozens of times,\n`false` only single digits); `null` means unset and handled by default, so the type is widened to nullable.",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "stretchTrackMinCorner": {
+      "description": "Minimum corner ratio when stretching a track (relative to stroke width)",
+      "type": "number"
+    },
+    "preferenceConfig": {
+      "description": "Source of the layer stackup preference",
+      "type": "string"
+    },
+    "realTimeUpdateUnusedLayers": {
+      "description": "Whether to automatically remove unused pads",
+      "type": "boolean"
+    },
+    "unusedPadRange": {
+      "description": "Scope for removing unused pads",
+      "type": "string",
+      "enum": [
+        "ALL",
+        "PAD",
+        "VIA"
+      ],
+      "enumDescriptions": {
+        "ALL": "All",
+        "PAD": "Pads only",
+        "VIA": "Vias only"
+      }
+    },
+    "pushVia": {
+      "description": "Push via",
+      "type": "string",
+      "enum": [
+        "OPTIMIZA_OPEN",
+        "OPTIMIZA_NONE"
+      ],
+      "enumDescriptions": {
+        "OPTIMIZA_OPEN": "Enabled",
+        "OPTIMIZA_NONE": "Disabled"
+      }
+    },
+    "pathOptimization4BePushed": {
+      "description": "Path optimization of pushed wires",
+      "type": "string",
+      "enum": [
+        "NONE",
+        "SINGLE",
+        "ALL"
+      ],
+      "enumDescriptions": {
+        "NONE": "None",
+        "SINGLE": "Single segment",
+        "ALL": "Full path"
+      }
+    },
+    "currentPathOptimization4BePushed": {
+      "description": "Current wire path optimization",
+      "type": "string",
+      "enum": [
+        "OPTIMIZA_STRONG",
+        "OPTIMIZA_WEAK",
+        "OPTIMIZA_NONE"
+      ],
+      "enumDescriptions": {
+        "OPTIMIZA_STRONG": "Strong optimization",
+        "OPTIMIZA_WEAK": "Weak optimization",
+        "OPTIMIZA_NONE": "No optimization"
+      }
+    },
+    "removeCircuitsContainingVias": {
+      "description": "Remove loops that contain vias",
+      "type": "boolean"
+    },
+    "removeAntenna": {
+      "description": "Remove antenna",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "startTrackWidthFollowLast",
+    "lastTrackWidth",
+    "startViaSizeFollowLast",
+    "lastViaInnerDiameter",
+    "lastViaDiameter",
+    "snap",
+    "routingMode",
+    "routingCorner",
+    "removeLoop",
+    "rotatingObject",
+    "trackFollow",
+    "stretchTrackMinCorner",
+    "preferenceConfig",
+    "realTimeUpdateUnusedLayers",
+    "unusedPadRange",
+    "pathOptimization4BePushed"
+  ],
+  "description": "Preference\n\n**Only one per document** (`type:\"PREFERENCE\"`): remembers the **values and habits** of the user last operation\nso the next operation can reuse them — last used track width and via size, routing mode and corner mode, push and path optimization,\nauto snap, whether tracks follow footprint movement, unused pad handling, etc.\n\n⚠️ It records the **default values during operation**, **not design constraints** — the real constraints (clearance, width range, etc.)\nlive in the design-rule set; do not parse this type as rule data.\n\nThe id is the **fixed singleton name** `\"PREFERENCE\"` (for **fixed singleton ids** see `TSingletonElementId`)."
+}

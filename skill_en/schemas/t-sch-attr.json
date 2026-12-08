@@ -1,0 +1,182 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "groupId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": "string"
+    },
+    "zIndex": {
+      "description": "Stacking order within the same layer: a render sort key; the smaller the value, the lower it is (the format has no height semantics)",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "partId": {
+      "description": "PART id — a primitive id pointing at **a `PART` line**\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\n⚠️ It is **not** a uuid, nor the uuid of a symbol document — it is the `id` of a `PART` line\n**inside a symbol document**.\n\n## Same field, two usages (**depending on whether this document is a schematic page or a symbol page**)\n\n- **A component in a schematic page (SCH_PAGE)**: this field points to **another document** —\nyou must first go to the **symbol document** identified by the component's `key:\"Symbol\"`\nattribute to find the corresponding `PART` line. The schematic page document itself **has no\n`PART` line**.\n- **A symbol page (SYMBOL) itself**: this field is the `PART` line **in this document** — no\ncross-document lookup.\n\nSo whether a cross-document lookup is needed depends on **this document's type**, not the field value.",
+      "type": "string"
+    },
+    "yAxisDirection": {
+      "description": "Y-axis direction flag in atom data (**used only by the eprj3 local file format**).\n---\n## ⚠️ First, be clear: this is a flag between **two coordinate systems**\n| Value | Which coordinate system | Direction of increasing y | Used by |\n| ---- | ---- | ---- | ---- |\n| `down` | **Screen coordinate system** (graphics convention) | **Downward** — origin at top-left, larger y is closer to the bottom of the screen | Editor internals and cloud. **Cloud format always uses it**, and it is the default semantics of this field |\n| `up` | **Cartesian coordinate system** (math convention) | **Upward** — larger y is higher | **Only** eprj3 local folder projects: plugins, JS API `eda.*`, and the library source system all interpret coordinates with Y up |\nIt marks **which coordinate system these coordinate numbers use**, **not** the orientation of the primitive on screen,\nand is also unrelated to `rotation` / `isMirror`.\nFor the same geometric shape, the **numbers under the two coordinate systems are negatives of each other** (only y is flipped, x is unchanged):\nso \"writing an eprj3 local file\" = negate the y of screen coordinates into Cartesian coordinates and then tag `up`;\n\"reading back\" = negate again to screen coordinates and strip this field — **flipping twice always returns to the original**.\n## Values\n- `up` — **Cartesian coordinate system (Y up)**. The coordinates of this row have been written with Y up, i.e. **already flipped**.\nAlways write it when writing eprj3 local files.\n- `down` — **Screen coordinate system (Y down)**, i.e. the normal semantics of editor internals and the cloud.\n⚠️ **A missing field is equivalent to `down`** (cloud format / cloud / cache / real-time sync / old local files before this change\ndo not carry this field). So \"reading `down`\" and \"the field does not exist at all\" are **the same thing**;\ndo not use \"whether the field exists\" to distinguish these two cases.\nAdding/removing this field and the coordinate flip are handled by the flip table on the implementation side (`addUpAndFlipY` / `stripUpAndFlipY`);\n**the business layer should not be aware of it** (it is stripped when reading from disk).\nThe implementation only recognizes the literal `up`: any other value (or rows already stripped) is treated as cloud format with no flip and no deletion.\n---\n## Which fields are flipped (**write/read according to this table when generating data**)\nBackground: an eprj3 folder project is the only externally readable carrier (plugins, JS API, and the library source system all interpret\ncoordinates with **Y up**), while editor internals and the cloud always use **Y down**. When writing a local file, negate y and\ntag this field; when reading back, negate again and strip this field.\n**Only the schematic family participates** (`SCH` / `SCH_PAGE` / `SIM_SCH` / `SIMULATION` / `SYMBOL`).\n`FOOTPRINT` / `DEVICE` / `BLOB` / `PCB` segments are **passed through verbatim** — PCB y semantics have been\nconsistent with 3.0 since 2.0, never negated, and are outside this conversion.\n| Primitive | Flipped fields |\n| ---- | ---- |\n| `ATTR` / `TEXT` / `PIN` / `COMPONENT` | `y` |\n| `CANVAS` | `originY` |\n| `LINE` | `startY`, `endY` |\n| `ARC` | `startY`, `referY`, `endY` |\n| `OBJ` / `TABLE` | `startY` |\n| `CIRCLE` / `ELLIPSE` | `centerY`, plus the **embedded `text.y`** |\n| `RECT` / `MASK_REGION` | `dotY1`, `dotY2` (`RECT` additionally has embedded `text.y`) |\n| `POLY` | the `y` of **each element** in the `points` array |\n| `BEZIER` | the **odd indices** of the `controls` array (i.e. the y component of each point) |\n| `BUSENTRY` | `pointY` |\n| `BUS` | the `pointY` of **each access point** in `busEntry` |\n**The following are never flipped**:\n- **Primitives with no coordinates at all**: `META` / `GROUP` / `WIRE` / `PART` / `NG_SETTING` /\n`ELE_PLACEHOLDER` — such rows are **passed through verbatim** (not even JSON-parsed, so they do not carry this field).\n⚠️ Note `WIRE` is not flipped, but its member `LINE` is; `PART` is not flipped, and the extra\n`BBOX` it has on real machines is likewise passed through untouched.\n- **Non-coordinate fields**: `rotation`, `isMirror`, `zIndex`, and **all magnitude fields**\n(`height` / `radius` / `radiusX` / `radiusY` / `length` / `expandHeight` /\n`rowSizes` / `colSizes` / `lineHeight`). They are not coordinates; leaving them untouched on both sides is required to guarantee\n\"flipping twice returns to the original\".\n⚠️ The discriminator is the **(document type, primitive type) double key**, not just the primitive name: `POLY` in the schematic domain is\n`points` (point array) but in the footprint domain is `path` (path string), **same name but different meaning**; dispatching by primitive name alone would also flip\nthe footprint polygon without error.",
+      "type": "string",
+      "enum": [
+        "up",
+        "down"
+      ]
+    },
+    "locked": {
+      "description": "Whether locked. This key is systematically missing in legacy real-world exports, so this type marks it optional (other field semantics are the same as `TSchBase.locked`).",
+      "type": "boolean"
+    },
+    "parentId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": "string"
+    },
+    "key": {
+      "description": "Attribute key (together with `value` forms the key-value pair).\n## Two key differences from the PCB side\n- **The empty string is rejected here**: schematic consistency validation explicitly requires `key` to be non-empty\n(the `Attr` branch `if (!data.key) return false;`). There is no such check on the PCB side.\n- The value set is dominated by schematic semantics and only **partially overlaps** the PCB side.\n## This is an **open set**\nThe writer has no whitelist; custom keys are legal. Below are the **values that are used**, not the **values that are allowed**.\n## Common (the magnitudes in parentheses are measured occurrences)\n- `NET` — net name (most)\n- `Device` / `Name` / `Symbol` / `Designator` / `Unique ID` — device / name / symbol / designator / unique ID\n- `Value` / `Footprint` / `Description` / `Manufacturer Part` / `Supplier Part` — value / footprint / description / manufacturer part / supplier part\n⚠️ **The meaning and value rules of the three attribute names `Device` / `Symbol` / `Footprint` are completely consistent\nacross all document domains**: `value` **is always \"the document-header uuid of the corresponding document\"** (device document / symbol document / footprint document),\nwith no exceptions and no derivation or encoding rules — take the value and use it directly to fetch that document from the project library.\n(The same-named `DeviceName` / `SymbolName` / `FootprintName` are JSON strings of `{uuid,name,source}`;\nsee `TMSchComponent`; do not confuse them with these three.)\n- `Global Net Name` — global net name\n- `_NETLABEL_` — floating net label\n- `NO_CONNECT` — no-connect marker\n- `Relevance` — associated elements (wires / shapes / net markers)\n- `Pin Name` / `Pin Number` / `Pin Type` — pin name / number / type (host is a pin;\n`Pin Name` supports `~` low-level overline, see the `value` of this type)\n- `Origin Footprint` — source footprint name\n- `Reuse Block` / `Group ID` / `Channel ID` / `Multi-Part Group` — reuse block / group / channel / multi-part group\n(`Multi-Part Group` is the persisted key related to multi-part; `PartNumber` / `PartCount` / `Part Name`\nare panel fields, not ATTR keys in the file, see the multi-part semantics of `TPart`)\n- `Add into BOM` / `Convert to PCB` — add to BOM / convert to PCB, value `\"yes\"` / `\"no\"`\n- `3D Model` / `3D Model Title` / `3D Model Transform` — 3D model related\n## Key groups that appear only on the schematic side\n- **Sheet frame / title block**: `Title Block`, `Border`, `Title Block Position`, `Width`, `Height`,\n`Region Start`, `X Region Count`, `Y Region Count`, `Blade Width`, `Color`\n- **Sheet variables** (the `@` prefix): `@Create Date`, `@Project Name`, `@Page No`,\n`@Schematic Name`, `@Board Name`, etc.\n- **Title-block text**: `CompanyName`, `DrawnBy`, `CheckedBy`, `ApprovedBy`, `Address1`...`Address4`,\n`SheetNumber`, `SheetTotal`, `DocumentNumber`, `Revision`, `Part Number` (part number) etc.\n- **Device template attributes**: `Manufacturer`, `Datasheet`, `Tolerance`, `Temperature Coefficient`,\n`Voltage Rated`, `LCSC Part Name` etc. (brought in by the device library)\nThe values of `Device` / `Symbol` / `Footprint` are **the corresponding document uuid**, i.e. `TDocUuid`:\n16-character lowercase hexadecimal, identifying \"which document\" rather than \"which row in the document\".\n## Device-identity related keys\n- `Designator` — designator. Each part of a multi-part device displays `{designator}.{multi-part index}` (see `TPart`).\n- `Unique ID` — **physical device instance identifier**, shaped like `gge<N>` on real machines (empty strings also occur). Cross-page, netlist,\nPCB, and assembly variants rely on it to recognize \"the same device\"; **the COMPONENTs of the same multi-part device must share the same value**,\nand missing / duplicate / inconsistent values across parts are reassigned during netlist generation.\n## Reuse-block related keys (Reuse Block / Group ID / Channel ID / Batch Reuse)\nThese keys associate **instances placed from a reuse module (CBB)** with the source reuse block.\nThe first three keys are also automatically added when placing ordinary devices (value is the empty string), so \"having the key\" does not mean it came from a reuse block.\n- `Reuse Block` — **name of the source reuse schematic** (taken from the source sheet schematicName when placing).\n- `Group ID` — **group number of the reuse-block instance**: the same for all devices of one placement, incremented on consecutive placements;\nthe combination name the instance joins is `${Reuse Block}_${Group ID}`.\n- `Channel ID` — **channel identifier**: records the source channel / source device this device corresponds to in the reuse block. Placing reuses\nthe existing Channel ID of the source symbol; if the source symbol has none, it degrades to its `displayId` (older symbols use\n`$<source sheet uniqueNumber><source primitive id>`).\n- `Batch Reuse` — **batch reuse range**, the value is a JSON array string `[start group number, end group number]`\n(`[0,0]` or empty string means unset), appearing only on block symbols.\n⚠️ The attribute `Group ID` and the primitive field `groupId` **are two different things**: the former is the reuse-block instance group number (a string),\nthe latter is group membership (pointing to a `GROUP` row id); do not mix them up.\n## Network and connection related keys\n- `NET` — **the net name of a wire / bus group**. It is not written in the `WIRE` / `BUS` payload but attached to the group members\n`ATTR` (`parentId` points to the group row id); a bus name may carry a range, e.g. `BUS[0:5]`.\n- `Name` — the net name of a net label / net port / net flag (they are `COMPONENT`s). A name starting with `~`\nmeans **low level (active low)** and is displayed with an overline on the canvas (rule see `value` of this type).\n- `Global Net Name` — global net name (settable on net flags / ports; the `~` low-level rule also applies).\nWhen set, the `NET` of wires connected to that flag / port must match it (design rules enforce this).\n- `_NETLABEL_` — floating net label; `NO_CONNECT` — the no-connect marker of a pin, value `\"yes\"` / `\"no\"`.\n- `Relevance` — a list for jumping to associated elements. The editor **recomputes** it by geometry when displaying;\nthe value in the file is only historical data; **do not treat it as a foreign key** for resolving ownership or deciding deletion.",
+      "type": "string"
+    },
+    "value": {
+      "description": "Attribute Value\n⚠️ `~` is an **overline marker**, used to indicate **low level (active low)**:\n- Prefix a text with one `~` (e.g. `~CS`) — everything from the `~` to the end of the line is displayed with an overline;\n- Use in pairs (e.g. `~RST~`) — only the text between the two `~` gets an overline; a final unclosed `~`\nstill applies an overline to the end of the line; multi-line text is paired **per line**.\n`~` itself is not displayed, but **the original text is kept in `value`** (net-name comparison / export still uses the original with `~`).\nScope of effect (3.0): **pin names** `Pin Name`, and the `Name` / `Global Net Name` of **net labels / net ports / net flags**;\na `~` in ordinary attribute values does not render an overline.",
+      "type": "string"
+    },
+    "keyVisible": {
+      "description": "Whether to show Key",
+      "type": "boolean"
+    },
+    "valueVisible": {
+      "description": "Whether to show Value",
+      "type": "boolean"
+    },
+    "x": {
+      "description": "Position X: the position of an attribute that has never been shown is fixed at null (0.01 inch)",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "y": {
+      "description": "Position Y: the position of an attribute that has never been shown is fixed at null (0.01 inch)",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "rotation": {
+      "description": "Rotation angle (in degrees, **counter-clockwise positive**), rotating around the position",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 360
+    },
+    "version": {
+      "description": "Indicates it comes from version 2.0",
+      "type": "string",
+      "enum": [
+        "2.0"
+      ]
+    },
+    "color": {
+      "description": "Font color: `\"#RRGGBB\"` hexadecimal color value; null means use the theme default color",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fillColor": {
+      "description": "Font background color: `\"#RRGGBB\"` hexadecimal color value; null means no background / use theme default\n⚠️ **Semantics change with the host**: only on a **TABLE cell** is it a true background color;\non TEXT / ATTR it is the same source as `color` (the same color field), and **the decoder does not read it at all**\n(only `color`); do not depend on it as an independent field.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fontFamily": {
+      "description": "Font family",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fontSize": {
+      "description": "Font size, in the same unit as coordinates",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "underline": {
+      "description": "Whether to add underline",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "italic": {
+      "description": "Whether italic",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "fontWeight": {
+      "description": "Whether bold",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "align": {
+      "description": "Alignment mode",
+      "type": "string",
+      "enum": [
+        "LEFT_BOTTOM",
+        "CENTER_BOTTOM",
+        "RIGHT_BOTTOM",
+        "LEFT_MIDDLE",
+        "CENTER_MIDDLE",
+        "RIGHT_MIDDLE",
+        "LEFT_TOP",
+        "CENTER_TOP",
+        "RIGHT_TOP"
+      ],
+      "enumDescriptions": {
+        "LEFT_BOTTOM": "Left bottom",
+        "CENTER_BOTTOM": "Center bottom",
+        "RIGHT_BOTTOM": "Right bottom",
+        "LEFT_MIDDLE": "Left middle",
+        "CENTER_MIDDLE": "Center middle",
+        "RIGHT_MIDDLE": "Right middle",
+        "LEFT_TOP": "Left top",
+        "CENTER_TOP": "Center top",
+        "RIGHT_TOP": "Right top"
+      }
+    },
+    "strikeout": {
+      "description": "Whether to add strikethrough. This key is systematically missing in legacy real-world exports, so this type marks it optional (other field semantics are the same as `FontStyleBase.strikeout`).",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "zIndex",
+    "parentId",
+    "key",
+    "value",
+    "keyVisible",
+    "valueVisible",
+    "x",
+    "y",
+    "rotation",
+    "color",
+    "fillColor",
+    "fontFamily",
+    "fontSize",
+    "underline",
+    "italic",
+    "fontWeight",
+    "align"
+  ],
+  "description": "Schematic attribute\n\n**A row of \"key-value\" attributes**, one per row (`type:\"ATTR\"`): net names, designators, device / symbol uuids,\npin names / numbers... almost all additional information in a schematic lands on it. It itself has only `key` / `value` and a set of display styles\n(font, whether to show key / value, position, rotation).\n⚠️ **What it attaches to is determined by `parentId`, and its target varies with the host**: a schematic-page component points to that component row `id`,\nthe symbol body on a symbol page points to the host `partId`, a pin points to the `PIN` row `id`... see the description of the `parentId`\nfield itself for the item-by-item table — **do not always look for `type:\"COMPONENT\"`**.\n[Linked add/remove] An attribute and its host **share the same lifecycle**: when adding a component / wire / bus, write its ATTRs together; when deleting, delete together.\nThe `id` of this row is generated by the editor (random 16-character lowercase hexadecimal); for the several forms of primitive ids and how to distinguish them, see `TElementId`."
+}

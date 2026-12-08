@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": [
+    "object",
+    "null"
+  ],
+  "properties": {
+    "holeType": {
+      "description": "Hole type",
+      "type": "string",
+      "enum": [
+        "ROUND",
+        "RECT",
+        "SLOT",
+        "ROUND_RECT"
+      ],
+      "enumDescriptions": {
+        "ROUND": "Round hole",
+        "RECT": "Rectangular hole",
+        "SLOT": "Slot",
+        "ROUND_RECT": "Rounded rectangle"
+      }
+    },
+    "width": {
+      "description": "Width: **unit mil**, encoded as `pad.holeLength × 10`.\n\n⚠️ **Do not treat this and `height` as the width/height of the same rectangle**; they are not the same dimension:\n- `SLOT` (slot): this field is the **slot length**, `height` is the hole aperture (slot length ≥ aperture);\n- `ROUND` (round hole): **this field equals `height`, both being the hole diameter** — for a round hole `holeLength`\nis forced to the diameter midway (`holeLength = diameter` when `holeShape == CIRCLE`); in real data\nround holes only have two forms, \"width and height equal\" like `33.4646/33.4646` and `0/0`; there is **no**\n\"width 0 while height is the aperture\" combination;\n- **Both `width` and `height` are 0** means the pad has no hole.",
+      "type": "number"
+    },
+    "height": {
+      "description": "Height: **unit mil**, encoded as `pad.holeRadius × 20` (i.e. radius ×2 ×10), i.e. the **hole diameter**",
+      "type": "number"
+    },
+    "cornerRadius": {
+      "description": "Rounded rectangle (`ROUND_RECT`) - corner radius, **unit mil** (encoded as `holeCornerRadius × 10`)",
+      "type": "number"
+    }
+  },
+  "required": [
+    "holeType",
+    "width",
+    "height"
+  ],
+  "description": "Hole definition; null means no hole\n\n⚠️ **This type is not a primitive and occupies no data row** — it is the structure of the `hole` field of a pad (`TPcbPad`);\nthere is no \"independent hole record\" on disk. When reading `hole`, interpret it by the structure below.\n\n⚠️ A hole on a pad **usually appears only on multi-layer pads** (`layerId` is 12): the write side outputs\n`hole` only on multi-layer pads, while the read side has no such gate (historical data may have holes on non-multi-layer pads too).\nWhether it is a **plated hole** is determined by the pad `plated` field; this type only describes the hole shape and size."
+}

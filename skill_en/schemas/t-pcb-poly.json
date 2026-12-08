@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "partitionId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "groupId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": "string"
+    },
+    "layerId": {
+      "description": "Layer code.\n\n**See `ELayerCode` for which number is which layer** — that is the enum of layer codes (`1` = top layer, `47` = hole layer …),\nand it lists the **layer type string name** corresponding to each code.\n\n⚠️ The type is written as **`number | ELayerCode`** rather than the enum alone: in real data the layer code is just a plain number,\nand consumers widely pass values as `number`; narrowing to the enum would break those construction sites at compile time.",
+      "type": "number"
+    },
+    "locked": {
+      "description": "Whether locked: once locked it **cannot be dragged, deleted, resized with mouse/keyboard, or reshaped**.\nIt is actually intercepted by a **lock dialog** (`ActionForLockedObjectsDialog`); the user can choose\n\"unlock and continue\" in the dialog, so it is not a hard prohibition.",
+      "type": "boolean"
+    },
+    "zIndex": {
+      "description": "Stacking order within the same layer (render sort key; no height semantics in the format).\n\n**It is an independent field, not derived from id**: in 3.0 it is written as **-1** when unset (the implementation is\n`_zIndex || -1`; real data shows `\"zIndex\":-1` more than 4 thousand times). **Exception**: the default bodies of `ATTR` / `META`\nwrite `null` directly.\n\n\"Derived from the trailing number of the id\" is **2.0 semantics** (2.0 `getZIndex` + `idReg`; that regex also\ncannot match 3.0 random 16-char hex ids). **Do not derive 3.0 values that way.**\n\n⚠️ **VIA is a special case: 3.0 writing does not emit this key** — the writer switch has **no** zIndex branch\n(though the slot table has the slot); when the value is `undefined` it is dropped entirely by JSON serialization.\nBut **2.0-legacy VIA rows with `zIndex` still occur in real stored data** (of a 15455-row VIA sample,\n10404 payloads contain the key, whose value exactly equals the trailing number of the id — the \"2.0 semantics\" above).\n**Do not assume it is absent when reading.**",
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": -1
+    },
+    "netName": {
+      "description": "NET, net name",
+      "type": "string"
+    },
+    "width": {
+      "description": "Stroke width (mil). In real samples POLY values cluster around `10` / `5.906` / `4.7244` / `7.874` / `6` etc.,\nand **`1` never appears** — do not write the example value as 1.",
+      "type": "number"
+    },
+    "path": {
+      "description": "PCB single polygon\n\n⚠️ **This type is not a primitive and occupies no data line** — it is the **type of the path\nfield** of primitives such as `BOARD` / `POLY` / `FILL` / `REGION` / `POUR` / `IMAGE` / `TEARDROP`.\nThere is no \"`TPcbSinglePolygon` record\" on disk; when you read `path`, interpret it by the\nstructure below.\n\n**Definition**: a region described by **one closed, continuous line**.\nIf start and end do not coincide, both reader and writer **auto-close** it.\n\n[Design motivation]SVG's `path` is a good abstraction for polygons, but PCB does not need\ncapabilities like relative coordinates, and the conditions allowed designing a form that is\n**easier to parse**, so this expression was modeled on the SVG path.\nWithin this system, `POLY` / `REGION` / `POUR` **can be converted to one another** (keeping the\n\"one continuous line while drawing\" concept in `POLY` is exactly for that).\n\n[Line format]A flat array. **The first two numbers are the start coordinates**, followed by a\nrepeating sequence of \"instruction name + that instruction's arguments\":\n- `L` straight line: `x y L x y x y ...`, points connected in order by straight lines\n- `ARC` arc: `startX startY ARC angle endX endY` (angle is positive counterclockwise, negative clockwise)\n- `CARC` center arc: `startX startY CARC angle endX endY`\n- `C` cubic bezier: `x1 y1 C x2 y2 x3 y3 x4 y4 ...`, each group of four is one curve\n\n⚠️ **`C` has narrower support than the other three**: the outline decoder (the\n`parseShapeModel` → instruction loop used by each `*Decode`) **recognizes only `L` / `ARC` /\n`CARC`** and throws on `C`; only paths going through `ParsePath` (such as pads) can decode `C`.\nBefore writing `C`, confirm the target primitive's parse path supports it.\n\nIt can also be written wholly as one of the following two **standalone forms mutually exclusive\nwith the instruction sequence above**:\n- `[\"R\", x, y, width, height, rot, cornerRadius]` rectangle (x/y is the top-left corner)\n— **7 elements**, the last is the **corner radius** (**not** the `isCCW` / `round` in the 2.0 doc).\nEncoded as `['R', x*10, y*10, w*10, h*10, rot°, radius*10]`; decoded as `cornerRadius = info[6] / 10`.\n- `[\"CIRCLE\", cx, cy, r]` full circle (**no** trailing `isCCW` parameter as in the 2.0 doc)\n\n⚠️ **Primitives differ in support for these two standalone forms**; go by each field's own note\n(e.g. teardrops and polygon pads do not support `[\"R\", …]`).\n\nCoordinates and lengths use the PCB-domain unit: **1 mil** (see `TPcbBase`).",
+      "type": "array"
+    },
+    "polyType": {
+      "description": "Polyline type",
+      "type": "string",
+      "enum": [
+        "NORMAL",
+        "BOARD_OUTLINE"
+      ],
+      "enumDescriptions": {
+        "NORMAL": "Normal",
+        "BOARD_OUTLINE": "Board outline"
+      }
+    },
+    "specialColor": {
+      "description": "Special color",
+      "type": "string",
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+    }
+  },
+  "required": [
+    "groupId",
+    "layerId",
+    "locked",
+    "zIndex",
+    "netName",
+    "width",
+    "path",
+    "polyType"
+  ],
+  "description": "Polyline\n\nA **polyline** in the PCB / footprint domain, one record per line (`type:\"POLY\"`): the shape is described by **one** single polygon\n(a continuous line joined end to end), so it can be just a straight segment or contain arc segments.\n\nIts difference from `TPcbLine` / `TPcbArc` is that it **keeps the notion of \"one continuous line while drawing\"**,\nso polylines, regions and pour outlines can be converted among each other.\n\nWhen `polyType` is `BOARD_OUTLINE`, it represents the **board outline**.\n\nThe id is generated by the editor (random 16-char hex); see `TElementId` for its form."
+}

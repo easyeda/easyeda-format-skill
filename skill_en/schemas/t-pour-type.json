@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "SOLID",
+    "GRID_LINE",
+    "HORIZONTAL_LINE",
+    "VERTICAL_LINE"
+  ],
+  "enumDescriptions": {
+    "SOLID": "Solid fill",
+    "GRID_LINE": "Grid line fill",
+    "HORIZONTAL_LINE": "Horizontal line fill",
+    "VERTICAL_LINE": "Vertical line fill"
+  },
+  "description": "Copper pour type"
+}

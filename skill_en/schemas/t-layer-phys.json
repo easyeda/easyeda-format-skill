@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "material": {
+      "description": "Layer material",
+      "type": "string"
+    },
+    "thickness": {
+      "description": "Core / dielectric layer thickness: **on-disk value = internal thickness (mm) × 10, i.e. the disk uses 0.1 mm as the unit**\n(encode `toFix(thickness * 10, 3)`, decode `thickness / 10`).\n\nExample: `1.4` = 0.14 mm (copper foil), `12.6` = 1.26 mm (FR-4 core).\n\n⚠️ Note the difference from the other length fields in the file — those are mil; this field is in the mm system.",
+      "type": "number"
+    },
+    "permittivity": {
+      "description": "Dielectric constant",
+      "type": "number"
+    },
+    "lossTangent": {
+      "description": "Loss tangent",
+      "type": "number"
+    },
+    "isKeepIsland": {
+      "description": "Whether the inner plane keeps islands",
+      "type": "boolean"
+    },
+    "zIndex": {
+      "description": "Order value",
+      "type": "number"
+    }
+  },
+  "required": [
+    "material",
+    "thickness",
+    "permittivity",
+    "lossTangent",
+    "isKeepIsland",
+    "zIndex"
+  ],
+  "description": "Layer physical properties config\n\nOne record per line (`type:\"LAYER_PHYS\"`), describing **per layer** what it physically is: layer material,\ncore / dielectric thickness, dielectric constant, loss tangent (needed for impedance and stackup calculation), plus `zIndex`.\n\n⚠️ **`zIndex` is the physical stacking order of layers** — 3.0 split the physical stack out of the layer code and row order,\nexpressing it only in this type; do not infer who is above whom from the layer code or the order of `LAYER` rows (see `TLayerWire`).\n\n[Outer data id construction]The id is an **array string** `[\"LAYER_PHYS\", layer code]`, and the layer code follows the same coding as `TLayerWire`.\n⚠️ **The layer code exists only in the id** — the payload of this type has **no** `layerId` field; to get the layer code you must parse the id.\n(An array string is a **keyed id**, see `TKeyedElementId`.)"
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "defaultSheet": {
+      "description": "Default schematic page ID: **an empty string is valid** (real devices have `{\"defaultSheet\":\"\"}`, meaning no default page is set)",
+      "type": "string",
+      "pattern": "^$|^[0-9a-f]{16}$"
+    }
+  },
+  "required": [
+    "defaultSheet"
+  ],
+  "description": "Project configuration META type\n\nThe META row of the project configuration document (`CONFIG`), one per line (`type:\"META\"`): carries only the pointer to the **default schematic page**\n(`defaultSheet`; an empty string means unset). Together with `TUniversal` in the same document it forms the project settings.\n\nThe project configuration document's META row id is the **fixed singleton name** `META` (a **fixed singleton id**; see `TSingletonElementId`)."
+}

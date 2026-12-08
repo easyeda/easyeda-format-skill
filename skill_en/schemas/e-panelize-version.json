@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "1.0",
+    "1.1"
+  ],
+  "enumDescriptions": {
+    "1.0": "Panelization version 1.0",
+    "1.1": "Panelization version 1.1; Panelization version 1.1 (current default, same value as pro2; both members are intentional aliases)"
+  },
+  "description": "Panelization version field"
+}

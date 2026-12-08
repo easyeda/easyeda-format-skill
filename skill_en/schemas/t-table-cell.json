@@ -1,0 +1,516 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique id",
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$"
+    },
+    "value": {
+      "description": "Content",
+      "type": "string"
+    },
+    "rowIndex": {
+      "description": "Row",
+      "type": "number",
+      "minimum": 0
+    },
+    "columnIndex": {
+      "description": "Column",
+      "type": "number",
+      "minimum": 0
+    },
+    "rowSpan": {
+      "description": "Row span: how many rows this cell occupies vertically (its height = the sum of the heights of consecutive rowSpan rows)",
+      "type": "number",
+      "minimum": 1
+    },
+    "colSpan": {
+      "description": "Column span: how many columns this cell occupies horizontally (its width = the sum of the widths of consecutive colSpan columns)",
+      "type": "number",
+      "minimum": 1
+    },
+    "topStyle": {
+      "description": "Line style",
+      "type": "object",
+      "properties": {
+        "strokeColor": {
+          "description": "Stroke color: `\"#RRGGBB\"` hexadecimal color value; **null means use the theme default color**\nNote: in every example in this file this field is **always null**; the concrete string format of a non-empty color does not appear in the examples;\nrefer to `@pattern ^$|^#[0-9A-Fa-f]{6}$` of `TSchPin.color` in the same file.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strokeStyle": {
+          "description": "Line style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "SOLID",
+            "SHORT_DASH",
+            "DOT",
+            "DOT_DASH",
+            null
+          ],
+          "enumDescriptions": {
+            "SOLID": "Solid line",
+            "SHORT_DASH": "Short dash",
+            "DOT": "Dotted line",
+            "DOT_DASH": "Dot-dash line"
+          },
+          "default": null
+        },
+        "fillColor": {
+          "description": "Fill color: `\"#RRGGBB\"` hexadecimal color value; `\"\"` means no fill (filling automatically closes the start point and end point);\nnull means use the theme default",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strokeWidth": {
+          "description": "Width: null means use the theme default stroke width\nUnit: **0.01 inch**",
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null
+        },
+        "fillStyle": {
+          "description": "Fill style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "NONE",
+            "SOLID",
+            "GRID",
+            "HORIZONTAL_LINE",
+            "VERTICAL_LINE",
+            "RHOMBIC",
+            "LEFT_SLASH_LINE",
+            "RIGHT_SLASH_LINE",
+            null
+          ],
+          "enumDescriptions": {
+            "NONE": "No fill",
+            "SOLID": "Solid fill",
+            "GRID": "Grid",
+            "HORIZONTAL_LINE": "Horizontal line",
+            "VERTICAL_LINE": "Vertical line",
+            "RHOMBIC": "Diamond grid",
+            "LEFT_SLASH_LINE": "Left slash line",
+            "RIGHT_SLASH_LINE": "Right slash line"
+          },
+          "default": null
+        }
+      },
+      "required": [
+        "strokeColor",
+        "strokeStyle",
+        "fillColor",
+        "strokeWidth",
+        "fillStyle"
+      ]
+    },
+    "rightStyle": {
+      "description": "Line style",
+      "type": "object",
+      "properties": {
+        "strokeColor": {
+          "description": "Stroke color: `\"#RRGGBB\"` hexadecimal color value; **null means use the theme default color**\nNote: in every example in this file this field is **always null**; the concrete string format of a non-empty color does not appear in the examples;\nrefer to `@pattern ^$|^#[0-9A-Fa-f]{6}$` of `TSchPin.color` in the same file.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strokeStyle": {
+          "description": "Line style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "SOLID",
+            "SHORT_DASH",
+            "DOT",
+            "DOT_DASH",
+            null
+          ],
+          "enumDescriptions": {
+            "SOLID": "Solid line",
+            "SHORT_DASH": "Short dash",
+            "DOT": "Dotted line",
+            "DOT_DASH": "Dot-dash line"
+          },
+          "default": null
+        },
+        "fillColor": {
+          "description": "Fill color: `\"#RRGGBB\"` hexadecimal color value; `\"\"` means no fill (filling automatically closes the start point and end point);\nnull means use the theme default",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strokeWidth": {
+          "description": "Width: null means use the theme default stroke width\nUnit: **0.01 inch**",
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null
+        },
+        "fillStyle": {
+          "description": "Fill style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "NONE",
+            "SOLID",
+            "GRID",
+            "HORIZONTAL_LINE",
+            "VERTICAL_LINE",
+            "RHOMBIC",
+            "LEFT_SLASH_LINE",
+            "RIGHT_SLASH_LINE",
+            null
+          ],
+          "enumDescriptions": {
+            "NONE": "No fill",
+            "SOLID": "Solid fill",
+            "GRID": "Grid",
+            "HORIZONTAL_LINE": "Horizontal line",
+            "VERTICAL_LINE": "Vertical line",
+            "RHOMBIC": "Diamond grid",
+            "LEFT_SLASH_LINE": "Left slash line",
+            "RIGHT_SLASH_LINE": "Right slash line"
+          },
+          "default": null
+        }
+      },
+      "required": [
+        "strokeColor",
+        "strokeStyle",
+        "fillColor",
+        "strokeWidth",
+        "fillStyle"
+      ]
+    },
+    "bottomStyle": {
+      "description": "Line style",
+      "type": "object",
+      "properties": {
+        "strokeColor": {
+          "description": "Stroke color: `\"#RRGGBB\"` hexadecimal color value; **null means use the theme default color**\nNote: in every example in this file this field is **always null**; the concrete string format of a non-empty color does not appear in the examples;\nrefer to `@pattern ^$|^#[0-9A-Fa-f]{6}$` of `TSchPin.color` in the same file.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strokeStyle": {
+          "description": "Line style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "SOLID",
+            "SHORT_DASH",
+            "DOT",
+            "DOT_DASH",
+            null
+          ],
+          "enumDescriptions": {
+            "SOLID": "Solid line",
+            "SHORT_DASH": "Short dash",
+            "DOT": "Dotted line",
+            "DOT_DASH": "Dot-dash line"
+          },
+          "default": null
+        },
+        "fillColor": {
+          "description": "Fill color: `\"#RRGGBB\"` hexadecimal color value; `\"\"` means no fill (filling automatically closes the start point and end point);\nnull means use the theme default",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strokeWidth": {
+          "description": "Width: null means use the theme default stroke width\nUnit: **0.01 inch**",
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null
+        },
+        "fillStyle": {
+          "description": "Fill style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "NONE",
+            "SOLID",
+            "GRID",
+            "HORIZONTAL_LINE",
+            "VERTICAL_LINE",
+            "RHOMBIC",
+            "LEFT_SLASH_LINE",
+            "RIGHT_SLASH_LINE",
+            null
+          ],
+          "enumDescriptions": {
+            "NONE": "No fill",
+            "SOLID": "Solid fill",
+            "GRID": "Grid",
+            "HORIZONTAL_LINE": "Horizontal line",
+            "VERTICAL_LINE": "Vertical line",
+            "RHOMBIC": "Diamond grid",
+            "LEFT_SLASH_LINE": "Left slash line",
+            "RIGHT_SLASH_LINE": "Right slash line"
+          },
+          "default": null
+        }
+      },
+      "required": [
+        "strokeColor",
+        "strokeStyle",
+        "fillColor",
+        "strokeWidth",
+        "fillStyle"
+      ]
+    },
+    "leftStyle": {
+      "description": "Line style",
+      "type": "object",
+      "properties": {
+        "strokeColor": {
+          "description": "Stroke color: `\"#RRGGBB\"` hexadecimal color value; **null means use the theme default color**\nNote: in every example in this file this field is **always null**; the concrete string format of a non-empty color does not appear in the examples;\nrefer to `@pattern ^$|^#[0-9A-Fa-f]{6}$` of `TSchPin.color` in the same file.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strokeStyle": {
+          "description": "Line style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "SOLID",
+            "SHORT_DASH",
+            "DOT",
+            "DOT_DASH",
+            null
+          ],
+          "enumDescriptions": {
+            "SOLID": "Solid line",
+            "SHORT_DASH": "Short dash",
+            "DOT": "Dotted line",
+            "DOT_DASH": "Dot-dash line"
+          },
+          "default": null
+        },
+        "fillColor": {
+          "description": "Fill color: `\"#RRGGBB\"` hexadecimal color value; `\"\"` means no fill (filling automatically closes the start point and end point);\nnull means use the theme default",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "strokeWidth": {
+          "description": "Width: null means use the theme default stroke width\nUnit: **0.01 inch**",
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": null
+        },
+        "fillStyle": {
+          "description": "Fill style",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "NONE",
+            "SOLID",
+            "GRID",
+            "HORIZONTAL_LINE",
+            "VERTICAL_LINE",
+            "RHOMBIC",
+            "LEFT_SLASH_LINE",
+            "RIGHT_SLASH_LINE",
+            null
+          ],
+          "enumDescriptions": {
+            "NONE": "No fill",
+            "SOLID": "Solid fill",
+            "GRID": "Grid",
+            "HORIZONTAL_LINE": "Horizontal line",
+            "VERTICAL_LINE": "Vertical line",
+            "RHOMBIC": "Diamond grid",
+            "LEFT_SLASH_LINE": "Left slash line",
+            "RIGHT_SLASH_LINE": "Right slash line"
+          },
+          "default": null
+        }
+      },
+      "required": [
+        "strokeColor",
+        "strokeStyle",
+        "fillColor",
+        "strokeWidth",
+        "fillStyle"
+      ]
+    },
+    "fontStyle": {
+      "description": "Table font style",
+      "type": "object",
+      "properties": {
+        "color": {
+          "description": "Font color: `\"#RRGGBB\"` hexadecimal color value; null means use the theme default color",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fillColor": {
+          "description": "Font background color: `\"#RRGGBB\"` hexadecimal color value; null means no background / use theme default\n⚠️ **Semantics change with the host**: only on a **TABLE cell** is it a true background color;\non TEXT / ATTR it is the same source as `color` (the same color field), and **the decoder does not read it at all**\n(only `color`); do not depend on it as an independent field.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fontFamily": {
+          "description": "Font family",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fontSize": {
+          "description": "Font size, in the same unit as coordinates",
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "strikeout": {
+          "description": "Whether to add strikethrough",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "underline": {
+          "description": "Whether to add underline",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "italic": {
+          "description": "Whether italic",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "fontWeight": {
+          "description": "Whether bold",
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "hAlign": {
+          "description": "Horizontal alignment mode",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "LEFT",
+            "CENTER",
+            "RIGHT",
+            null
+          ],
+          "enumDescriptions": {
+            "LEFT": "Left",
+            "CENTER": "Center",
+            "RIGHT": "Right"
+          }
+        },
+        "vAlign": {
+          "description": "Vertical alignment mode",
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "TOP",
+            "MIDDLE",
+            "BOTTOM",
+            null
+          ],
+          "enumDescriptions": {
+            "TOP": "Top",
+            "MIDDLE": "Center",
+            "BOTTOM": "Bottom"
+          }
+        }
+      },
+      "required": [
+        "color",
+        "fillColor",
+        "fontFamily",
+        "fontSize",
+        "strikeout",
+        "underline",
+        "italic",
+        "fontWeight",
+        "hAlign",
+        "vAlign"
+      ]
+    },
+    "lineHeight": {
+      "description": "Line-height multiplier: a multiple relative to the font size (default 1.2); actual line height = lineHeight x fontSize; null means theme default\n(**the writer produces `null` when unset**; always test for null with `== null`)\n⚠️ **It is not a length and has no unit** — do not multiply it by conventions like \"0.01 inch\".",
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "zIndex": {
+      "description": "Cell independent layer order: controls the stacking order of cells within the same table",
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "id",
+    "value",
+    "rowIndex",
+    "columnIndex",
+    "rowSpan",
+    "colSpan",
+    "topStyle",
+    "rightStyle",
+    "bottomStyle",
+    "leftStyle",
+    "fontStyle",
+    "lineHeight",
+    "zIndex"
+  ],
+  "description": "Table cell\n\nNote: this is an **embedded structure**, not an independent primitive in the data stream (the table atom type TABLE is described by `TSchTable`),\nso no primitiveType tag is declared here."
+}

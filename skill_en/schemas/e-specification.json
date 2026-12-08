@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "M2",
+    "M3",
+    "M4",
+    "M5",
+    "M6"
+  ],
+  "enumDescriptions": {
+    "M2": "M2 screw",
+    "M3": "M3 screw",
+    "M4": "M4 screw",
+    "M5": "M5 screw",
+    "M6": "M6 screw"
+  },
+  "description": "Screw specification"
+}

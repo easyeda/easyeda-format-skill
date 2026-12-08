@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "ruleState": {
+      "description": "Rule status",
+      "type": "string",
+      "enum": [
+        "NORMAL",
+        "DEFAULT"
+      ],
+      "enumDescriptions": {
+        "NORMAL": "Normal rule",
+        "DEFAULT": "Default rule"
+      }
+    },
+    "ruleContext": {
+      "description": "Rule content: decided by EDA itself",
+      "type": "object"
+    }
+  },
+  "required": [
+    "ruleState",
+    "ruleContext"
+  ],
+  "description": "Design rule\n\n[Outer data id construction] The id is a **keyed id** -- on disk it is the array string `[\"RULE\", rule type, rule name]`\n(see `TKeyedElementId`), assembled from this type's\n`ruleType` and `ruleName` **two fields** in that order.\nWARNING: **these two fields are removed from the payload when written to disk** (they exist only in the id) and restored from the id when read --\nso **you will not see them in the payload; do not mistake that for an omission**.\n\nThis type pairs with `TRuleSelectorWire`: rule content is in this type's `ruleContext`, and which objects the rule applies to\nis decided by `TRuleSelectorWire`'s `ruleSelect`; `TRuleSelector.ruleKeyValue` then points to this type's `ruleName` by rule type."
+}

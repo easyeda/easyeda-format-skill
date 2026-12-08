@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "DIRECT",
+    "NON_CONNECT"
+  ],
+  "enumDescriptions": {
+    "DIRECT": "Direct connection",
+    "NON_CONNECT": "No connection"
+  },
+  "description": "Rule - wire connection mode"
+}

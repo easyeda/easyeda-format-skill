@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "NONE",
+    "PUSH",
+    "SURROUND",
+    "OBSTRUCT",
+    "SURROUND&PUSH"
+  ],
+  "enumDescriptions": {
+    "NONE": "None",
+    "PUSH": "Push",
+    "SURROUND": "Surround",
+    "OBSTRUCT": "Obstruct",
+    "SURROUND&PUSH": "Surround and push"
+  },
+  "description": "Routing mode"
+}

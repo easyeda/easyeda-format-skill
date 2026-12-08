@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "partitionId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "groupId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": "string"
+    },
+    "layerId": {
+      "description": "Layer code.\n\n**See `ELayerCode` for which number is which layer** — that is the enum of layer codes (`1` = top layer, `47` = hole layer …),\nand it lists the **layer type string name** corresponding to each code.\n\n⚠️ The type is written as **`number | ELayerCode`** rather than the enum alone: in real data the layer code is just a plain number,\nand consumers widely pass values as `number`; narrowing to the enum would break those construction sites at compile time.",
+      "type": "number"
+    },
+    "locked": {
+      "description": "Whether locked: once locked it **cannot be dragged, deleted, resized with mouse/keyboard, or reshaped**.\nIt is actually intercepted by a **lock dialog** (`ActionForLockedObjectsDialog`); the user can choose\n\"unlock and continue\" in the dialog, so it is not a hard prohibition.",
+      "type": "boolean"
+    },
+    "zIndex": {
+      "description": "Stacking order within the same layer (render sort key; no height semantics in the format).\n\n**It is an independent field, not derived from id**: in 3.0 it is written as **-1** when unset (the implementation is\n`_zIndex || -1`; real data shows `\"zIndex\":-1` more than 4 thousand times). **Exception**: the default bodies of `ATTR` / `META`\nwrite `null` directly.\n\n\"Derived from the trailing number of the id\" is **2.0 semantics** (2.0 `getZIndex` + `idReg`; that regex also\ncannot match 3.0 random 16-char hex ids). **Do not derive 3.0 values that way.**\n\n⚠️ **VIA is a special case: 3.0 writing does not emit this key** — the writer switch has **no** zIndex branch\n(though the slot table has the slot); when the value is `undefined` it is dropped entirely by JSON serialization.\nBut **2.0-legacy VIA rows with `zIndex` still occur in real stored data** (of a 15455-row VIA sample,\n10404 payloads contain the key, whose value exactly equals the trailing number of the id — the \"2.0 semantics\" above).\n**Do not assume it is absent when reading.**",
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": -1
+    },
+    "x": {
+      "description": "Position X (mil)",
+      "type": "number"
+    },
+    "y": {
+      "description": "Position Y (mil)",
+      "type": "number"
+    },
+    "angle": {
+      "description": "Rotation angle (degrees, **counter-clockwise positive**)",
+      "type": "number"
+    },
+    "attrs": {
+      "description": "Custom attributes: the fixed `3D Model` is the uuid of the 3D model (this uuid represents a record with doctype = 16 in the components table); the fixed `3D Model Transform` is the 3D model transform parameters\n\n## Convention and matrix algorithm of `3D Model Transform`\n\nIn a device it always means **the transform parameters the 3D model needs to match this device \"at the top layer / coordinate 0,0 / rotation angle 0\"**.\nThere are 9 **comma-separated** parameters, in order `sizeX`, `sizeY`, `sizeZ`, `rotZ`, `rotX`, `rotY`,\n`offX`, `offY`, `offZ`. Document example: `\"20,10,0,0,15,45,0,0,20\"`.\n\n⚠️ When decoding, **`sizeX/Y/Z` and `offX/Y/Z` are all divided by 10**, and `offX` / `offY` are further\n**subtracted by the footprint origin `footprintOrigin`**; `rotZ` / `rotX` / `rotY` are in **degrees** and converted to radians only when entering the matrix.\n\nThe transform matrix is generated from these 9 parameters (let the XY midpoint of the model own bounding box be cx / cy, **the lowest Z be cz**,\nand the widths along the three axes be wx / wy / wz):\n`translate(-cx, -cy, -cz)` → per-axis `scale(sizeX/wx, sizeY/wy, sizeZ/wz)` →\n`rotateZ(rotZ)` → `rotateX(rotX)` → `rotateY(rotY)` → `translate(offX, offY, offZ)`.\n(**The rotation axis order is hard-coded Z → X → Y**; there is no `rotateZXY` function in the implementation.)\n\n⚠️ Two other easily mistaken points:\n- **`sizeZ = 0` does not mean \"auto-fit height\"**. Only when `sizeX` / `sizeY` / `sizeZ` **are all 0**\n(or no model is bound at all) does it fall back to the device `HEIGHT` attribute as the Z height.\n⚠️ **The preset component library happens to always have `sizeZ = 0` while `sizeX/sizeY ≠ 0`**; then no height adaptation is done:\nwhen the model loads successfully the Z ratio is 0 and is filtered out by \"positive-only\" uniform scaling, leaving only X/Y scaling;\nonly the fallback-model path uses `scale(1, 1, 0.1)`.\n- When the value starts with the **`v2:` prefix**, the payload **stores the matrix directly** and **does not apply** the formula above.",
+      "type": "object",
+      "properties": {
+        "DeviceName": {
+          "description": "Currently bound text device (uuid may be empty), added in v4; JSON.stringify of `{ uuid: string; name: string; source: string }`.\n\n⚠️ It, together with `Devices` / `Footprints` below, is written only **after diffing against the device (footprint) defaults**:\nwhen the value equals the default **the whole item is not written**, so **all three can be omitted** (the `attrs` in the example is `{}`).\nThe type currently declares it as required `string`, narrower than the actual shape — **whether to relax it to optional needs cross-repo coordination**."
+        },
+        "Devices": {
+          "description": "Alternative devices, added in v4; JSON.stringify of `{ uuid: string; name: string; source: string }[]`"
+        },
+        "Footprints": {
+          "description": "Alternative footprints, added in v4; JSON.stringify of `{ uuid: string; name: string; source: string }[]`"
+        },
+        "Group ID": {
+          "description": "Group ID"
+        },
+        "Channel ID": {
+          "description": "Channel ID"
+        },
+        "[key: string]": {
+          "description": "Other custom"
+        }
+      }
+    },
+    "footprintPrimitives": {
+      "description": "Whether the footprint-internal primitives are locked; default true (locked); field added in version 3.3",
+      "type": "boolean",
+      "default": true
+    },
+    "specialColor": {
+      "description": "Special color",
+      "type": "string",
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+    },
+    "pinSwap": {
+      "description": "Whether pin swap is enabled; added in version 3.4; disabled by default",
+      "type": "boolean",
+      "default": false
+    },
+    "pinSwapInfo": {
+      "description": "Pin-swap related info; added in version 3.4",
+      "type": "object"
+    },
+    "layerIdReplacements": {
+      "description": "Layer id replacement table (originLayerId -> layerIdToApply)",
+      "type": "object"
+    }
+  },
+  "required": [
+    "groupId",
+    "layerId",
+    "locked",
+    "zIndex",
+    "x",
+    "y",
+    "angle",
+    "attrs",
+    "footprintPrimitives"
+  ],
+  "description": "Device instance (the **line format** of the COMPONENT primitive)\n\n**This type describes exactly the on-disk shape**: `attrs` is a **per-key JSON string**\n(e.g. `{\"DeviceName\":\"{\\\"uuid\\\":\\\"…\\\"}\"}`). After decoding, `attrs` is restored to an object,\nthat form being `TPcbComponent` (defined in `type/public.ts`) —\n**use this type when generating format data**, not the decoded one.\n\n[Linked add/delete · must operate as a group]COMPONENT and its ATTR, PAD_NET share **the same lifecycle**:\n- **When adding a COMPONENT you must also write its ATTR and PAD_NET**;\n- **When deleting a COMPONENT you must also delete its ATTR and PAD_NET**; deleting only the COMPONENT leaves dangling references and the data is invalid.\n\nThe id is generated by the editor (random 16-char hex); see `TElementId` for its form."
+}

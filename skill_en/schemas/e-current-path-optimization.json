@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "OPTIMIZA_STRONG",
+    "OPTIMIZA_WEAK",
+    "OPTIMIZA_NONE"
+  ],
+  "enumDescriptions": {
+    "OPTIMIZA_STRONG": "Strong optimization",
+    "OPTIMIZA_WEAK": "Weak optimization",
+    "OPTIMIZA_NONE": "No optimization"
+  },
+  "description": "Current wire path optimization"
+}

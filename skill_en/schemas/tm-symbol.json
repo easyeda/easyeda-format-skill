@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "title": {
+      "description": "Name",
+      "type": "string"
+    },
+    "description": {
+      "description": "Library description",
+      "type": "string"
+    },
+    "tags": {
+      "description": "Custom category",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "description": "Source: `<source-entry uuid>|<source-project uuid>` two-part form (project library only)\n\nSegment 2 is **the source project's uuid** (not an in-library path); **an entry created inside the project is an empty string**.\n\nHow to use it for lookup: split on `|` into `[entry uuid, library identifier]`, then use segment 2 as the **`path` (library identifier)**\nto fetch the entry by segment 1 from that library.",
+      "type": "string"
+    },
+    "docType": {
+      "description": "Library type (value comes from `lc-editor-common`'s `DOCTYPE`)\n\nSymbol-usable subset:\n- `2` PART component\n- `17` BLOCK_SYMBOL reusable module (block symbol)\n- `18` NETFLAG net flag\n- `19` NETPORT net port\n- `20` SHEET_SYMBOL sheet symbol\n- `21` NONEELEC_SYMBOL non-electrical symbol\n- `22` SHORT_SYMBOL short symbol\n\n⚠️ Symbols and simulation pages (`TMSimulation.docType`) **have different usable subsets**; do not apply one to the other.",
+      "type": "number"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "tags",
+    "source",
+    "docType"
+  ],
+  "description": "Symbol META type\n\nThe META row of the symbol document (`SYMBOL`), one per line (`type:\"META\"`): metadata of a symbol library entry\n(name, library description, category tags, source), plus `docType` describing **which kind of symbol this is** —\ncomponent / reusable module / net flag / net port / sheet symbol / non-electrical symbol / short symbol.\n\nThe symbol document's META row id is the **fixed singleton name** `META` (a **fixed singleton id**; see `TSingletonElementId`)."
+}

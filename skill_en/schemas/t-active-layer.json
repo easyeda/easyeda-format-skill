@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "layerId": {
+      "description": "Layer number: **see `ELayerCode` for which number is which layer** (`1` = top layer, `47` = hole layer …).",
+      "type": "number"
+    }
+  },
+  "required": [
+    "layerId"
+  ],
+  "description": "Config for the current active layer\n\n**Only one per document** (`type:\"ACTIVE_LAYER\"`): remembers **which layer was last active** (`layerId`),\nrestoring it when the document is opened.\n\n⚠️ It is only a **state record** and describes no layer attribute: the layer type / name / color are in `TLayerWire`,\nthe physical stack in `TLayerPhys`; this type has only the single number \"which layer\" — do not use it as a layer definition.\n\nThe id is the **fixed singleton name** `\"ACTIVE_LAYER\"` (for **fixed singleton ids** see `TSingletonElementId`)."
+}

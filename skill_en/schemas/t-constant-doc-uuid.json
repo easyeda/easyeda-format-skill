@@ -1,0 +1,5 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Document uuid — **constant document**\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**, and **no field uses it as a type**.\n\n**The value is the type name itself**, one of `FONT` / `CONFIG` / `BLOB`.\nSuch a document exists only once per project, so no random uuid is needed to distinguish it —\nthe type name serves directly as the identifier.\n\n⚠️ **Do not judge it by its characters**: it has none of the `_` / `~` / `@` markers and is not\nhex; it can only be recognized by **document type**."
+}

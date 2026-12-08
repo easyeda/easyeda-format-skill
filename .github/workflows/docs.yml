@@ -1,8 +1,8 @@
 name: docs
 
-# 文档站点：把仓库内容构建成 GitHub Pages 在线文档。
+# 文档站点：把仓库内容构建成 GitHub Pages 在线文档（中英双语）。
 # 只读取仓库内容（site/build-docs.mjs 组装到 site/docs），不改动任何 skill 文件。
-# 站点脚本不在 main，放在 site 分支；构建前从该分支取出 site/。
+# 站点脚本与依赖都在 main 的 site/ 里，产物用 actions/deploy-pages 发布，不写回仓库。
 on:
   push:
     branches: [main]
@@ -22,12 +22,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: 取出站点脚本（site 分支）
-        run: |
-          set -euo pipefail
-          git fetch --depth=1 origin site
-          git checkout FETCH_HEAD -- site/
 
       - uses: actions/setup-node@v4
         with:

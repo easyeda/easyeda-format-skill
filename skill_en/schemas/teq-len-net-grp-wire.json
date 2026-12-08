@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "nets": {
+      "description": "Net group: array of net names (the value is a net name, not a primitive id)",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "nets"
+  ],
+  "description": "Equal-length net group (**wire format**)\n\n[Outer data id construction]the id is a **keyed id** — on disk the array string `[\"EQL_NET_GRP\", name]`;\neach segment has meaning (same as `TNetClassWire`, see `TKeyedElementId`):\n\n- **Segment 1** `\"EQL_NET_GRP\"` — fixed prefix marking which kind of record this is;\n- **Segment 2** — the **equal-length net group's name**, i.e. the name the user gave this group\nof nets in the project (the text shown in the properties panel and editable, **not any id**).\nIt is **not in this type**: when writing it is encoded into the id, and when reading it is\nrestored from the id into the decoded form's `name`. So **the name is invisible in the payload;\ndo not think it was omitted**."
+}

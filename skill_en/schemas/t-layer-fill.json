@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "fill": {
+      "description": "The inner-plane fill list of this layer: each item is one fill polygon (field table same as `TPcbFill`, plus an extra `id`).\n\n⚠️ **Each on-disk item still carries `layerId` and `fillStyle`**: the write key table has these two keys\n(encode keys include `layerId` and `fillStyle`), and the values come from that fill own layer and type\n(inner-plane fills are always `\"PLANE\"`).\nThe `StrictOmit` on the type is only the **input-side shape** (when feeding data these two are decided uniformly by the owning layer and need not be filled per item);\n**do not conclude from it that they are absent on disk**.",
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    }
+  },
+  "required": [
+    "fill"
+  ],
+  "description": "Layer fill\n\n[Outer data id construction]The id is an **array string** `[\"LAYER_FILL\", layer code]`; the layer code uses the same layer coding as `TLayerWire` `layerId`.\n⚠️ **The layer code exists only in the id** — each item of the payload `fill` is `StrictOmit`-ed of\n`layerId` and `fillStyle` (decided uniformly by the owning layer when writing); each item field table is the same as `TPcbFill`.\n(An array string is a **keyed id**, see `TKeyedElementId`.)"
+}

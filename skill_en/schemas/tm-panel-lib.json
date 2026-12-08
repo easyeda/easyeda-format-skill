@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "title": {
+      "description": "Name",
+      "type": "string"
+    },
+    "description": {
+      "description": "Library description",
+      "type": "string"
+    },
+    "tags": {
+      "description": "Custom category",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "tags"
+  ],
+  "description": "Panel library META type\n\nThe META row of the panel library document (`PANEL_LIB`), one per line (`type:\"META\"`): carries only library entry metadata\n(name, library description, category tags) and **has no `source`** — panel library entries do not record a source.\n\nThe panel library document's META row id is the **fixed singleton name** `META` (a **fixed singleton id**; see `TSingletonElementId`)."
+}

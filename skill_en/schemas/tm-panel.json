@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "title": {
+      "description": "Document name",
+      "type": "string"
+    },
+    "zIndex": {
+      "description": "Sort size: **may be `null`**\n\n⚠️ This type **does not inherit `TMDocument`**, so the write-side rule is stated separately here: when writing the panel, 0 or default\n**is always written as `null`** (`zIndex: data.zIndex || null`), and readers must tolerate `null`;\nprecisely because `null` is the default representation, this field **has no lower bound**.",
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "title",
+    "zIndex"
+  ],
+  "description": "Panel META type\n\nThe META row of the panel document (`PANEL`), one per line (`type:\"META\"`): only document name and sort.\nA panel is a standalone document; it neither hangs under a board nor records a source (so this type does not inherit `TMDocument`).\n\nThe panel document's META row id is the **fixed singleton name** `META` (a **fixed singleton id**; see `TSingletonElementId`)."
+}

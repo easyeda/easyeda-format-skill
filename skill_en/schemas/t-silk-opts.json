@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "defaultColor": {
+      "description": "Default color",
+      "type": "string",
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+    },
+    "baseColor": {
+      "description": "Base color",
+      "type": "string",
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+    }
+  },
+  "required": [
+    "defaultColor",
+    "baseColor"
+  ],
+  "description": "Silkscreen config\n\nOne record per line (`type:\"SILK_OPTS\"`), giving **per layer** the color scheme of that layer silkscreen: `defaultColor` silkscreen color and\n`baseColor` base color.\n\nIts purpose is the **colored silkscreen process** — base color and silkscreen color together determine the two-color effect of that layer silkscreen on the finished product;\nmonochrome silkscreen does not use it.\n\n[Outer data id construction]The id is an **array string** `[\"SILK_OPTS\", layer code]`; the layer code uses the same layer coding as `TLayerWire` `layerId`.\n(An array string is a **keyed id**, see `TKeyedElementId`.)"
+}

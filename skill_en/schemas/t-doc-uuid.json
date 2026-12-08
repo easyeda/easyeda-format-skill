@@ -1,0 +1,5 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Document uuid — **ordinary document**\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written),\nand it **occupies no data line**.\n\n**16 lowercase hex characters**, randomly generated when the editor creates a document (or\nissued by the cloud). Ordinary documents (schematic / schematic page / PCB / panel / symbol /\nfootprint / device / board …) all use it.\nUse it to **fetch that document from the project library / cache**.\n\n⚠️ **Do not confuse it with a primitive id**: a primitive id identifies \"one line in a\ndocument\", a document uuid identifies \"which document\"."
+}

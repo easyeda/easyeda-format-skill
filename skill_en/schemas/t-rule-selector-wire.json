@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "ruleOrder": {
+      "description": "Priority: the smaller the value, the higher the priority\n\nNote: this field is also used as the \"rule selector type\" (external converters take its minimum to select rules); the two semantics coexist, so be careful when consuming.",
+      "type": "number",
+      "minimum": 0
+    },
+    "ruleKeyValue": {
+      "description": "Rule selection table: Key is the rule class (a value of ERuleType), Value is the selected rule name.\n\nNormally only one rule can be selected per rule class, so Value is mostly a string;\nbut **net length tolerance** is a special case -- it uses an array to additionally carry the target net, i.e.\n`[rule name, target net]`, and readers take the first array element as the rule name.\nWARNING: the array's **2nd item (target net) may be `null`** (the paired encoder writes `null`),\nso the element type is widened to `string | null`.",
+      "type": "object"
+    },
+    "copperValue": {
+      "description": "Copper pour rule (selected value)",
+      "type": "object"
+    },
+    "innerPlaneValue": {
+      "description": "Internal plane rule (selected value)",
+      "type": "object"
+    },
+    "parent": {
+      "description": "Parent selector: **written only on the PCB side**; ordinary selectors write `null` (not `undefined`),\nwhile a `DIFF_PAIR` selector writes the **owning group name** (a string).\nThe SCH side is a hand-written object and **does not write this field**.\n\nWARNING: \"PCB always has it\" **does not hold**: all 535 PCB `RULE_SELECTOR` entries in historical data **lack this key**,\nso readers must tolerate its complete absence.\nWARNING: the declared type is an array member, which does not match the `DIFF_PAIR` case that writes a group-name string; readers should widen according to actual data.",
+      "type": "array",
+      "items": {
+        "type": [
+          "string",
+          "number",
+          "object",
+          "array"
+        ]
+      }
+    }
+  },
+  "required": [
+    "ruleOrder",
+    "ruleKeyValue",
+    "copperValue",
+    "innerPlaneValue"
+  ],
+  "description": "Rule selector\n\n[Outer data id construction] The id is a **keyed id** -- on disk it is the array string `[\"RULE_SELECTOR\", selector designation]`,\nand the two segments each carry meaning (see `TKeyedElementId`): **segment 1** `\"RULE_SELECTOR\"` is a fixed prefix;\n**segment 2** marks **which kind of object this selector selects**, provided by this type's `ruleSelect` field\n(example: `[\"NET\",\"GND\"]`) -- it is a list of designations, **not the id of any row**.\nWARNING: as with `TRuleWire` (`RULE`): **`ruleSelect` is removed from the payload when written to disk** (it exists only in the id) and restored from the id when read.\n\nThis type pairs with `TRuleWire`: `ruleSelect` says which objects the rule applies to,\nand `ruleKeyValue` points to `TRuleWire`'s `ruleName` by rule type."
+}

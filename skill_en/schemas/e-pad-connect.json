@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "DIVERGENCE",
+    "DIRECT",
+    "NON_CONNECT"
+  ],
+  "enumDescriptions": {
+    "DIVERGENCE": "Thermal (divergence)",
+    "DIRECT": "Direct connection",
+    "NON_CONNECT": "No connection"
+  },
+  "description": "Pad - connection mode"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "X_AXIS_POSITIVE",
+    "X_AXIS_NEGATIVE",
+    "Y_AXIS_POSITIVE",
+    "Y_AXIS_NEGATIVE"
+  ],
+  "enumDescriptions": {
+    "X_AXIS_POSITIVE": "X axis positive",
+    "X_AXIS_NEGATIVE": "X axis negative",
+    "Y_AXIS_POSITIVE": "Y axis positive",
+    "Y_AXIS_NEGATIVE": "Y axis negative"
+  },
+  "description": "Direction when pushing the 3D shell cover"
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "materials": {
+      "description": "Substrate material",
+      "type": "string"
+    },
+    "silkTechnology": {
+      "description": "Silkscreen process",
+      "type": "string"
+    },
+    "backgroundColor": {
+      "description": "Background color",
+      "type": "string",
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+    },
+    "boardColor": {
+      "description": "Board color",
+      "type": "string",
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+    },
+    "sprayColor": {
+      "description": "Pad plating",
+      "type": "string",
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+    },
+    "layerExpose": {
+      "description": "Layer spread",
+      "type": "number"
+    },
+    "substrateHeight": {
+      "description": "Height of the PCB relative to the shell bottom face: **unit mm**.\n\n⚠️ Both read and write **do no ×10 / ÷10 conversion** (encode `D3AttributeEncode` returns as-is,\ndecode `D3AttributeDecode` takes it directly); the on-disk value is the mm value (e.g. `1.6` = 1.6 mm).",
+      "type": "number"
+    }
+  },
+  "required": [
+    "materials",
+    "silkTechnology",
+    "backgroundColor",
+    "boardColor",
+    "sprayColor",
+    "layerExpose",
+    "substrateHeight"
+  ],
+  "description": "3D right-side panel attributes\n\n**Only one per document** (`type:\"D3_ATTRIBUTE\"`), corresponding to the group of appearance settings on the **3D view right-side properties panel**:\nsubstrate material and silkscreen process, the three colors board / pad plating / background, layer spread,\nand the height of the substrate relative to the shell bottom face.\n\n⚠️ It **is not a primitive**: no layer, no coordinates, and it **does not change any 2D primitive data** — it only affects the 3D-side rendering.\nDo not confuse it with `TPcbShell`, which describes the solid shell geometry — one is an appearance parameter, the other a shell outline.\n\nThe id is the **fixed singleton name** `\"D3_ATTRIBUTE\"` (for **fixed singleton ids** see `TSingletonElementId`)."
+}

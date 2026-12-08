@@ -1,0 +1,16 @@
+{
+  "name": "easyeda-format-skill-site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "文档站点构建（VitePress）。只读取仓库内容，不影响 skill 本体。",
+  "scripts": {
+    "docs:prepare": "node build-docs.mjs",
+    "docs:dev": "node build-docs.mjs && vitepress dev docs",
+    "docs:build": "node build-docs.mjs && vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "vitepress": "1.6.4"
+  }
+}

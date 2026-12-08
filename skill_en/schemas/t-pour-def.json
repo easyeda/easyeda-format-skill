@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "description": "Pour type definition",
+  "anyOf": [
+    {
+      "type": "object",
+      "properties": {
+        "pourType": {
+          "description": "Solid fill",
+          "type": "string",
+          "enum": [
+            "SOLID"
+          ],
+          "enumDescriptions": {
+            "SOLID": "Solid fill"
+          }
+        },
+        "fineness": {
+          "description": "Minimum pour fineness",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pourType",
+        "fineness"
+      ],
+      "description": "Solid fill"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "pourType": {
+          "description": "Line fill",
+          "type": "string",
+          "enum": [
+            "GRID_LINE",
+            "HORIZONTAL_LINE",
+            "VERTICAL_LINE"
+          ],
+          "enumDescriptions": {
+            "GRID_LINE": "Grid line fill",
+            "HORIZONTAL_LINE": "Horizontal line fill",
+            "VERTICAL_LINE": "Vertical line fill"
+          }
+        },
+        "angle": {
+          "description": "Fill line angle (**not** a freely rotatable angle): on disk it can only be `0` or `45`\n(`45` = 45° grid fill); any other value is judged invalid.",
+          "type": "number"
+        },
+        "strokeWidth": {
+          "description": "Stroke width (mil)",
+          "type": "number"
+        },
+        "strokeSpacing": {
+          "description": "Line spacing (mil)",
+          "type": "number"
+        }
+      },
+      "required": [
+        "pourType",
+        "angle",
+        "strokeWidth",
+        "strokeSpacing"
+      ],
+      "description": "Line fill"
+    }
+  ]
+}

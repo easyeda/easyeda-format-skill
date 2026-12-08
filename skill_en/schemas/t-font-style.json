@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "color": {
+      "description": "Font color: `\"#RRGGBB\"` hexadecimal color value; null means use the theme default color",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fillColor": {
+      "description": "Font background color: `\"#RRGGBB\"` hexadecimal color value; null means no background / use theme default\n⚠️ **Semantics change with the host**: only on a **TABLE cell** is it a true background color;\non TEXT / ATTR it is the same source as `color` (the same color field), and **the decoder does not read it at all**\n(only `color`); do not depend on it as an independent field.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fontFamily": {
+      "description": "Font family",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "fontSize": {
+      "description": "Font size, in the same unit as coordinates",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "strikeout": {
+      "description": "Whether to add strikethrough",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "underline": {
+      "description": "Whether to add underline",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "italic": {
+      "description": "Whether italic",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "fontWeight": {
+      "description": "Whether bold",
+      "type": [
+        "boolean",
+        "null"
+      ]
+    },
+    "align": {
+      "description": "Alignment mode",
+      "type": "string",
+      "enum": [
+        "LEFT_BOTTOM",
+        "CENTER_BOTTOM",
+        "RIGHT_BOTTOM",
+        "LEFT_MIDDLE",
+        "CENTER_MIDDLE",
+        "RIGHT_MIDDLE",
+        "LEFT_TOP",
+        "CENTER_TOP",
+        "RIGHT_TOP"
+      ],
+      "enumDescriptions": {
+        "LEFT_BOTTOM": "Left bottom",
+        "CENTER_BOTTOM": "Center bottom",
+        "RIGHT_BOTTOM": "Right bottom",
+        "LEFT_MIDDLE": "Left middle",
+        "CENTER_MIDDLE": "Center middle",
+        "RIGHT_MIDDLE": "Right middle",
+        "LEFT_TOP": "Left top",
+        "CENTER_TOP": "Center top",
+        "RIGHT_TOP": "Right top"
+      }
+    }
+  },
+  "required": [
+    "color",
+    "fillColor",
+    "fontFamily",
+    "fontSize",
+    "strikeout",
+    "underline",
+    "italic",
+    "fontWeight",
+    "align"
+  ],
+  "description": "Font style"
+}

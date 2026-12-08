@@ -1,0 +1,464 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "acSetting": {
+      "description": "AC analysis settings",
+      "type": "object",
+      "properties": {
+        "acAnalysisType": {
+          "description": "Sweep type: DEC decade / OCT octave / LIN linear"
+        },
+        "freMult": {
+          "description": "Number of sample points per step (**dimensionless**, used directly as the 2nd parameter of `.ac`), e.g. `10`\n— with DEC this means 10 points per decade"
+        },
+        "startFrequency": {
+          "description": "Start frequency: a numeric value with a unit, e.g. `500`, `1k`"
+        },
+        "stopFrequency": {
+          "description": "Stop frequency: a numeric value with a unit, e.g. `5G`"
+        },
+        "compatMode": {
+          "description": "Compatibility mode"
+        }
+      }
+    },
+    "dcSetting": {
+      "description": "DC sweep settings",
+      "type": "object",
+      "properties": {
+        "dcSourceData1": {
+          "description": "First sweep source: **when `sourceStatus` is `true` only it is swept**; when `false` it participates in the dual-source nested sweep"
+        },
+        "dcSourceData2": {
+          "description": "Second sweep source: participates in the sweep only when `sourceStatus` is `false` (dual-source nesting)"
+        },
+        "sourceStatus": {
+          "description": "⚠️ **Polarity is easy to get backwards**: `true` => **only `dcSourceData1` is swept** (the command contains only\n`d1.sourceName` / `startValue` / `stopValue` / `increment`); `false` => **the two sources do a nested sweep**\n(the command has 8 parameters, concatenating `dcSourceData1` and `dcSourceData2`).\nBasis: the behavior of the `DC` branch when generating the simulation netlist."
+        },
+        "compatMode": {
+          "description": "Compatibility mode"
+        }
+      }
+    },
+    "trSetting": {
+      "description": "Transient analysis settings",
+      "type": "object",
+      "properties": {
+        "timeStep": {
+          "description": "Simulation step: a numeric value with a unit, e.g. `5u`"
+        },
+        "stopTime": {
+          "description": "Stop time: a numeric value with a unit, e.g. `25m`"
+        },
+        "startTime": {
+          "description": "Start time: a numeric value with a unit, usually `0`"
+        },
+        "maxTimeStep": {
+          "description": "Maximum step: a numeric value with a unit; empty means unlimited"
+        },
+        "calcDcBiasPoint": {
+          "description": ""
+        },
+        "compatMode": {
+          "description": "Compatibility mode"
+        }
+      }
+    },
+    "mcSetting": {
+      "description": "Monte Carlo analysis settings",
+      "type": "object",
+      "properties": {
+        "toleranceList": {
+          "description": "Tolerance list",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "description": "Unique row id",
+                "type": "string"
+              },
+              "parameterType": {
+                "description": "Parameter type: device parameter | model parameter",
+                "type": "string",
+                "enum": [
+                  "device",
+                  "model"
+                ]
+              },
+              "targetId": {
+                "description": "Device instance id",
+                "type": "string"
+              },
+              "designator": {
+                "description": "Designator",
+                "type": "string"
+              },
+              "deviceKind": {
+                "description": "Device/model type subtitle",
+                "type": "string"
+              },
+              "parameter": {
+                "description": "Parameter name",
+                "type": "string"
+              },
+              "field": {
+                "description": "SPICE-side field identifier; for a model parameter row = the parameter key",
+                "type": "string"
+              },
+              "currentValue": {
+                "description": "Current value",
+                "type": "string"
+              },
+              "unit": {
+                "description": "Unit",
+                "type": "string"
+              },
+              "toleranceType": {
+                "description": "Tolerance parameter category",
+                "type": "string",
+                "enum": [
+                  "percent",
+                  "absolute"
+                ]
+              },
+              "toleranceValue": {
+                "description": "Tolerance value",
+                "type": "string"
+              },
+              "distribution": {
+                "description": "Tolerance distribution (Monte Carlo only)",
+                "type": "string",
+                "enum": [
+                  "gaussian",
+                  "uniform"
+                ]
+              },
+              "description": {
+                "description": "Parameter description",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "parameterType",
+              "targetId",
+              "designator",
+              "deviceKind",
+              "parameter",
+              "currentValue",
+              "toleranceType",
+              "toleranceValue"
+            ],
+            "description": "Tolerance list item (structure shared by MC/WC)"
+          }
+        },
+        "baseAnalysis": {
+          "description": "Base analysis inside MC/WC",
+          "type": "object",
+          "properties": {
+            "type": {
+              "description": "Base analysis type",
+              "type": "string",
+              "enum": [
+                "transient",
+                "ac",
+                "dc"
+              ]
+            },
+            "transient": {
+              "description": "",
+              "type": "object"
+            },
+            "ac": {
+              "description": "",
+              "type": "object"
+            },
+            "dc": {
+              "description": "",
+              "type": "object"
+            },
+            "compatMode": {
+              "description": "ngspice compatibility mode: none (not passed)/Hspice/LTspice/Pspice/LTspice+Pspice",
+              "type": "string",
+              "enum": [
+                "hsa",
+                "lta",
+                "psa",
+                "ltpsa"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        "runCount": {
+          "description": "Run count",
+          "type": "number"
+        },
+        "seed": {
+          "description": "Random seed (fixed 1)",
+          "type": "number"
+        },
+        "outputVariable": {
+          "description": "Output variable (probe designator, prefix PRV or PRI)",
+          "type": "string"
+        },
+        "measurementTime": {
+          "description": "Transient · measurement time",
+          "type": "string"
+        },
+        "measurementFrequency": {
+          "description": "AC · measurement frequency",
+          "type": "string"
+        },
+        "measurementVoltage": {
+          "description": "DC · measurement voltage",
+          "type": "string"
+        },
+        "expected": {
+          "description": "Expected range (voltage/current/gain)",
+          "type": "object",
+          "properties": {
+            "min": {
+              "description": "",
+              "type": "string"
+            },
+            "max": {
+              "description": "",
+              "type": "string"
+            }
+          }
+        },
+        "expectedPhase": {
+          "description": "Expected range (expected phase)",
+          "type": "object",
+          "properties": {
+            "min": {
+              "description": "",
+              "type": "string"
+            },
+            "max": {
+              "description": "",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "toleranceList",
+        "baseAnalysis",
+        "runCount",
+        "seed",
+        "outputVariable"
+      ]
+    },
+    "wcSetting": {
+      "description": "Worst-case analysis settings",
+      "type": "object",
+      "properties": {
+        "toleranceList": {
+          "description": "Tolerance list",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "description": "Unique row id",
+                "type": "string"
+              },
+              "parameterType": {
+                "description": "Parameter type: device parameter | model parameter",
+                "type": "string",
+                "enum": [
+                  "device",
+                  "model"
+                ]
+              },
+              "targetId": {
+                "description": "Device instance id",
+                "type": "string"
+              },
+              "designator": {
+                "description": "Designator",
+                "type": "string"
+              },
+              "deviceKind": {
+                "description": "Device/model type subtitle",
+                "type": "string"
+              },
+              "parameter": {
+                "description": "Parameter name",
+                "type": "string"
+              },
+              "field": {
+                "description": "SPICE-side field identifier; for a model parameter row = the parameter key",
+                "type": "string"
+              },
+              "currentValue": {
+                "description": "Current value",
+                "type": "string"
+              },
+              "unit": {
+                "description": "Unit",
+                "type": "string"
+              },
+              "toleranceType": {
+                "description": "Tolerance parameter category",
+                "type": "string",
+                "enum": [
+                  "percent",
+                  "absolute"
+                ]
+              },
+              "toleranceValue": {
+                "description": "Tolerance value",
+                "type": "string"
+              },
+              "distribution": {
+                "description": "Tolerance distribution (Monte Carlo only)",
+                "type": "string",
+                "enum": [
+                  "gaussian",
+                  "uniform"
+                ]
+              },
+              "description": {
+                "description": "Parameter description",
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "parameterType",
+              "targetId",
+              "designator",
+              "deviceKind",
+              "parameter",
+              "currentValue",
+              "toleranceType",
+              "toleranceValue"
+            ],
+            "description": "Tolerance list item (structure shared by MC/WC)"
+          }
+        },
+        "baseAnalysis": {
+          "description": "Base analysis inside MC/WC",
+          "type": "object",
+          "properties": {
+            "type": {
+              "description": "Base analysis type",
+              "type": "string",
+              "enum": [
+                "transient",
+                "ac",
+                "dc"
+              ]
+            },
+            "transient": {
+              "description": "",
+              "type": "object"
+            },
+            "ac": {
+              "description": "",
+              "type": "object"
+            },
+            "dc": {
+              "description": "",
+              "type": "object"
+            },
+            "compatMode": {
+              "description": "ngspice compatibility mode: none (not passed)/Hspice/LTspice/Pspice/LTspice+Pspice",
+              "type": "string",
+              "enum": [
+                "hsa",
+                "lta",
+                "psa",
+                "ltpsa"
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ]
+        },
+        "outputVariable": {
+          "description": "Output variable (probe designator)",
+          "type": "string"
+        },
+        "measurementTime": {
+          "description": "Transient · measurement time",
+          "type": "string"
+        },
+        "measurementFrequency": {
+          "description": "AC · measurement frequency",
+          "type": "string"
+        },
+        "measurementVoltage": {
+          "description": "DC · measurement voltage (leave empty to use the sweep last point)",
+          "type": "string"
+        },
+        "expected": {
+          "description": "Expected range (voltage/current/gain)",
+          "type": "object",
+          "properties": {
+            "min": {
+              "description": "",
+              "type": "string"
+            },
+            "max": {
+              "description": "",
+              "type": "string"
+            }
+          }
+        },
+        "expectedPhase": {
+          "description": "Expected range (expected phase)",
+          "type": "object",
+          "properties": {
+            "min": {
+              "description": "",
+              "type": "string"
+            },
+            "max": {
+              "description": "",
+              "type": "string"
+            }
+          }
+        }
+      },
+      "required": [
+        "toleranceList",
+        "baseAnalysis",
+        "outputVariable"
+      ]
+    },
+    "currentSetting": {
+      "description": "Current analysis type",
+      "type": "string",
+      "enum": [
+        "AC",
+        "DC",
+        "TR",
+        "MONTE CARLO",
+        "WORST CASE"
+      ]
+    },
+    "startDisable": {
+      "description": "Disabled state of each simulation type start button: key is the simulation type (e.g. `DC` / `AC` / `tr`), value true means that type is forbidden to start",
+      "type": "object"
+    }
+  },
+  "required": [
+    "acSetting",
+    "dcSetting",
+    "trSetting",
+    "mcSetting",
+    "wcSetting",
+    "currentSetting",
+    "startDisable"
+  ],
+  "description": "Simulation page - simulation settings\n\n**Simulation settings specific to a simulation page**, one row per simulation page (`type:\"NG_SETTING\"`): collects the parameters of the three basic\nanalysis types AC / DC / TR, the two statistical analysis settings Monte Carlo (`mcSetting`) and worst-case (`wcSetting`), the currently selected analysis\ntype (`currentSetting`), and the disabled state of each analysis start button in one place.\nThe payload has 7 fields: `acSetting` / `dcSetting` / `trSetting` / `mcSetting` / `wcSetting` /\n`currentSetting` / `startDisable`.\n⚠️ Parameter values are **strings with units** (e.g. `500`, `5G`, `25m`) rather than numbers; the polarity of `dcSetting.sourceStatus`\nis also easy to get backwards (see the field description).\nThe shell `id` is **fixed to the type name `NG_SETTING`** (same as CANVAS), not a random 16-character hexadecimal;\nfor the form of such fixed singleton ids and how to distinguish them, see `TSingletonElementId`."
+}

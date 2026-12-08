@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "NONE",
+    "CLOCK",
+    "INVERTED",
+    "INVERTED_CLOCK"
+  ],
+  "enumDescriptions": {
+    "NONE": "None",
+    "CLOCK": "Clock",
+    "INVERTED": "Inverted",
+    "INVERTED_CLOCK": "Inverted clock"
+  },
+  "description": "Pin shape"
+}

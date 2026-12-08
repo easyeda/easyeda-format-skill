@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "COMPONENT",
+    "VIA",
+    "TRACK",
+    "FILL",
+    "COPPER",
+    "PLANE"
+  ],
+  "enumDescriptions": {
+    "COMPONENT": "Prohibit components",
+    "VIA": "Prohibit vias",
+    "TRACK": "Prohibit routing",
+    "FILL": "Prohibit placing fill regions",
+    "COPPER": "Prohibit copper pour",
+    "PLANE": "Prohibit planes"
+  },
+  "description": "Region prohibition type"
+}

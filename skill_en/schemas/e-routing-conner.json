@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "L45",
+    "L90",
+    "L",
+    "R45",
+    "R90",
+    "R"
+  ],
+  "enumDescriptions": {
+    "L45": "Line 45 degrees",
+    "L90": "Line 90 degrees",
+    "L": "Free-angle line",
+    "R45": "Arc 45 degrees",
+    "R90": "Arc 90 degrees",
+    "R": "Free-angle arc"
+  },
+  "description": "Routing corner mode"
+}

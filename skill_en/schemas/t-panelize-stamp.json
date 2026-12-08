@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "on": {
+      "description": "Whether enabled (when disabled, V-CUT is used)",
+      "type": "boolean"
+    },
+    "stampHoleGroupQuantity": {
+      "description": "Number of stamp-hole groups",
+      "type": "number"
+    },
+    "stampHoleDiameter": {
+      "description": "Stamp-hole diameter (mil)",
+      "type": "number"
+    },
+    "stampHoleQuantityPerGroup": {
+      "description": "Stamp holes per group",
+      "type": "number"
+    },
+    "stampHoleSpacing": {
+      "description": "Stamp-hole spacing (mil)",
+      "type": "number"
+    },
+    "center_percent": {
+      "description": "Distance from each stamp-hole group to the left side of the board — **a ratio value (a decimal 0~1, not a percentage)**;\nactual coordinate = board outline left edge + ratio × board outline width; array elements correspond to each group.\nExample: `[0.3333, 0.6667]` means the two groups are at 1/3 and 2/3 of the board width respectively.\nWhen omitted, they are evenly distributed by group order: the i-th group takes `(i+1)/(group count+1)`.",
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    }
+  },
+  "required": [
+    "on",
+    "stampHoleGroupQuantity",
+    "stampHoleDiameter",
+    "stampHoleQuantityPerGroup",
+    "stampHoleSpacing"
+  ],
+  "description": "Stamp-hole parameters\n\nOne way to **connect board to board / board to rail** during panelization: punch a **row of small holes** along the board edge (the boards snap apart along the holes).\nA row consists of `stampHoleGroupQuantity` groups, each with several holes; where each group lands on the edge is given by\n`center_percent`; when stamp holes are disabled, V-CUT is used instead (see the `on` field).\n\n⚠️ In 3.0 it is **not an independent data row**: it appears only as the **embedded** carrier of the `horizontalStamp` /\n`verticalStamp` fields of `TPanelize` (one horizontal, one vertical),\n**and the direction is expressed by its field position within `TPanelize`**.\n\nIts `id` (if it appears on disk on its own) is described in `TElementId` (normal form is random 16-char hex)."
+}

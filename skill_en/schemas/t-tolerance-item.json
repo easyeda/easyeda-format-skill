@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "id": {
+      "description": "Unique row id",
+      "type": "string"
+    },
+    "parameterType": {
+      "description": "Parameter type: device parameter | model parameter",
+      "type": "string",
+      "enum": [
+        "device",
+        "model"
+      ]
+    },
+    "targetId": {
+      "description": "Device instance id",
+      "type": "string"
+    },
+    "designator": {
+      "description": "Designator",
+      "type": "string"
+    },
+    "deviceKind": {
+      "description": "Device/model type subtitle",
+      "type": "string"
+    },
+    "parameter": {
+      "description": "Parameter name",
+      "type": "string"
+    },
+    "field": {
+      "description": "SPICE-side field identifier; for a model parameter row = the parameter key",
+      "type": "string"
+    },
+    "currentValue": {
+      "description": "Current value",
+      "type": "string"
+    },
+    "unit": {
+      "description": "Unit",
+      "type": "string"
+    },
+    "toleranceType": {
+      "description": "Tolerance parameter category",
+      "type": "string",
+      "enum": [
+        "percent",
+        "absolute"
+      ]
+    },
+    "toleranceValue": {
+      "description": "Tolerance value",
+      "type": "string"
+    },
+    "distribution": {
+      "description": "Tolerance distribution (Monte Carlo only)",
+      "type": "string",
+      "enum": [
+        "gaussian",
+        "uniform"
+      ]
+    },
+    "description": {
+      "description": "Parameter description",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "parameterType",
+    "targetId",
+    "designator",
+    "deviceKind",
+    "parameter",
+    "currentValue",
+    "toleranceType",
+    "toleranceValue"
+  ],
+  "description": "Tolerance list item (structure shared by MC/WC)"
+}

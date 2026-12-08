@@ -1,0 +1,110 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "originX": {
+      "description": "Canvas origin X: it is **a reference anchor in absolute coordinates**, serving three roles at once —\n**the phase basis of grid and ruler**, **the point the camera aims at when opening the document**,\nand **the zero point of coordinates shown in the properties panel** (shown value = primitive coordinate − origin).\n\nUnit **mil** (= internal value ×10, same convention as this primitive coordinates; **independent of the `unit` field** —\n`unit` only affects display). Inside this domain the Y axis points up, so **increasing originY = upward**.\n\n⚠️ **It is never a \"translation amount of primitive coordinates\"**: primitives store **absolute coordinates**,\nchanging the origin **does not** move primitives (the only thing that moves along is the **hidden attributes** in FOOTPRINT documents,\nwhich keep their relative offset). **Do not use originX/originY to translate primitives when reading.**\n\nOn real devices it is almost always `0` (of 1864 CANVAS records in the local corpus, 1858 are 0).",
+      "type": "number"
+    },
+    "originY": {
+      "description": "Canvas origin Y: meaning, unit and caveats are the same as `originX` (**in this domain Y is up, increasing = upward**).\nOn real devices it is almost always `0`.",
+      "type": "number"
+    },
+    "unit": {
+      "description": "Display unit. The values are the **lowercase literals `mm` / `mil`**; other values (including uppercase `MM` / `MIL`) cause\nthe whole CANVAS to be dropped — the decoder compares in lowercase, and real samples only have `\"mil\"` / `\"mm\"`, none uppercase.\n**Do not write the enum member name in uppercase.**\n\nNote: **it only affects display and does not change the unit convention of any numeric field** — `originX` / `originY`,\n`gridXSize` / `snapXSize` are always mil in this format and do not change with `unit`.",
+      "type": "string",
+      "enum": [
+        "mm",
+        "mil"
+      ]
+    },
+    "gridXSize": {
+      "description": "Grid size X (**mil**; ×10 on write, ÷10 on read, same convention as this primitive coordinates).\n\n⚠️ **Stored data contains records that do not follow this convention**: among the roughly 250 `unit:\"mm\"` CANVAS records in the local corpus,\n`snapXSize` takes forms like `0.03937` / `1.574803` — numerically exactly the result of **writing an mm value as if it were inch**\n(the writer is not this repo encoder). **Judge such values together with `unit`**; do not blindly read them as mil.",
+      "type": "number"
+    },
+    "gridYSize": {
+      "description": "Grid size Y (**mil**; ×10 on write, ÷10 on read). Same convention and pitfalls as `gridXSize`",
+      "type": "number"
+    },
+    "snapXSize": {
+      "description": "Snap size X (**mil**; ×10 on write, ÷10 on read). Same convention and pitfalls as `gridXSize`",
+      "type": "number"
+    },
+    "snapYSize": {
+      "description": "Snap size Y (**mil**; ×10 on write, ÷10 on read). Same convention and pitfalls as `gridXSize`",
+      "type": "number"
+    },
+    "altSnapXSize": {
+      "description": "Alt snap size X.\n\n⚠️ **Its convention differs from `gridXSize` / `snapXSize`**: it does **no ×10/÷10** on write or read,\nand its unit is the **display unit** specified by the `unit` field. **Do not compute it with the conversion of the fields above.**\n\n⚠️ **When omitted it falls back to the internal value of that layer `gridXSize` ÷10** (falls back to `gridXSize / 10` when no value is available),\nwhich is **inconsistent** with the **original on-disk value used when assigned explicitly**. **Write it explicitly when generating data**; do not rely on the default.",
+      "type": "number"
+    },
+    "altSnapYSize": {
+      "description": "Alt snap size Y. Same convention as `altSnapXSize` (no ×10/÷10, unit follows `unit`;\n**when omitted it likewise falls back to the internal value of `gridYSize` ÷10**).",
+      "type": "number"
+    },
+    "gridType": {
+      "description": "Grid type",
+      "type": "string",
+      "enum": [
+        "NONE",
+        "GRID",
+        "OUTLETS"
+      ],
+      "enumDescriptions": {
+        "NONE": "None",
+        "GRID": "Grid",
+        "OUTLETS": "Dot grid"
+      }
+    },
+    "multiGridType": {
+      "description": "Grid type",
+      "type": "string",
+      "enum": [
+        "NONE",
+        "GRID",
+        "OUTLETS"
+      ],
+      "enumDescriptions": {
+        "NONE": "None",
+        "GRID": "Grid",
+        "OUTLETS": "Dot grid"
+      }
+    },
+    "multiGridRatio": {
+      "description": "Bold grid multiplier.\n\nValid values are ≥ 1; **values below 1 are forced to 5** (`getGridRatio` fallback).\nNegative values or NaN cause the whole CANVAS to be dropped.",
+      "type": "number"
+    },
+    "highlightValue": {
+      "description": "Highlight brightness value: **a ratio in 0 ~ 0.99** (not a percentage, not 0~100).\nValues above 0.99 are clamped to 0.99; default 0.5.",
+      "type": "number"
+    },
+    "layerBrightness": {
+      "description": "Layer brightness type",
+      "type": "string",
+      "enum": [
+        "NORMAL",
+        "INACTIVE_GRAY",
+        "INACTIVE_HIDDEN"
+      ],
+      "enumDescriptions": {
+        "NORMAL": "Normal brightness",
+        "INACTIVE_GRAY": "Inactive layers grayed out",
+        "INACTIVE_HIDDEN": "Inactive layers hidden"
+      }
+    }
+  },
+  "required": [
+    "originX",
+    "originY",
+    "unit",
+    "gridXSize",
+    "gridYSize",
+    "snapXSize",
+    "snapYSize",
+    "gridType",
+    "multiGridType",
+    "highlightValue",
+    "layerBrightness"
+  ],
+  "description": "Canvas config\n\n**Only one per document** (`type:\"CANVAS\"`): describes **how to view** this canvas — origin, display unit,\ngrid and snap sizes, grid type, highlight brightness, layer brightness. It **describes no primitive**\nand **does not change the unit convention of primitive data** (see each field for its unit).\n\n⚠️ The most common misuse is using `originX` / `originY` to **translate primitives**: primitives store **absolute coordinates**,\nand the origin is merely the shared basis of three things — \"grid phase / camera aim point / coordinate display zero\"; changing it **does not move primitives**.\n\n⚠️ `unit` **only affects display**, and its values are the **lowercase literals** `mm` / `mil` — writing them in uppercase makes the whole CANVAS\nbe dropped; likewise the size fields are always mil and do not change with `unit`.\n\nThe id is the **fixed singleton name** `\"CANVAS\"` (for **fixed singleton ids** see `TSingletonElementId`)."
+}

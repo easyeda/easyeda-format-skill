@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "x": {
+      "description": "Coordinate X-axis value (0.01 inch)",
+      "type": "number"
+    },
+    "y": {
+      "description": "Coordinate Y-axis value (0.01 inch)",
+      "type": "number"
+    }
+  },
+  "required": [
+    "x",
+    "y"
+  ],
+  "description": "Coordinate point"
+}

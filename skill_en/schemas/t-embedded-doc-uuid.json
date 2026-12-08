@@ -1,0 +1,5 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Document uuid — **host-embedded document**\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**, and **no field uses it as a type**.\n\nShaped like `<host uuid>_<host inner-shell id>` (the host uuid is a `TDocUuid`; a **single\nunderscore**, `_$` never appears).\nIt is a document derived in place for **a primitive** inside a host document — for example,\nwhen the PCB clones a component into a \"custom footprint\", the new document's uuid is \"the\ncurrent PCB's uuid + that component's inner-shell id\". The benefit is that the uuid alone\ntells you what it hangs off."
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "ALL",
+    "LAYERED"
+  ],
+  "enumDescriptions": {
+    "ALL": "All",
+    "LAYERED": "By layer"
+  },
+  "description": "Clearance - display status"
+}

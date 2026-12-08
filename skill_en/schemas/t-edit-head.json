@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "uuid": {
+      "description": "Editor identifier: **two sources on disk with different meanings, do not assume it\nequals the document uuid**.\n\n- **A real `EDIT_HEAD` line** (written by the server save API): it is the **saver's user\nuuid**, the same value as `user.uuid` in the document head of the same block;\n- **A parser-synthesized line** (fallback when the block has no real edit head): **only then**\ndoes it equal the document head's `uuid`.\n\nIn real samples these are two completely different values, so it is **not** a \"document\nidentifier\".",
+      "type": "string"
+    },
+    "username": {
+      "description": "User name of the last editor",
+      "type": "string"
+    },
+    "nickname": {
+      "description": "User nickname of the last editor",
+      "type": "string"
+    },
+    "updateTime": {
+      "description": "Last edit time: the timestamp written on save (milliseconds)",
+      "type": "number"
+    }
+  },
+  "required": [
+    "uuid",
+    "username",
+    "nickname",
+    "updateTime"
+  ],
+  "description": "Edit head type"
+}

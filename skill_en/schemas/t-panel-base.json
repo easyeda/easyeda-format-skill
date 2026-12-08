@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "groupId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": "string"
+    },
+    "layer": {
+      "description": "Layer: **see `EPanelLayer` for the layer each number denotes** (`1` print layer, `3` board-outline layer, `99` fits all …).\nAuxiliary lines always land on the \"auxiliary drawing layer\"; `99` is a **virtual layer**, and anything belonging to it is always exported.",
+      "type": "number",
+      "minimum": -1
+    },
+    "locked": {
+      "description": "Whether locked: once locked, it **cannot be dragged, deleted, resized with mouse/keyboard, or reshaped**, and hitting it pops a lock warning. ⚠️ **Known exception**: the `Ctrl` + drag anchor-point reshape path has no lock check (it can only be triggered after enabling the \"locked primitives are also selectable\" filter option).",
+      "type": "boolean"
+    },
+    "zIndex": {
+      "description": "Stacking order: larger is higher. When duplicate values are detected, all are renumbered by primitive order (index+1); without duplicates they are kept as-is.\n\n**The default is `null`** (not 0); readers treat `null` as 0.\n⚠️ `null` conflicts with \"minimum 0\", so this field **has no lower bound** and only keeps the default tag.",
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null
+    },
+    "valid": {
+      "description": "Whether enabled",
+      "type": "boolean"
+    },
+    "visible": {
+      "description": "Whether visible",
+      "type": "boolean"
+    },
+    "cover": {
+      "description": "Whether the cover layer is applied: a 0/1 boolean switch (Cover in the properties panel), unrelated to opacity.\nFor opacity see transScope/transPrint/transWhite; for cover color see `TPanelCanvas`'s `coverColor`.",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "name": {
+      "description": "Name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "groupId",
+    "layer",
+    "locked",
+    "zIndex",
+    "valid",
+    "visible",
+    "cover",
+    "name"
+  ],
+  "description": "Base fields (common prefix of all primitives in the panel family).\n\n[Common conventions] The following conventions apply to **all** primitives in this file (PANEL / PANEL_LIB) built on this type:\n- **Coordinate and length unit is 0.01 inch** (1 unit = 10 mil = 0.254 mm). The panel internally uses \"pixels\" (1px at a fixed 100DPI) and writes them **as-is without conversion**, so the format value = internal value = `1 pixel`. Schematic follows the same convention. ⚠️ **PCB/FOOTPRINT differ**: their format unit is **1 mil** (internal value ×10); do not mix them up.\n- **Rotation unit is degrees**.\n- **Colors have three forms** (**unique to this domain**; PCB / schematic only support `#RRGGBB`): `#RRGGBB`, `rgb(r,g,b)`, `cmyk(c,m,y,k)` — the latter two take components in `0~255` / `0~100` and are parsed **case-insensitively**. `\"\"` means **no color / no fill**. Fill fields additionally accept **embedded images** `data:image/…;base64,…` and **external references** `blob:<id>`.\n- **The written sign of rotation has two variants, so the \"positive direction\" at the format layer also has two (opposite)**:\n- `POLY` / `STRING` (as well as `ARC` / `RECT` / `ELLIPSE` / `OBJ`) **negate the internal value** when written ⇒ **counter-clockwise is positive at the format layer**;\n- the `rotation` of `AUXLINE` / `DIMENSION` is **written as-is** ⇒ **clockwise is positive at the format layer**.\n⚠️ These two groups have **opposite directions**; do not read them by the same convention. (The panel `rotation` is only the **control-point angle**; a primitive's position and rotation / scaling are all carried in `matrix`.)\n- **Fields whose Y is negated when written**: `TAuxLine.y`, the Y of each point in `TPanelDimension.controlDot`, and the `matrix` of `TPanelPoly` / `TPanelString` (conjugated by Y mirror).\n- **Construction of primitive id**: **the editor always writes `'e'` + 16 lowercase hex digits, 17 characters in total**, e.g. `e79b342e010515f9e`; ⚠️ **element ids produced by the 2.0→3.0 conversion leg are short ids** — they keep the 2.0 form `e<number>` (e.g. `e666` / `e1979`, only 4~5 characters), **not 16 hex digits**, so readers must not assume \"17 characters\". **The `e` prefix is not optional** — the editor looks up elements by id, and **an id starting with a digit cannot be found**, so the `e` prefix is always added. GROUP ids are constructed the same way; group members point to their group's id via their own `groupId`. ⚠️ The generator's global wording \"normal primitives are 16-digit hex random strings\" **does not apply to panels**; panel ids must carry the `e` prefix.\n- Each record is one line of the form `{\"type\":..., \"id\":..., \"ticket\":...}||{...}`: the first half is the common shell (`type` takes a value of `EPanelDataType`, `ticket` is the logical clock), the second half is the type-specific content. The shell may also carry optional keys such as `client` / `firstTicket` / `pend` / `num` (real-device data has rows with `client`); readers should **just pass them through** and not depend on their presence.\n- **Line terminator is `|` plus a newline (LF, not CRLF)**: `||` separates shell and payload; the trailing `|`+newline ends the record."
+}

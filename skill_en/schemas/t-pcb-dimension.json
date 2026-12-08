@@ -1,0 +1,236 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "partitionId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "groupId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": "string"
+    },
+    "layerId": {
+      "description": "Layer code.\n\n**See `ELayerCode` for which number is which layer** — that is the enum of layer codes (`1` = top layer, `47` = hole layer …),\nand it lists the **layer type string name** corresponding to each code.\n\n⚠️ The type is written as **`number | ELayerCode`** rather than the enum alone: in real data the layer code is just a plain number,\nand consumers widely pass values as `number`; narrowing to the enum would break those construction sites at compile time.",
+      "type": "number"
+    },
+    "locked": {
+      "description": "Whether locked: once locked it **cannot be dragged, deleted, resized with mouse/keyboard, or reshaped**.\nIt is actually intercepted by a **lock dialog** (`ActionForLockedObjectsDialog`); the user can choose\n\"unlock and continue\" in the dialog, so it is not a hard prohibition.",
+      "type": "boolean"
+    },
+    "zIndex": {
+      "description": "Stacking order within the same layer (render sort key; no height semantics in the format).\n\n**It is an independent field, not derived from id**: in 3.0 it is written as **-1** when unset (the implementation is\n`_zIndex || -1`; real data shows `\"zIndex\":-1` more than 4 thousand times). **Exception**: the default bodies of `ATTR` / `META`\nwrite `null` directly.\n\n\"Derived from the trailing number of the id\" is **2.0 semantics** (2.0 `getZIndex` + `idReg`; that regex also\ncannot match 3.0 random 16-char hex ids). **Do not derive 3.0 values that way.**\n\n⚠️ **VIA is a special case: 3.0 writing does not emit this key** — the writer switch has **no** zIndex branch\n(though the slot table has the slot); when the value is `undefined` it is dropped entirely by JSON serialization.\nBut **2.0-legacy VIA rows with `zIndex` still occur in real stored data** (of a 15455-row VIA sample,\n10404 payloads contain the key, whose value exactly equals the trailing number of the id — the \"2.0 semantics\" above).\n**Do not assume it is absent when reading.**",
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": -1
+    },
+    "type": {
+      "description": "Dimension type",
+      "type": "string",
+      "enum": [
+        "LENGTH",
+        "RADIUS",
+        "ANGLE"
+      ],
+      "enumDescriptions": {
+        "LENGTH": "Length",
+        "RADIUS": "Radius",
+        "ANGLE": "Angle"
+      }
+    },
+    "unit": {
+      "description": "Unit",
+      "type": "string",
+      "enum": [
+        "mil",
+        "inch",
+        "cm",
+        "mm"
+      ],
+      "enumDescriptions": {
+        "mil": "Mil",
+        "inch": "Inch",
+        "cm": "Centimeter",
+        "mm": "Millimeter"
+      }
+    },
+    "strokeWidth": {
+      "description": "Stroke width (mil)",
+      "type": "number"
+    },
+    "precision": {
+      "description": "Precision",
+      "type": "number",
+      "minimum": 0
+    },
+    "textFollow": {
+      "description": "Whether the text follows.\n\n⚠️ **It is actually a dead field**: the write side **always writes the number `1`**, and the decoder **never reads it** after destructuring.\n**What really decides \"text follows\" is `text.x === null`** — decoding derives `positionIsNull` from whether x/y is null\n(`AttrDecode`). So to express the semantics write `text.x`; just write `1` for this field.",
+      "type": "boolean"
+    },
+    "coords": {
+      "description": "Coordinate set: a flat array; **the element count and meaning vary with `type`** —\n- `LENGTH` (length): 8 numbers, in order the left point `x y`, start point `x y`, end point `x y`, right point `x y`\n- `RADIUS` (radius): 5 numbers, in order the end point `x y`, start point `x y`, radius\n- `ANGLE` (angle): 6 numbers, in order the start point `x y`, circle center `x y`, end point `x y`",
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "text": {
+      "description": "PCB text\n\nA **text primitive** in the PCB / footprint domain, one record per line (`type:\"STRING\"`): writes a piece of text on a layer —\nsilkscreen characters, assembly marks, and technical notes all use it.\n\n`x` / `y` are the **anchor**; which corner / edge of the text it falls on is decided by `origin` (alignment mode);\nthe text can rotate, and when on the bottom layer `mirror` is generally set too.\n\n⚠️ `bold` / `italic` are currently **dead fields**: writing is always the number `0`, and decoding does not fill them back, so reading always yields \"disabled\".\n⚠️ `specialColor` is not a free field: it is written only on the **top / bottom silkscreen layer** and when the model carries a silkscreen color.\n⚠️ **When `text` is an empty string, reading drops the whole text** (no error) — simply do not write the record for unwanted text.\n\nThe id is generated by the editor (random 16-char hex); see `TElementId` for its form.",
+      "type": "object",
+      "properties": {
+        "partitionId": {
+          "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "groupId": {
+          "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+          "type": "string"
+        },
+        "layerId": {
+          "description": "Layer code.\n\n**See `ELayerCode` for which number is which layer** — that is the enum of layer codes (`1` = top layer, `47` = hole layer …),\nand it lists the **layer type string name** corresponding to each code.\n\n⚠️ The type is written as **`number | ELayerCode`** rather than the enum alone: in real data the layer code is just a plain number,\nand consumers widely pass values as `number`; narrowing to the enum would break those construction sites at compile time.",
+          "type": "number"
+        },
+        "locked": {
+          "description": "Whether locked: once locked it **cannot be dragged, deleted, resized with mouse/keyboard, or reshaped**.\nIt is actually intercepted by a **lock dialog** (`ActionForLockedObjectsDialog`); the user can choose\n\"unlock and continue\" in the dialog, so it is not a hard prohibition.",
+          "type": "boolean"
+        },
+        "zIndex": {
+          "description": "Stacking order within the same layer (render sort key; no height semantics in the format).\n\n**It is an independent field, not derived from id**: in 3.0 it is written as **-1** when unset (the implementation is\n`_zIndex || -1`; real data shows `\"zIndex\":-1` more than 4 thousand times). **Exception**: the default bodies of `ATTR` / `META`\nwrite `null` directly.\n\n\"Derived from the trailing number of the id\" is **2.0 semantics** (2.0 `getZIndex` + `idReg`; that regex also\ncannot match 3.0 random 16-char hex ids). **Do not derive 3.0 values that way.**\n\n⚠️ **VIA is a special case: 3.0 writing does not emit this key** — the writer switch has **no** zIndex branch\n(though the slot table has the slot); when the value is `undefined` it is dropped entirely by JSON serialization.\nBut **2.0-legacy VIA rows with `zIndex` still occur in real stored data** (of a 15455-row VIA sample,\n10404 payloads contain the key, whose value exactly equals the trailing number of the id — the \"2.0 semantics\" above).\n**Do not assume it is absent when reading.**",
+          "type": [
+            "number",
+            "null"
+          ],
+          "default": -1
+        },
+        "x": {
+          "description": "Position X (mil)",
+          "type": "number"
+        },
+        "y": {
+          "description": "Position Y (mil)",
+          "type": "number"
+        },
+        "text": {
+          "description": "Content",
+          "type": "string"
+        },
+        "fontFamily": {
+          "description": "Font name.\n\n⚠️ `default` (default), `default2` (default 2), `Serif`, `Sans Serif` are **editor built-in fonts**:\nPCB files **store only the font name, not glyph paths**; the outline is provided by the editor built-in font data.\nWhen generating data just write these names; **do not** look for a corresponding FONT document or path in the PCB / project,\nand do not treat them as \"missing fonts\".",
+          "type": "string"
+        },
+        "fontSize": {
+          "description": "Font size\nUnit: **mil**",
+          "type": "number",
+          "minimum": 1
+        },
+        "strokeWidth": {
+          "description": "Thickness\nUnit: **mil**",
+          "type": "number",
+          "minimum": 0
+        },
+        "bold": {
+          "description": "Whether bold.\n\n⚠️ **Writing is always the number `0`** (the encoder directly `return 0`, not a boolean), and after destructuring\nthe decoder **never assigns** this field — that is, in the current version it is **always 0, reading as disabled**.",
+          "type": "boolean"
+        },
+        "italic": {
+          "description": "Whether italic. Same convention as `bold`: **writing is always the number `0`, decoding ignores it**.",
+          "type": "boolean"
+        },
+        "origin": {
+          "description": "Alignment mode",
+          "type": "string",
+          "enum": [
+            "LEFT_BOTTOM",
+            "CENTER_BOTTOM",
+            "RIGHT_BOTTOM",
+            "LEFT_MIDDLE",
+            "CENTER_MIDDLE",
+            "RIGHT_MIDDLE",
+            "LEFT_TOP",
+            "CENTER_TOP",
+            "RIGHT_TOP"
+          ],
+          "enumDescriptions": {
+            "LEFT_BOTTOM": "Left bottom",
+            "CENTER_BOTTOM": "Center bottom",
+            "RIGHT_BOTTOM": "Right bottom",
+            "LEFT_MIDDLE": "Left middle",
+            "CENTER_MIDDLE": "Center middle",
+            "RIGHT_MIDDLE": "Right middle",
+            "LEFT_TOP": "Left top",
+            "CENTER_TOP": "Center top",
+            "RIGHT_TOP": "Right top"
+          }
+        },
+        "angle": {
+          "description": "Rotation angle (degrees, **counter-clockwise positive**)",
+          "type": "number",
+          "minimum": 0
+        },
+        "reverse": {
+          "description": "Whether reverse expansion",
+          "type": "boolean"
+        },
+        "expansion": {
+          "description": "Reverse expansion size: the size of the reverse-expansion region; negative values supported",
+          "type": "number"
+        },
+        "mirror": {
+          "description": "Whether mirrored; generally when a text appears on the bottom layer, this also needs to be set to 1 accordingly",
+          "type": "boolean"
+        },
+        "specialColor": {
+          "description": "Special color. **It is not a free field that can be filled arbitrarily**: it is written only on the **top / bottom silkscreen layer**\n(when `layerId` is TopSilk / BottomSilk) **and when the model carries a silkscreen color** (`silkColor != null`);\notherwise it is **always `null`**. **Do not expect it to always persist when generating data.**",
+          "type": "string",
+          "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+        }
+      },
+      "required": [
+        "groupId",
+        "layerId",
+        "locked",
+        "zIndex",
+        "x",
+        "y",
+        "text",
+        "fontFamily",
+        "fontSize",
+        "strokeWidth",
+        "bold",
+        "italic",
+        "origin",
+        "angle",
+        "reverse",
+        "expansion",
+        "mirror"
+      ]
+    },
+    "specialColor": {
+      "description": "Special color. **It is not a free field that can be filled arbitrarily**: it is written only on the **top / bottom silkscreen layer**\n(when `layerId` is TopSilk / BottomSilk), **when the model carries a silkscreen color** (`silkColor != null`),\n**and when `getParent() == null`**; otherwise it is **always `null`**.",
+      "type": "string",
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+    }
+  },
+  "required": [
+    "groupId",
+    "layerId",
+    "locked",
+    "zIndex",
+    "type",
+    "unit",
+    "strokeWidth",
+    "precision",
+    "textFollow",
+    "coords",
+    "text"
+  ],
+  "description": "PCB dimension toolset\n\nA **dimension annotation** in the PCB / footprint domain, one record per line (`type:\"DIMENSION\"`): measures the **length** of two points,\nthe **radius** or **angle** of an arc, and draws the reading on the canvas.\n\nWhat is measured is decided by `type`, and the geometry is given by `coords` — ⚠️ **`coords` is a flat array whose element count and meaning\nvary with `type`** (8 for length / 5 for radius / 6 for angle; see the field docs for order).\n\nThe reading text is the **embedded** `text` (a complete text primitive whose content is already rendered by `unit` / `precision`),\nnot an independent row; and \"text follows\" is determined not by `textFollow` (a dead field) but by whether `text.x` is null.\n\nThe id is generated by the editor (random 16-char hex); see `TElementId` for its form."
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "netLengthPhysic": {
+      "description": "Net length rule --- corresponds to the group",
+      "type": "string"
+    },
+    "netLengthTolerancePhysics": {
+      "description": "Net length tolerance rule --- corresponds to the group",
+      "type": "string"
+    },
+    "targetNet": {
+      "description": "Target net",
+      "type": "string"
+    }
+  },
+  "required": [
+    "netLengthPhysic",
+    "netLengthTolerancePhysics",
+    "targetNet"
+  ],
+  "description": "xNet group\n\n[Linked add/delete · must operate as a group]X_NET_GROUP and the X_NET inside it share **the same lifecycle**:\n**when adding a group you must write the X_NET inside it too; when deleting X_NET_GROUP you must delete all X_NET in the group too**\n(the group can be deleted only after its xNets are cleared), otherwise dangling X_NET remains.\n\n[Outer data id construction]The id is an **array string** `[\"X_NET_GROUP\", group name]`; both segments have meaning (see `TKeyedElementId`):\n**segment 1** `\"X_NET_GROUP\"` is the fixed prefix; **segment 2** is **the name of this xNet group**,\ni.e. the name the user gives this group of nets in the project (the editable text in the properties panel, **not the id of any row**).\nIt comes from the field `groupsName` of this type, but **`groupsName` is removed from the payload when writing** (exists only in the id),\nand restored from the id when reading; so the payload field table on this page **does not show it — do not think it is missing** (for the same normalization see `TPcbXNets`).\nAn array string is a **keyed id** (see `TKeyedElementId`)."
+}

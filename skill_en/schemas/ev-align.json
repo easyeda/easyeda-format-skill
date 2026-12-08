@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "TOP",
+    "MIDDLE",
+    "BOTTOM"
+  ],
+  "enumDescriptions": {
+    "TOP": "Top",
+    "MIDDLE": "Center",
+    "BOTTOM": "Bottom"
+  },
+  "description": "Vertical alignment mode"
+}

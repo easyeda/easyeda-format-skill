@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "PROHIBIT",
+    "CONSTRAINT"
+  ],
+  "enumDescriptions": {
+    "PROHIBIT": "Prohibited region",
+    "CONSTRAINT": "Constraint region"
+  },
+  "description": "Region type"
+}

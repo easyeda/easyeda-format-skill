@@ -12,5 +12,7 @@ Thumbs.db
 # 临时文件
 tmp/
 
-# 文档站点（脚本在 site 分支，main 整体忽略，本地取出后不会污染工作区）
-site/
+# 文档站点：脚本与静态源文件受版本控制，只忽略依赖与生成物
+site/node_modules/
+site/docs/
+site/dist/

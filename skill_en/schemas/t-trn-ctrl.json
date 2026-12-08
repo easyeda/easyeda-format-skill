@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "transScope": {
+      "description": "Opacity control scope",
+      "type": "string",
+      "enum": [
+        "PRINT",
+        "COVER",
+        "PRINT&COVER"
+      ],
+      "enumDescriptions": {
+        "PRINT": "Print",
+        "COVER": "Cover",
+        "PRINT&COVER": "Print + cover"
+      }
+    },
+    "transPrint": {
+      "description": "Custom print-layer opacity (optional): 0.3 by default when selected by the control scope, 0 when not selected; range 0~1",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "transWhite": {
+      "description": "Custom cover-layer opacity (optional): 0.3 by default when selected by the control scope, 0 when not selected; range 0~1",
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "description": "Opacity control configuration"
+}

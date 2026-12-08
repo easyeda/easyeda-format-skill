@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "net": {
+      "description": "Net name",
+      "type": "string"
+    }
+  },
+  "required": [
+    "net"
+  ],
+  "description": "Footprint primitive net mapping, with component + primitive as the unique key\n\n**It is not a primitive on the canvas**, but a mapping table of \"**footprint-internal primitives of a component instance ↔ net**\",\none record per line (`type:\"FOOTPRINT_NET\"`).\n\nThe key is `componentId` (component row id) + `primitiveId` (the **local** id of the primitive inside the footprint) —\nonly concatenating the two gives the full id of that primitive (the same concatenation convention as `padId` of `TPadNetWire`).\n\nLike `TPadNetWire` it is a net mapping table, just with a different object: PAD_NET targets **pads**,\nwhile this type targets **footprint-internal primitives**.\n\n[Outer data id construction]The id is a **keyed id** — on disk it is an array string\n`[\"FOOTPRINT_NET\", component id, footprint-internal local id]`; the three segments have meaning (see `TKeyedElementId`):\n**segment 1** `\"FOOTPRINT_NET\"` is the fixed prefix; **segments 2, 3** are `componentId` and `primitiveId` respectively.\n⚠️ **These two segments exist only in the id and are not written again in the payload** — writing first encodes them into the id and then removes them from the payload;\nreading fills them back from the id. **Do not recognize its id as a \"16-char hex\"; it is a JSON array string**."
+}

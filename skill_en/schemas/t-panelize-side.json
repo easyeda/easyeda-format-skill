@@ -1,0 +1,38 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "on": {
+      "description": "Whether enabled (when disabled, no process rails are used)",
+      "type": "boolean"
+    },
+    "sideHeight": {
+      "description": "Process rail height (mil)",
+      "type": "number"
+    },
+    "positionHoleDiameter": {
+      "description": "Locating-hole diameter (0 means no locating hole) (mil)",
+      "type": "number"
+    },
+    "markDiameter": {
+      "description": "Mark point diameter (0 means no Mark point) (mil)",
+      "type": "number"
+    },
+    "markExpansion": {
+      "description": "Mark point solder-mask expansion",
+      "type": "number"
+    },
+    "borderRadius": {
+      "description": "Process rail corner radius (mil)",
+      "type": "number"
+    }
+  },
+  "required": [
+    "on",
+    "sideHeight",
+    "positionHoleDiameter",
+    "markDiameter",
+    "markExpansion"
+  ],
+  "description": "Process rail parameters\n\n⚠️ **Do not add `direction` to the example**: real samples have no such key in `horizontalSize` / `verticalSize`;\nhorizontal / vertical is distinguished by its **position** within PANELIZE (whether `horizontalSize` or `verticalSize`).\nThe decoder injects a `direction` field itself (injecting `0` for horizontal and `1` for vertical),\nso **do not rely on this key when reading**.\n\nIn PCB / footprint documents it is the carrier of the `horizontalSize` / `verticalSize` fields of `TPanelize`;\nits `id` (if it appears on disk on its own) is described in `TElementId` (normal form is random 16-char hex)."
+}

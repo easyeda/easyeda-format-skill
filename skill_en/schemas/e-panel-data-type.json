@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "META",
+    "CANVAS",
+    "GROUP",
+    "POLY",
+    "STRING",
+    "AUXLINE",
+    "DIMENSION",
+    "ELE_PLACEHOLDER"
+  ],
+  "enumDescriptions": {
+    "META": "Basic information",
+    "CANVAS": "Canvas configuration",
+    "GROUP": "Group control",
+    "POLY": "Polygon",
+    "STRING": "Text",
+    "AUXLINE": "Auxiliary line",
+    "DIMENSION": "Dimension toolset",
+    "ELE_PLACEHOLDER": "Placeholder"
+  },
+  "description": "Data type"
+}

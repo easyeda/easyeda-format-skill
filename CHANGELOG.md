@@ -4,6 +4,21 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [2.0.0] - 2026-12-08
+
+### 新增
+
+- 仓库拆分为中英两个 skill 目录：`skill_zh-cn/`（简体中文）与 `skill_en/`（English），各自是完整可安装的技能（`SKILL.md`、`README.md`、`types-index.md`、`documents/`、`primitives/`、`examples/`、`schemas/`、`validate.js`、`validate-source.js`、`package.json`、`LICENSE`）
+- 发布包改为两个语言版本：`easyeda-format-skill_zh-cn.zip` 与 `easyeda-format-skill_en.zip`，压缩包内顶层目录统一为技能名 `easyeda-format/`；另把英文包复制为 `easyeda-format-skill.zip`，旧的固定下载链接 `releases/latest/download/easyeda-format-skill.zip` 继续可用
+- 在线文档站点支持中英切换：中文在 `/`（来源 `skill_zh-cn/`）、英文在 `/en/`（来源 `skill_en/`），导航栏自动生成语言切换菜单，两种语言各有独立的导航、侧边栏、首页、目录索引与界面文案
+
+### 变更
+
+- 站点脚本从 `site` 分支移回 `main` 的 `site/` 维护（`site` 分支删除），`.gitignore` 只忽略 `site/node_modules`、`site/docs`、`site/dist`；`.github/workflows/docs.yml` 不再从 `site` 分支取脚本
+- 仓库根 `README.md` 重写：说明各目录作用，并改为引导用户下载 Release 产物安装（不再建议把整个仓库 clone 进技能目录）
+- `site/build-docs.mjs` 改为按语言读取 `skill_zh-cn/` 与 `skill_en/`，仓库根的 `FORMATLOG.md`（中英双语）两种语言都发布；skill 内的 `README.md` / `SKILL.md` / `CHANGELOG.md` 仍不发布
+- 代码块自动换行（`white-space: pre-wrap`）与站点图标 / 左上角 logo（`site/public/favicon.png`）随站点脚本一并回到 `main`
+
 ## [1.7.2] - 2026-12-05
 
 ### 变更

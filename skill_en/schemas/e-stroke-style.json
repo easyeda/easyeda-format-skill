@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "SOLID",
+    "SHORT_DASH",
+    "DOT",
+    "DOT_DASH"
+  ],
+  "enumDescriptions": {
+    "SOLID": "Solid line",
+    "SHORT_DASH": "Short dash",
+    "DOT": "Dotted line",
+    "DOT_DASH": "Dot-dash line"
+  },
+  "description": "Line style"
+}

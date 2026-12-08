@@ -1,0 +1,86 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "strokeColor": {
+      "description": "Stroke color: `\"#RRGGBB\"` hexadecimal color value; **null means use the theme default color**\nNote: in every example in this file this field is **always null**; the concrete string format of a non-empty color does not appear in the examples;\nrefer to `@pattern ^$|^#[0-9A-Fa-f]{6}$` of `TSchPin.color` in the same file.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "strokeStyle": {
+      "description": "Line style",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "SOLID",
+        "SHORT_DASH",
+        "DOT",
+        "DOT_DASH",
+        null
+      ],
+      "enumDescriptions": {
+        "SOLID": "Solid line",
+        "SHORT_DASH": "Short dash",
+        "DOT": "Dotted line",
+        "DOT_DASH": "Dot-dash line"
+      },
+      "default": null
+    },
+    "fillColor": {
+      "description": "Fill color: `\"#RRGGBB\"` hexadecimal color value; `\"\"` means no fill (filling automatically closes the start point and end point);\nnull means use the theme default",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "strokeWidth": {
+      "description": "Width: null means use the theme default stroke width\nUnit: **0.01 inch**",
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": null
+    },
+    "fillStyle": {
+      "description": "Fill style",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "NONE",
+        "SOLID",
+        "GRID",
+        "HORIZONTAL_LINE",
+        "VERTICAL_LINE",
+        "RHOMBIC",
+        "LEFT_SLASH_LINE",
+        "RIGHT_SLASH_LINE",
+        null
+      ],
+      "enumDescriptions": {
+        "NONE": "No fill",
+        "SOLID": "Solid fill",
+        "GRID": "Grid",
+        "HORIZONTAL_LINE": "Horizontal line",
+        "VERTICAL_LINE": "Vertical line",
+        "RHOMBIC": "Diamond grid",
+        "LEFT_SLASH_LINE": "Left slash line",
+        "RIGHT_SLASH_LINE": "Right slash line"
+      },
+      "default": null
+    }
+  },
+  "required": [
+    "strokeColor",
+    "strokeStyle",
+    "fillColor",
+    "strokeWidth",
+    "fillStyle"
+  ],
+  "description": "Line style"
+}

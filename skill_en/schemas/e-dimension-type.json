@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "LENGTH",
+    "RADIUS",
+    "ANGLE"
+  ],
+  "enumDescriptions": {
+    "LENGTH": "Length",
+    "RADIUS": "Radius",
+    "ANGLE": "Angle"
+  },
+  "description": "Dimension type"
+}

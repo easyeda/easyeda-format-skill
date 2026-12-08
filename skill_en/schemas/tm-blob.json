@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "filename": {
+      "description": "File name",
+      "type": "string"
+    },
+    "content": {
+      "description": "Binary content",
+      "type": "string"
+    }
+  },
+  "required": [
+    "filename",
+    "content"
+  ],
+  "description": "Binary data META type\n\n[id rule — **content addressing**] id = **hex of `sha256(content)`, 64 characters**;\n**the hashed object is the raw `content` (data URL string), not the decoded binary**\n(see `sha256Hash(content)`).\n\nFrom this follow three practical properties:\n- **The same content always yields the same id** — the disk never stores the same image twice;\n- **Changing one byte changes the id** — to replace an image, write a **new row with a new id**; the old row is deleted like a normal primitive (set to an empty string);\n- Other primitives referencing it **store this id**; there are two reference forms: **external link** `blob:<id>`,\nor embedding the whole `data:` string **inline** in a field (see the `@pattern` of each primitive's `path` / `fillColor`)."
+}

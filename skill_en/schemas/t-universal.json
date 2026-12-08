@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "allowLibRename": {
+      "description": "Whether project library duplicate names are allowed",
+      "type": "boolean"
+    },
+    "defaultNetName": {
+      "description": "Schematic - whether to use the default net name",
+      "type": "boolean"
+    },
+    "wireMultipleNet": {
+      "description": "Schematic - whether a wire can belong to multiple nets",
+      "type": "boolean"
+    },
+    "netFlagCrossLayerConnection": {
+      "description": "Schematic - whether net flags connect across layers",
+      "type": "boolean"
+    },
+    "netLabelCrossPageConnection": {
+      "description": "Schematic - whether net labels connect across pages",
+      "type": "boolean"
+    },
+    "busGenerateNetClass": {
+      "description": "Schematic - whether net-flag buses generate net classes",
+      "type": "boolean"
+    },
+    "relevanceDisplayRow": {
+      "description": "Relevance display mode",
+      "type": "string",
+      "enum": [
+        "SINGLE",
+        "MULTIPLE"
+      ],
+      "enumDescriptions": {
+        "SINGLE": "Single-line display",
+        "MULTIPLE": "Multi-line display"
+      }
+    },
+    "relevanceBelongSchPage": {
+      "description": "Page the relevance belongs to",
+      "type": "string",
+      "enum": [
+        "NONE",
+        "NAME",
+        "NUMBER"
+      ],
+      "enumDescriptions": {
+        "NONE": "Do not display",
+        "NAME": "Name",
+        "NUMBER": "Number"
+      }
+    },
+    "relevanceLocation": {
+      "description": "Location of the relevance",
+      "type": "string",
+      "enum": [
+        "NONE",
+        "ZONE"
+      ],
+      "enumDescriptions": {
+        "NONE": "Do not display",
+        "ZONE": "Region"
+      }
+    },
+    "multipartCrossLayer": {
+      "description": "Multipart cross-layer",
+      "type": "boolean"
+    },
+    "nonElectronicAddIntoBom": {
+      "description": "Non-electrical mark - allow adding to BOM",
+      "type": "boolean"
+    },
+    "nonElectronicUpdatePcb": {
+      "description": "Non-electrical mark - allow updating PCB",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "allowLibRename",
+    "defaultNetName",
+    "wireMultipleNet",
+    "netFlagCrossLayerConnection",
+    "netLabelCrossPageConnection",
+    "busGenerateNetClass",
+    "relevanceDisplayRow",
+    "relevanceBelongSchPage",
+    "relevanceLocation",
+    "multipartCrossLayer"
+  ],
+  "description": "Universal settings\n\nThe **universal settings row** in the project configuration document (CONFIG), one per line (`type:\"UNIVERSAL\"`): the set of global switches in the project —\nproject library naming, schematic-side net name / wire multiple nets / net flag cross-layer connection / cross-page connection / bus generates net class,\nand the three display conventions of \"relevance info\" (`relevanceDisplayRow` / `relevanceBelongSchPage` / `relevanceLocation`).\n\nA project has only one universal settings row, whose id is the **fixed singleton name** `UNIVERSAL` (a **fixed singleton id**; see `TSingletonElementId`).\n\nThe last two switches related to non-electrical marks (`nonElectronicAddIntoBom` / `nonElectronicUpdatePcb`) are **optional** fields;\nthe whole key may be missing on disk, so readers must not treat them as required."
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "LEFT_BOTTOM",
+    "CENTER_BOTTOM",
+    "RIGHT_BOTTOM",
+    "LEFT_MIDDLE",
+    "CENTER_MIDDLE",
+    "RIGHT_MIDDLE",
+    "LEFT_TOP",
+    "CENTER_TOP",
+    "RIGHT_TOP"
+  ],
+  "enumDescriptions": {
+    "LEFT_BOTTOM": "Left bottom",
+    "CENTER_BOTTOM": "Center bottom",
+    "RIGHT_BOTTOM": "Right bottom",
+    "LEFT_MIDDLE": "Left middle",
+    "CENTER_MIDDLE": "Center middle",
+    "RIGHT_MIDDLE": "Right middle",
+    "LEFT_TOP": "Left top",
+    "CENTER_TOP": "Center top",
+    "RIGHT_TOP": "Right top"
+  },
+  "description": "Alignment mode"
+}

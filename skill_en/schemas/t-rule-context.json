@@ -1,0 +1,591 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "SAFE": {
+      "description": "Spacing - safe spacing",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit: for display and precision reference only; see the [Length unit] note in TRuleContext"
+        },
+        "isForAll": {
+          "description": "Display status of the safe spacing table\nNote: in legacy 2.0 data this field is a number (0 = all, 1 = per layer); it is converted during parsing."
+        },
+        "safeSpacing": {
+          "description": "Safe spacing",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "layerId": {
+                "description": "Layer code"
+              },
+              "isOpen": {
+                "description": "Expanded"
+              },
+              "content": {
+                "description": "Content"
+              },
+              "columnNames": {
+                "description": "Column names"
+              }
+            }
+          }
+        }
+      }
+    },
+    "OTHER": {
+      "description": "Spacing - other spacing",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "deviceClearance": {
+          "description": "Device to device"
+        },
+        "thru2SmdClearance": {
+          "description": "Clearance between multilayer (through-hole) pads and SMD components"
+        },
+        "holeClearance": {
+          "description": "Hole to hole"
+        }
+      }
+    },
+    "CREEPAGE": {
+      "description": "Spacing - creepage",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "creepageDistance": {
+          "description": "Creepage distance"
+        },
+        "ignoreLayer": {
+          "description": "Ignore inner layers"
+        }
+      }
+    },
+    "TRACK": {
+      "description": "Physical - Wire",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "track": {
+          "description": "Wire",
+          "type": "object",
+          "properties": {
+            "isOpen": {
+              "description": "Expanded"
+            },
+            "content": {
+              "description": "Content",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "layerId": {
+                    "description": "Layer code"
+                  },
+                  "stroMin": {
+                    "description": "Stroke width - minimum"
+                  },
+                  "stroDef": {
+                    "description": "Stroke width - default"
+                  },
+                  "stroMax": {
+                    "description": "Stroke width - maximum"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "BLIND": {
+      "description": "Physical - Blind/buried via",
+      "type": "object",
+      "properties": {
+        "blinds": {
+          "description": "Blind/buried vias",
+          "type": "object",
+          "properties": {
+            "content": {
+              "description": "Content",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "description": "Name"
+                  },
+                  "staLayerId": {
+                    "description": "Start layer"
+                  },
+                  "endLayerId": {
+                    "description": "End layer"
+                  },
+                  "viaSizeRule": {
+                    "description": "Referenced hole-size rule name (a string, not a number)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "RADIUS": {
+      "description": "Physical - Hole size",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "minRadius": {
+          "description": "Via outer **radius** - minimum (outer diameter = this value × 2)"
+        },
+        "defRadius": {
+          "description": "Via outer **radius** - default (outer diameter = this value × 2)"
+        },
+        "maxRadius": {
+          "description": "Via outer **radius** - maximum (outer diameter = this value × 2)"
+        },
+        "minInner": {
+          "description": "Via inner **radius** - minimum (inner diameter = this value × 2)"
+        },
+        "defInner": {
+          "description": "Via inner **radius** - default (inner diameter = this value × 2)"
+        },
+        "maxInner": {
+          "description": "Via inner **radius** - maximum (inner diameter = this value × 2)"
+        }
+      }
+    },
+    "PLANE": {
+      "description": "Plane - Internal plane",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "mulPad": {
+          "description": "Multilayer pad",
+          "type": "object",
+          "properties": {
+            "isOpen": {
+              "description": "Expanded"
+            },
+            "content": {
+              "description": "Content",
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "layerId": {
+                    "description": "Layer code"
+                  },
+                  "connType": {
+                    "description": "Connection type"
+                  },
+                  "spoSpac": {
+                    "description": "Spoke spacing"
+                  },
+                  "spoWidth": {
+                    "description": "Spoke width"
+                  },
+                  "spoAng": {
+                    "description": "Spoke angle: unit is **degrees** (used internally as radians in the editor; convert on read)"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "COPPER": {
+      "description": "Plane - Copper pour",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "sglPad": {
+          "description": "Single-layer pad",
+          "type": "object",
+          "properties": {
+            "isOpen": {
+              "description": "Expanded"
+            },
+            "content": {
+              "description": "Content"
+            }
+          }
+        },
+        "mulPad": {
+          "description": "Multilayer pad",
+          "type": "object",
+          "properties": {
+            "isOpen": {
+              "description": "Expanded"
+            },
+            "content": {
+              "description": "Content"
+            }
+          }
+        },
+        "track": {
+          "description": "Wire",
+          "type": "object",
+          "properties": {
+            "isOpen": {
+              "description": "Expanded"
+            },
+            "content": {
+              "description": "Content"
+            }
+          }
+        }
+      }
+    },
+    "PASTE": {
+      "description": "Extension - Paste",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "padTopExpan": {
+          "description": "Pad - top expansion"
+        },
+        "padBotExpan": {
+          "description": "Pad - bottom expansion"
+        },
+        "testPointTopExpan": {
+          "description": "Test point - top expansion\n\nNote: **negative** values are allowed; a negative sentinel means \"no expansion\" (legacy array format defaults to -1000, new object format defaults to -100), so `>= 0` must not be used for validation."
+        },
+        "testPointBotExpan": {
+          "description": "Test point - bottom expansion\n\nNote: **negative** values are allowed; a negative sentinel means \"no expansion\" (same as testPointTopExpan)."
+        }
+      }
+    },
+    "SOLDER": {
+      "description": "Extension - Solder mask",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "padTopExpan": {
+          "description": "Pad - top expansion"
+        },
+        "padBotExpan": {
+          "description": "Pad - bottom expansion"
+        },
+        "viaTopExpan": {
+          "description": "Via - top expansion\n\nNote: **negative** values are allowed; a negative value means \"negative expansion (inset)\", and the default is negative (internal -100, on disk -1000); `>= 0` must not be used for validation."
+        },
+        "viaBotExpan": {
+          "description": "Via - bottom expansion\n\nNote: **negative** values are allowed; a negative value means \"negative expansion (inset)\" (same as viaTopExpan)."
+        },
+        "testPointTopExpan": {
+          "description": "Test point - top expansion"
+        },
+        "testPointBotExpan": {
+          "description": "Test point - bottom expansion"
+        }
+      }
+    },
+    "DIFFER_ENTAIL": {
+      "description": "Physical - Differential pair",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "stroWidth": {
+          "description": "Stroke width",
+          "type": "object",
+          "properties": {
+            "isOpen": {
+              "description": "Expanded"
+            },
+            "content": {
+              "description": "Content"
+            }
+          }
+        },
+        "spacing": {
+          "description": "Spacing",
+          "type": "object",
+          "properties": {
+            "isOpen": {
+              "description": "Expanded"
+            },
+            "content": {
+              "description": "Content"
+            }
+          }
+        },
+        "differPairLenTolerMax": {
+          "description": "Differential pair length tolerance"
+        },
+        "toleranceUnit": {
+          "description": "Differential pair length tolerance unit (**optional**): usually a length unit, but may also be a time unit (e.g. `'ps'`), in which case the dimension of the tolerance value changes accordingly.\n\nWARNING: the conversion path in this repo explicitly writes `undefined` (dropped by `JSON.stringify`), and real data does not contain this field either, so **when absent the dimension follows `unit`**; readers must not assume this key is always present."
+        }
+      }
+    },
+    "NET_LENGTH": {
+      "description": "Physical - Net length range",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "netLenMin": {
+          "description": "Net length lower limit - minimum: a net length below this value is judged as under the lower limit"
+        },
+        "netLenMax": {
+          "description": "Net length upper limit - maximum: a net length above this value is judged as over the upper limit"
+        }
+      }
+    },
+    "AUTO_ROUTER": {
+      "description": "Routing - Auto routing",
+      "type": "object",
+      "properties": {
+        "routingCorner": {
+          "description": "Routing angle"
+        },
+        "isKeep": {
+          "description": "Keep existing routing data: this repo writes 0/1 numbers while external converters write true/false; both forms coexist and are treated as truthy/falsy on read"
+        },
+        "viaQuantity": {
+          "description": "Via count: the allowed via-count level for auto routing\nNote: this field is currently read/written as pass-through only; no actual consumer has been found"
+        },
+        "routingEffectPriority": {
+          "description": "Effect priority: the effect priority level for auto routing"
+        },
+        "layers": {
+          "description": "Routing layers"
+        },
+        "ignoreNets": {
+          "description": "Ignored nets"
+        }
+      }
+    },
+    "NET_LENGTH_TOLERANCE": {
+      "description": "Physical - Net length tolerance",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "netLengthTolerance": {
+          "description": "Net length tolerance"
+        }
+      }
+    },
+    "HEIGHT": {
+      "description": "Physical - Maximum height",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "maxHeight": {
+          "description": "Maximum height"
+        }
+      }
+    },
+    "DFM_ACUTE_ANGLE": {
+      "description": "Manufacturing - Trace analysis - Acute corner",
+      "type": "object",
+      "properties": {
+        "minAngle": {
+          "description": "Minimum angle\nUnit is **degrees** (used internally as radians in the editor; convert on read)"
+        }
+      }
+    },
+    "DFM_HOLE_FALLS_ON_PAD": {
+      "description": "Manufacturing - Trace analysis - Hole falls on pad",
+      "type": "object"
+    },
+    "DFM_BARE_TRACK_ENDS": {
+      "description": "Manufacturing - Trace analysis - Bare track end",
+      "type": "object"
+    },
+    "DFM_PAD_RING_DEFECT": {
+      "description": "Manufacturing - Trace analysis - Pad annular ring",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "minRingWidth": {
+          "description": "Minimum ring width: the minimum allowed pad annular ring width (hole wall to pad edge)"
+        }
+      }
+    },
+    "DFM_TRACK_NECKDOWN": {
+      "description": "Manufacturing - Trace analysis - Track neckdown",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "minNeckWidth": {
+          "description": "Minimum neck width"
+        }
+      }
+    },
+    "DFM_SHORT_CIRCUIT_DETECT": {
+      "description": "Manufacturing - Trace analysis - Short circuit detection",
+      "type": "object"
+    },
+    "DFM_MIN_COPPER_WIDTH": {
+      "description": "Manufacturing - Trace analysis - Minimum copper width",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "minCopperWidth": {
+          "description": "Minimum copper width"
+        }
+      }
+    },
+    "DFM_DISCONNECTED_VIAS": {
+      "description": "Manufacturing - Drill analysis - Disconnected vias",
+      "type": "object"
+    },
+    "DFM_MIN_HOLE_SIZE": {
+      "description": "Manufacturing - Drill analysis - Hole size",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "minHoleSize": {
+          "description": "Minimum hole size"
+        }
+      }
+    },
+    "DFM_NPTH_2_COPPER": {
+      "description": "Manufacturing - Drill analysis - NPTH hole to copper",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "minClearance": {
+          "description": "Minimum clearance"
+        }
+      }
+    },
+    "DFM_SOLDER_MASK_BRIDGE": {
+      "description": "Manufacturing - Solder mask analysis - Solder mask bridge",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "minClearance": {
+          "description": "Minimum solder mask bridge distance"
+        }
+      }
+    },
+    "DFM_SMASK_OPENING_COPPER": {
+      "description": "Manufacturing - Solder mask analysis - Opening exposed track",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "minClearance": {
+          "description": "Minimum clearance from the solder mask opening to surrounding tracks: a smaller value leaves surrounding tracks exposed, prone to oxidation or solder shorts"
+        }
+      }
+    },
+    "DFM_PAD_NEGATIVE_OPENING": {
+      "description": "Manufacturing - Solder mask analysis - Pad negative opening",
+      "type": "object"
+    },
+    "DFM_SILKSCREEN_2_HOLE": {
+      "description": "Manufacturing - Silkscreen analysis - Silkscreen to hole",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "minClearance": {
+          "description": "Minimum silkscreen-to-hole distance"
+        }
+      }
+    },
+    "DFM_SILKSCREEN_2_PAD": {
+      "description": "Manufacturing - Silkscreen analysis - Silkscreen to pad",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "minClearance": {
+          "description": "Minimum silkscreen-to-pad distance"
+        }
+      }
+    },
+    "DFM_SILKSCREEN_LINE_WIDTH": {
+      "description": "Manufacturing - Silkscreen analysis - Silkscreen line width",
+      "type": "object",
+      "properties": {
+        "unit": {
+          "description": "Unit"
+        },
+        "minLineWidth": {
+          "description": "Minimum silkscreen line width"
+        }
+      }
+    }
+  },
+  "required": [
+    "SAFE",
+    "OTHER",
+    "CREEPAGE",
+    "TRACK",
+    "BLIND",
+    "RADIUS",
+    "PLANE",
+    "COPPER",
+    "PASTE",
+    "SOLDER",
+    "DIFFER_ENTAIL",
+    "NET_LENGTH",
+    "AUTO_ROUTER",
+    "NET_LENGTH_TOLERANCE",
+    "HEIGHT",
+    "DFM_ACUTE_ANGLE",
+    "DFM_HOLE_FALLS_ON_PAD",
+    "DFM_BARE_TRACK_ENDS",
+    "DFM_PAD_RING_DEFECT",
+    "DFM_TRACK_NECKDOWN",
+    "DFM_SHORT_CIRCUIT_DETECT",
+    "DFM_MIN_COPPER_WIDTH",
+    "DFM_DISCONNECTED_VIAS",
+    "DFM_MIN_HOLE_SIZE",
+    "DFM_NPTH_2_COPPER",
+    "DFM_SOLDER_MASK_BRIDGE",
+    "DFM_SMASK_OPENING_COPPER",
+    "DFM_PAD_NEGATIVE_OPENING",
+    "DFM_SILKSCREEN_2_HOLE",
+    "DFM_SILKSCREEN_2_PAD",
+    "DFM_SILKSCREEN_LINE_WIDTH"
+  ],
+  "description": "Design rule content\n\n[Structure] This is a **flat object**: keys are directly the field names of each rule (`unit`, `isForAll`, `safeSpacing`...),\nnot a nested structure split further by rule type.\n\n[Length unit] WARNING: length values in this type are \"internal units\", not mil --\n**1 unit = 10 mil = 0.01 inch = 0.254 mm**. Rationale: the write path does **not** multiply them by 10\n(other coordinate fields in this directory always use `toFix(num * 10, 4)` to convert to mil; these do not),\nand the consumer multiplies by 10 only when displaying as mil. **Do not read them with the mil convention of other fields in this file.**\n\nThe `unit` field is **unrelated to the unit of these values**: it only determines **display and precision** (decimal places)\nand takes part in no conversion; to show mm to the user, the consumer must convert the internal units itself.\n\n[Exception] Only these three cases carry a **time dimension**:\n- `NET_LENGTH` / `NET_LENGTH_TOLERANCE`: carried by their own `unit`; when `unit` is a time unit\n(e.g. `'ps'`), the value denotes **transmission delay** rather than geometric length;\n- `DIFFER_ENTAIL`: carried by the separate `toleranceUnit` (**this field is optional**; when absent the dimension follows `unit`),\nwhile `unit` still denotes a length unit."
+}

@@ -1,0 +1,10 @@
+# Dependencies
+node_modules/
+
+# Runtime output (skill archive directory)
+format/
+
+# OS files
+.DS_Store
+Thumbs.db
+*.log

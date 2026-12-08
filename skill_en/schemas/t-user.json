@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "uuid": {
+      "description": "User uuid: **account-level identifier** (stable for the same user across projects and\ndocuments), issued by the server. Appears as `user.uuid` in the document head;\n`EDIT_HEAD.uuid` is also this value (see `TEditHead.uuid`).",
+      "type": "string"
+    },
+    "nickname": {
+      "description": "User nickname",
+      "type": "string"
+    },
+    "username": {
+      "description": "User name",
+      "type": "string"
+    },
+    "avatar": {
+      "description": "User avatar",
+      "type": "string"
+    }
+  },
+  "required": [
+    "uuid",
+    "nickname",
+    "username"
+  ],
+  "description": "User information"
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "title": {
+      "description": "Name",
+      "type": "string"
+    },
+    "description": {
+      "description": "Library description",
+      "type": "string"
+    },
+    "tags": {
+      "description": "Custom category",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "description": "Source: `<source-entry uuid>|<source-project uuid>` two-part form (project library only)\n\nSegment 2 is **the source project's uuid** (not an in-library path); **an entry created inside the project is an empty string**.\n\nHow to use it for lookup: split on `|` into `[entry uuid, library identifier]`, then use segment 2 as the **`path` (library identifier)**\nto fetch the entry by segment 1 from that library.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "tags",
+    "source"
+  ],
+  "description": "Library META base type\n\n**An abstract base class, not a standalone document**; for the actual format see `TMFootprint` / `TMSymbol` / `TMPanelLib` etc."
+}

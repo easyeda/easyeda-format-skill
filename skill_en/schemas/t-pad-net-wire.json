@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "partitionId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "padNet": {
+      "description": "Net name",
+      "type": "string"
+    },
+    "padLen": {
+      "description": "Pin length (mil)",
+      "type": "number"
+    },
+    "propagationDelay": {
+      "description": "Propagation delay, added in 3.3+: **unit ps (picoseconds)**.\n\nThe contribution of this pad (net node) to the total delay of its net; together with `padLen` it participates in equal-length / timing analysis.\nDefault 0 means no extra delay contribution.",
+      "type": "number"
+    },
+    "attrsMap": {
+      "description": "Custom attributes",
+      "type": "object"
+    }
+  },
+  "required": [
+    "padNet",
+    "padLen"
+  ],
+  "description": "Pad instance net mapping\n\n**It is not a primitive on the canvas**, but a mapping table of \"**pads of a component instance ↔ net**\", one record per line\n(`type:\"PAD_NET\"`): it uses `componentId` (component row id) + `padNum` (pad number) +\n`padId` (the local id of the pad inside the footprint) to locate a specific pad, then gives which net it belongs to (`padNet`).\n\nThe pin length `padLen` and propagation delay `propagationDelay` are also recorded here, for equal-length / timing analysis.\n\n[Linked add/delete · must operate as a group]It shares one lifecycle with `COMPONENT` and `ATTR`:\n**when adding a COMPONENT write its PAD_NET too, and when deleting a COMPONENT delete it too**\n(see the description of `TMPcbComponent` for details).\n\n[Outer data id construction]The id is a **keyed id** — on disk it is an array string\n`[\"PAD_NET\", component id, pad number, footprint-internal local id]`; the four segments have meaning (see `TKeyedElementId`):\n**segment 1** `\"PAD_NET\"` is the fixed prefix; **segments 2~4** are `componentId` / `padNum` / `padId`\n(`padId` may be an empty string).\n⚠️ **These three segments exist only in the id and are not written again in the payload** — writing first encodes them into the id and then removes them from the payload;\nreading fills them back from the id. **Do not recognize its id as a \"16-char hex\"; it is a JSON array string**."
+}

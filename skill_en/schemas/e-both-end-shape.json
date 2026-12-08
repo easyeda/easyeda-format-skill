@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "NONE",
+    "ARROW",
+    "SOLID_ARROW",
+    "TAIL",
+    "SOLID_TAIL",
+    "CIRCLE",
+    "SQUARE",
+    "RHOMBUS"
+  ],
+  "enumDescriptions": {
+    "NONE": "None",
+    "ARROW": "Arrow",
+    "SOLID_ARROW": "Solid arrow",
+    "TAIL": "Tail",
+    "SOLID_TAIL": "Solid tail arrow",
+    "CIRCLE": "Circle",
+    "SQUARE": "Square",
+    "RHOMBUS": "Diamond"
+  },
+  "description": "Shape of polyline endpoints"
+}

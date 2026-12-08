@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "title": {
+      "description": "Name",
+      "type": "string"
+    },
+    "DeviceName": {
+      "description": "Currently bound device (currently empty and unusable), added in v4.\nThe triples follow the same conventions as `TNameSourceUuid` (`type/public.ts`) —\nthat type cannot be included here (it is outside the format directory, and the format directory cannot import it back without creating a cycle),\nso the same explanation is expanded in place here.",
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "description": "Bound uuid (may be null)"
+        },
+        "name": {
+          "description": "Name"
+        },
+        "source": {
+          "description": "Source: `<source entry uuid>|<source project uuid>`, or an empty string (an entry created within the project).\n⚠️ The 2nd segment is the **source project uuid** (32-character hexadecimal), **not a path**."
+        }
+      }
+    },
+    "FootprintName": {
+      "description": "Currently bound text footprint (uuid may be null), added in v4. Same triple conventions as above",
+      "type": "object",
+      "properties": {
+        "uuid": {
+          "description": "Bound uuid (may be null)"
+        },
+        "name": {
+          "description": "Name"
+        },
+        "source": {
+          "description": "Source: `<source entry uuid>|<source project uuid>`, or an empty string (an entry created within the project).\n⚠️ The 2nd segment is the **source project uuid** (32-character hexadecimal), **not a path**."
+        }
+      }
+    },
+    "Footprints": {
+      "description": "Alternative footprints, added in v4. Same triple conventions as above",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "uuid": {
+            "description": "Bound uuid (may be null)"
+          },
+          "name": {
+            "description": "Name"
+          },
+          "source": {
+            "description": "Source: `<source entry uuid>|<source project uuid>`, or an empty string (an entry created within the project).\n⚠️ The 2nd segment is the **source project uuid** (32-character hexadecimal), **not a path**."
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "description": "Part\n\n**The shell id of this row is the `partId`**: `TMSchComponent.partId` must point to it,\nused to select a specific part from a multi-part (multi-PART) symbol.\n⚠️ **PART rows exist only in SYMBOL documents** — a real-machine SCH document has **not a single PART row**\n(only symbol-consistency-manager implements `onPart`). So the `partId` of a schematic-page COMPONENT\npoints to the PART row in \"the **symbol document** identified by its `key:\"Symbol\"` attribute value\"\n(in the sample `\"Symbol\"` -> `412ca47752bc0af4`, which is exactly the document-header uuid of that SYMBOL document containing `{\"type\":\"PART\",...,\"id\":\"-1\"}`),\n**do not look for it in the schematic-page document**.\n⚠️ The real-machine payload carries an extra `BBOX` field **outside the type definition** (a pass-through field); **do not treat it as bad data**.\nThe shell `id` of this row **is the `partId`** (components select a specific part by it).\nThe current writer generates a **random uuid** (16-character hexadecimal) when creating a new PART row;\nshort strings like `-1`, `TPS16417DRCR.1` appear in **2.0 migration data** and are not produced by the current write side\n— so **do not hard-validate by \"16-char hex\"**. For the several forms of primitive ids and how to distinguish them, see `TElementId`.\n## Multi-part (multi-PART) semantics\n**Each PART row in a SYMBOL document = one part of that symbol**; `title` is the part name.\nA multi-part device on a schematic page becomes **multiple `COMPONENT` rows**: they point to the same SYMBOL document,\nshare the same designator, and each selects the PART it wants to display via `partId`.\nMulti-part related keys in persisted data:\n- `PART.id` — part number, i.e. the value that `COMPONENT.partId` points to\n- `PART.title` — part name (2.0 `[\"PART\", \"<part name>\", ...]` lands here after conversion)\n- `ATTR.key = \"Multi-Part Group\"` — multi-part grouping: parts of the same device take the same value for grouping;\nwhen the designator is cleared and parts can no longer be grouped by designator suffix, this key re-merges the parts of the same device together.\nIt is automatically added by the schematic editor when placing a multi-part symbol (PART row count > 1); the value may be the empty string.\nMulti-part fields on the panel (derived from PART rows, **not** ATTR keys in the file):\n- part name `Part Name` — the `title` of the selected PART row\n- multi-part index `PartNumber` — the 1-based index of `partId` among PART rows; the designator suffix uses it\n- total part count `PartCount` — the number of PART rows\nA multi-part device displays its designator on the canvas and the left tree as `{designator}.{multi-part index}`; single-part devices have no suffix.\nThe `COMPONENT`s of the same multi-part device must also **share the same `Unique ID`**; netlist assignment enforces uniformity when\ninconsistency is detected (and logs it), see \"Device-identity related keys\" of `TSchAttr`."
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "enum": [
+    "ALL_LAYERS",
+    "CURRENT_LAYER"
+  ],
+  "enumDescriptions": {
+    "ALL_LAYERS": "All layers: objects on any visible layer can be snap targets",
+    "CURRENT_LAYER": "Current active layer only: only snap to objects on the current active layer"
+  },
+  "description": "Snap scope\n\nThe \"object snap scope\" of PCB / footprint canvases, used by the `snapScope` field of `TPreference` --\nit decides **which layers to search for snap targets on** during mouse snapping.\n\n⚠️ **What is written on disk is the member value itself** (`\"ALL_LAYERS\"` / `\"CURRENT_LAYER\"`),\n**not a numeric code** -- do not write `\"0\"` / `\"1\"` when generating data."
+}

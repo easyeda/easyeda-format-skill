@@ -1,0 +1,52 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "netType": {
+      "description": "Net type: null means untyped",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "specialColor": {
+      "description": "Special color: null means no special color",
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+    },
+    "retLine": {
+      "description": "Whether to show ratsnest",
+      "type": "boolean"
+    },
+    "differentialName": {
+      "description": "Differential pair name: null means not a differential pair",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "isPositiveNet": {
+      "description": "Whether positive polarity of the differential pair",
+      "type": "boolean"
+    },
+    "equalLengthGroupName": {
+      "description": "Equal-length group name: null means not an equal-length group",
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "netType",
+    "specialColor",
+    "retLine",
+    "differentialName",
+    "isPositiveNet",
+    "equalLengthGroupName"
+  ],
+  "description": "Config net info\n\nOne record per line (`type:\"NET\"`), the place to attach extra settings **per net name**: net type, special color,\nwhether to show ratsnest, differential pair, equal-length group.\n\n⚠️ It carries only **net-level extra settings** and **does not describe net connectivity** — which primitives a net connects\nis found in each primitive own net name, or in `TPadNetWire`. And most settings **can be omitted**: `netType` / `specialColor` /\n`differentialName` / `equalLengthGroupName` being `null` all mean \"not set\"; do not treat them as \"none\".\n\n[Outer data id construction]The id is an **array string** `[\"NET\", net name]`; both segments have meaning:\n**segment 1** `\"NET\"` is the fixed prefix; **segment 2** is **the net name** (e.g. `\"GND\"`, `\"VCC\"`),\ni.e. the name text of that net in the project, **not the id of any primitive**.\nAn array string is a **keyed id** (see `TKeyedElementId`)."
+}

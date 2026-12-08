@@ -1,0 +1,15 @@
+# TPcbDimension Examples
+
+## Usage Examples
+
+### Example 1
+
+```
+{"type":"DIMENSION","ticket":27,"id":"7a1c9f3e5b2d8046"}||{"partitionId":"","groupId":"0","layerId":8,"type":"LENGTH","unit":"mil","strokeWidth":6,"precision":1,"textFollow":true,"coords":[-11350,-7780,-11290,-7780,-11080,-7780,-11080,-7785],"locked":false,"zIndex":-1,"text":{"layerId":13,"groupId":"0","x":-11350.99,"y":-7723.53,"text":"0.0mil","fontFamily":"default","fontSize":100,"strokeWidth":6,"bold":false,"italic":false,"origin":"LEFT_BOTTOM","angle":0,"reverse":false,"expansion":0,"mirror":false,"locked":false,"zIndex":-1},"specialColor":""}
+```
+
+## Back to Documentation
+
+- [Back to PCB summary](../../documents/PCB.md)
+- [View primitive definition](../../primitives/PCB/dimension.md)
+

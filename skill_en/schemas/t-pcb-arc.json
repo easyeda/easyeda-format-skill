@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "partitionId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "groupId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": "string"
+    },
+    "layerId": {
+      "description": "Layer code.\n\n**See `ELayerCode` for which number is which layer** — that is the enum of layer codes (`1` = top layer, `47` = hole layer …),\nand it lists the **layer type string name** corresponding to each code.\n\n⚠️ The type is written as **`number | ELayerCode`** rather than the enum alone: in real data the layer code is just a plain number,\nand consumers widely pass values as `number`; narrowing to the enum would break those construction sites at compile time.",
+      "type": "number"
+    },
+    "locked": {
+      "description": "Whether locked: once locked it **cannot be dragged, deleted, resized with mouse/keyboard, or reshaped**.\nIt is actually intercepted by a **lock dialog** (`ActionForLockedObjectsDialog`); the user can choose\n\"unlock and continue\" in the dialog, so it is not a hard prohibition.",
+      "type": "boolean"
+    },
+    "zIndex": {
+      "description": "Stacking order within the same layer (render sort key; no height semantics in the format).\n\n**It is an independent field, not derived from id**: in 3.0 it is written as **-1** when unset (the implementation is\n`_zIndex || -1`; real data shows `\"zIndex\":-1` more than 4 thousand times). **Exception**: the default bodies of `ATTR` / `META`\nwrite `null` directly.\n\n\"Derived from the trailing number of the id\" is **2.0 semantics** (2.0 `getZIndex` + `idReg`; that regex also\ncannot match 3.0 random 16-char hex ids). **Do not derive 3.0 values that way.**\n\n⚠️ **VIA is a special case: 3.0 writing does not emit this key** — the writer switch has **no** zIndex branch\n(though the slot table has the slot); when the value is `undefined` it is dropped entirely by JSON serialization.\nBut **2.0-legacy VIA rows with `zIndex` still occur in real stored data** (of a 15455-row VIA sample,\n10404 payloads contain the key, whose value exactly equals the trailing number of the id — the \"2.0 semantics\" above).\n**Do not assume it is absent when reading.**",
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": -1
+    },
+    "netName": {
+      "description": "NET, net name",
+      "type": "string"
+    },
+    "startX": {
+      "description": "Start X (mil)",
+      "type": "number"
+    },
+    "startY": {
+      "description": "Start Y (mil)",
+      "type": "number"
+    },
+    "endX": {
+      "description": "End X (mil)",
+      "type": "number"
+    },
+    "endY": {
+      "description": "End Y (mil)",
+      "type": "number"
+    },
+    "angle": {
+      "description": "Arc angle, counter-clockwise positive, clockwise negative.\n\n⚠️ Do not write `0` or `±360`: decoding treats it as **degenerate geometry** and **drops the whole ARC**\n(`angle` missing / not finite, or `|angle|` less than `0.01°` from 0 or from 360).",
+      "type": "number"
+    },
+    "width": {
+      "description": "Stroke width (mil)",
+      "type": "number"
+    },
+    "arcType": {
+      "description": "Arc type",
+      "type": "string",
+      "enum": [
+        "DOT",
+        "CENT"
+      ],
+      "enumDescriptions": {
+        "DOT": "Two-point arc",
+        "CENT": "Center arc"
+      }
+    },
+    "specialColor": {
+      "description": "Special color.\n\n⚠️ **In the current format it is just an empty shell**: neither encode nor decode **has it** (unimplemented / 2.0 legacy);\nwriting does not produce this key and reading does not consume it.\nThe field is kept only for compatibility with historical data. **Do not infer sibling fields from it** —\nthe `specialColor` of `TPcbImage` / `TPcbString` / `TPcbDimension` **really is written and read**.",
+      "type": "string",
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+    }
+  },
+  "required": [
+    "groupId",
+    "layerId",
+    "locked",
+    "zIndex",
+    "netName",
+    "startX",
+    "startY",
+    "endX",
+    "endY",
+    "angle",
+    "width",
+    "arcType"
+  ],
+  "description": "Arc line\n\n**One arc** in the PCB / footprint domain, one record per line (`type:\"ARC\"`). Common uses are arc tracks,\nthe rounded segments of a circular board outline, and arc silkscreen / assembly lines inside footprints.\n\n## How the geometry is defined — **not the same scheme as schematic arcs**\n\nAn arc is defined by **start point + end point + arc angle**:\n- **Start** `startX` / `startY`, **end** `endX` / `endY`;\n- **Arc angle** `angle` — what it is relative to is decided by `arcType`: `DOT` (two-point arc) uses it to mean\nthe angle swept between start and end, while `CENT` (center arc) uses it **relative to the circle center**.\n\n⚠️ A schematic arc (`TSchArc`) is defined by \"start + **reference point** + end\" (three points) and **has no `angle`**;\nthe fields are not interchangeable — do not write by the other scheme.\n\n⚠️ **In the following cases the ARC is dropped wholesale (`finish()` returns `null`; the document continues, only `console.warn`)**\n- **Start and end coincide**: `startX/startY` and `endX/endY` are equal within tolerance (i.e. trying to express a full circle / 360° with one ARC);\n- **Degenerate angle**: `angle` missing / not finite, or `|angle|` less than `0.01°` from 0 or from 360;\n- **Abnormal radius**: the radius computed by the two-point form (start + end + arc angle) is ≤ 0 or > `1e6` (engine render limit), or the center is not finite;\n- **Missing / out-of-range fields**: `id`, `layerId`, `width`, `netName` missing, or any coordinate absolute value > `1e15`.\n\nNote that only a **closed (start=end) arc is dropped**; a normal \"open arc\" is kept. Direction: **counter-clockwise positive, clockwise negative** (unified convention in this domain).\n\n⚠️ **For the same arc segment, using `ARC` / `CARC` instructions inside `POLY` `path` is more tolerant**: when `angle` is 0 the segment is\n**silently skipped and the whole `POLY` is kept**; a standalone `ARC` record with the same angle is **dropped wholesale**. To express an arc segment with a degenerate angle\n(including `0`), prefer `POLY` + instructions. A standalone `ARC` in the FOOTPRINT domain is a **supported first-class\nprimitive** (encode / decode / type table all have it); it is not \"unsupported\".\n\n## Units and membership\n\n- Coordinates (`startX`/`startY`/`endX`/`endY`) and stroke width `width` are all in **mil** (see `TPcbBase`);\n- It **belongs to a layer** (`layerId`) and can be labeled with its net via `netName`;\n- ⚠️ `specialColor` in this format **is an empty shell**: neither encode nor decode has it; writing does not produce it, reading does not consume it,\nand it is kept only for compatibility with historical data — **do not generate data by it**.\n\nThe id is generated by the editor (random 16-char hex); see `TElementId` for its form."
+}

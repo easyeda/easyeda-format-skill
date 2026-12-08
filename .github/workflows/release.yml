@@ -1,6 +1,7 @@
 name: release
 
 # 每次推送 main 都构建并发布 skill 发布包（GitHub Release）。
+# 产出中英两个压缩包（skill_zh-cn / skill_en），并把英文包复制为 easyeda-format-skill.zip 兼容旧下载链接。
 # 版本号只取 FORMATLOG.md 最新条目日期，例如 v2026-12-04。
 # 同一天多次推送时，把 tag 强制移到最新 commit 并覆盖 zip 与 Release 说明。
 # 只读取仓库内容并打包，不修改仓库里的任何文件。
@@ -43,32 +44,44 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           echo "tag=$TAG  sha=$SHA  heading=$HEADING"
 
-      - name: 打包 skill
+      - name: 打包 skill（中英双版本）
         id: package
         run: |
           set -euo pipefail
-          NAME=easyeda-format-skill
-          STAGE="dist/$NAME"
-          FILES=(SKILL.md types-index.md README.md LICENSE CHANGELOG.md FORMATLOG.md \
-                 validate.js validate-source.js package.json package-lock.json)
-          DIRS=(documents primitives examples schemas)
+          NAME=easyeda-format
+          ZIP_ZH=easyeda-format-skill_zh-cn.zip
+          ZIP_EN=easyeda-format-skill_en.zip
+          ZIP_LEGACY=easyeda-format-skill.zip
 
-          mkdir -p "$STAGE"
-          for f in "${FILES[@]}"; do
-            [ -f "$f" ] || { echo "::error::缺少文件 $f"; exit 1; }
-            cp "$f" "$STAGE/"
-          done
-          for d in "${DIRS[@]}"; do
-            [ -d "$d" ] || { echo "::error::缺少目录 $d"; exit 1; }
-            cp -r "$d" "$STAGE/"
+          for SRC in skill_zh-cn skill_en; do
+            [ -d "$SRC" ] || { echo "::error::缺少目录 $SRC"; exit 1; }
+            for f in SKILL.md types-index.md validate.js validate-source.js package.json; do
+              [ -f "$SRC/$f" ] || { echo "::error::缺少文件 $SRC/$f"; exit 1; }
+            done
+            for d in documents primitives examples schemas; do
+              [ -d "$SRC/$d" ] || { echo "::error::缺少目录 $SRC/$d"; exit 1; }
+            done
+            STAGE="dist/$SRC/$NAME"
+            mkdir -p "$STAGE"
+            cp -r "$SRC"/. "$STAGE/"
+            # 依赖与运行时产物不进发布包
+            rm -rf "$STAGE/node_modules" "$STAGE/format"
           done
 
-          # 产物文件名固定（不带 tag），这样 releases/latest/download 才是稳定的最新下载链接
-          ZIP="$NAME.zip"
-          (cd dist && zip -qr "../$ZIP" "$NAME")
-          echo "zip=$ZIP" >> "$GITHUB_OUTPUT"
-          echo "打包完成：$ZIP（$(du -h "$ZIP" | cut -f1)）"
-          unzip -l "$ZIP" | tail -n 3
+          (cd dist/skill_zh-cn && zip -qr "../../$ZIP_ZH" "$NAME")
+          (cd dist/skill_en && zip -qr "../../$ZIP_EN" "$NAME")
+          # 旧地址 releases/latest/download/easyeda-format-skill.zip 继续可用（内容 = 英文版）
+          cp "$ZIP_EN" "$ZIP_LEGACY"
+
+          {
+            echo "zip_zh=$ZIP_ZH"
+            echo "zip_en=$ZIP_EN"
+            echo "zip_legacy=$ZIP_LEGACY"
+          } >> "$GITHUB_OUTPUT"
+          for z in "$ZIP_ZH" "$ZIP_EN" "$ZIP_LEGACY"; do
+            echo "打包完成：$z（$(du -h "$z" | cut -f1)）"
+          done
+          unzip -l "$ZIP_ZH" | tail -n 3
 
       - name: 打 tag
         id: tag
@@ -90,7 +103,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.version.outputs.tag }}
           DATE: ${{ steps.version.outputs.date }}
-          ZIP: ${{ steps.package.outputs.zip }}
+          ZIP_ZH: ${{ steps.package.outputs.zip_zh }}
+          ZIP_EN: ${{ steps.package.outputs.zip_en }}
+          ZIP_LEGACY: ${{ steps.package.outputs.zip_legacy }}
           HEADING: ${{ steps.version.outputs.heading }}
           FULL_SHA: ${{ github.sha }}
         run: |
@@ -100,19 +115,27 @@ jobs:
 
           格式更新日志最新条目：${HEADING}
 
+          ### 产物
+
+          | 文件 | 语言 |
+          |------|------|
+          | \`${ZIP_ZH}\` | 简体中文 |
+          | \`${ZIP_EN}\` | English |
+          | \`${ZIP_LEGACY}\` | English（旧地址兼容，内容同 \`${ZIP_EN}\`） |
+
           ### 安装
 
-          1. 下载 \`${ZIP}\` 并解压
-          2. 把解压出的 \`easyeda-format-skill\` 整个目录放到 \`~/.claude/skills/\`（或项目根目录的 \`.claude/skills/\`）
+          1. 下载对应语言的 zip 并解压
+          2. 把解压出的 \`easyeda-format\` 整个目录放到 \`~/.claude/skills/\`（或项目根目录的 \`.claude/skills/\`）
           3. 在该目录内执行 \`npm install ajv ajv-formats\`（校验脚本依赖）
           EOF
           )
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release $TAG 已存在，刷新说明并覆盖产物"
             gh release edit "$TAG" --title "$DATE" --notes "$NOTES"
-            gh release upload "$TAG" "$ZIP" --clobber
+            gh release upload "$TAG" "$ZIP_ZH" "$ZIP_EN" "$ZIP_LEGACY" --clobber
           else
-            gh release create "$TAG" "$ZIP" \
+            gh release create "$TAG" "$ZIP_ZH" "$ZIP_EN" "$ZIP_LEGACY" \
               --verify-tag \
               --title "$DATE" \
               --notes "$NOTES"

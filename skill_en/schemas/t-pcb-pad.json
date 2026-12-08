@@ -1,0 +1,388 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "partitionId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "groupId": {
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "type": "string"
+    },
+    "layerId": {
+      "description": "Layer code.\n\n**See `ELayerCode` for which number is which layer** — that is the enum of layer codes (`1` = top layer, `47` = hole layer …),\nand it lists the **layer type string name** corresponding to each code.\n\n⚠️ The type is written as **`number | ELayerCode`** rather than the enum alone: in real data the layer code is just a plain number,\nand consumers widely pass values as `number`; narrowing to the enum would break those construction sites at compile time.",
+      "type": "number"
+    },
+    "locked": {
+      "description": "Whether locked: once locked it **cannot be dragged, deleted, resized with mouse/keyboard, or reshaped**.\nIt is actually intercepted by a **lock dialog** (`ActionForLockedObjectsDialog`); the user can choose\n\"unlock and continue\" in the dialog, so it is not a hard prohibition.",
+      "type": "boolean"
+    },
+    "zIndex": {
+      "description": "Stacking order within the same layer (render sort key; no height semantics in the format).\n\n**It is an independent field, not derived from id**: in 3.0 it is written as **-1** when unset (the implementation is\n`_zIndex || -1`; real data shows `\"zIndex\":-1` more than 4 thousand times). **Exception**: the default bodies of `ATTR` / `META`\nwrite `null` directly.\n\n\"Derived from the trailing number of the id\" is **2.0 semantics** (2.0 `getZIndex` + `idReg`; that regex also\ncannot match 3.0 random 16-char hex ids). **Do not derive 3.0 values that way.**\n\n⚠️ **VIA is a special case: 3.0 writing does not emit this key** — the writer switch has **no** zIndex branch\n(though the slot table has the slot); when the value is `undefined` it is dropped entirely by JSON serialization.\nBut **2.0-legacy VIA rows with `zIndex` still occur in real stored data** (of a 15455-row VIA sample,\n10404 payloads contain the key, whose value exactly equals the trailing number of the id — the \"2.0 semantics\" above).\n**Do not assume it is absent when reading.**",
+      "type": [
+        "number",
+        "null"
+      ],
+      "default": -1
+    },
+    "netName": {
+      "description": "NET, net name",
+      "type": "string"
+    },
+    "num": {
+      "description": "Pad number",
+      "type": "string"
+    },
+    "centerX": {
+      "description": "Pad origin X (mil)",
+      "type": "number"
+    },
+    "centerY": {
+      "description": "Pad origin Y (mil)",
+      "type": "number"
+    },
+    "padAngle": {
+      "description": "Pad rotation angle (degrees, **counter-clockwise positive**)",
+      "type": "number"
+    },
+    "hole": {
+      "description": "Hole definition; null means no hole\n\n⚠️ **This type is not a primitive and occupies no data row** — it is the structure of the `hole` field of a pad (`TPcbPad`);\nthere is no \"independent hole record\" on disk. When reading `hole`, interpret it by the structure below.\n\n⚠️ A hole on a pad **usually appears only on multi-layer pads** (`layerId` is 12): the write side outputs\n`hole` only on multi-layer pads, while the read side has no such gate (historical data may have holes on non-multi-layer pads too).\nWhether it is a **plated hole** is determined by the pad `plated` field; this type only describes the hole shape and size.",
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "holeType": {
+          "description": "Hole type",
+          "type": "string",
+          "enum": [
+            "ROUND",
+            "RECT",
+            "SLOT",
+            "ROUND_RECT"
+          ],
+          "enumDescriptions": {
+            "ROUND": "Round hole",
+            "RECT": "Rectangular hole",
+            "SLOT": "Slot",
+            "ROUND_RECT": "Rounded rectangle"
+          }
+        },
+        "width": {
+          "description": "Width: **unit mil**, encoded as `pad.holeLength × 10`.\n\n⚠️ **Do not treat this and `height` as the width/height of the same rectangle**; they are not the same dimension:\n- `SLOT` (slot): this field is the **slot length**, `height` is the hole aperture (slot length ≥ aperture);\n- `ROUND` (round hole): **this field equals `height`, both being the hole diameter** — for a round hole `holeLength`\nis forced to the diameter midway (`holeLength = diameter` when `holeShape == CIRCLE`); in real data\nround holes only have two forms, \"width and height equal\" like `33.4646/33.4646` and `0/0`; there is **no**\n\"width 0 while height is the aperture\" combination;\n- **Both `width` and `height` are 0** means the pad has no hole.",
+          "type": "number"
+        },
+        "height": {
+          "description": "Height: **unit mil**, encoded as `pad.holeRadius × 20` (i.e. radius ×2 ×10), i.e. the **hole diameter**",
+          "type": "number"
+        },
+        "cornerRadius": {
+          "description": "Rounded rectangle (`ROUND_RECT`) - corner radius, **unit mil** (encoded as `holeCornerRadius × 10`)",
+          "type": "number"
+        }
+      },
+      "required": [
+        "holeType",
+        "width",
+        "height"
+      ]
+    },
+    "defaultPad": {
+      "description": "Pad definition",
+      "type": "object",
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "padType": {
+              "description": "Round pad (ellipse shape; a perfect circle when width/height are equal)",
+              "type": "string",
+              "enum": [
+                "ELLIPSE"
+              ],
+              "enumDescriptions": {
+                "ELLIPSE": "Round pad"
+              }
+            },
+            "width": {
+              "description": "Width (mil)",
+              "type": "number"
+            },
+            "height": {
+              "description": "Height (mil)",
+              "type": "number"
+            }
+          },
+          "required": [
+            "padType",
+            "width",
+            "height"
+          ],
+          "description": "Round pad (ellipse shape; a perfect circle when width/height are equal)"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "padType": {
+              "description": "Rectangular pad (radius is the corner radius; 0 means right angle)",
+              "type": "string",
+              "enum": [
+                "RECT"
+              ],
+              "enumDescriptions": {
+                "RECT": "Rectangular pad"
+              }
+            },
+            "width": {
+              "description": "Width (mil)",
+              "type": "number"
+            },
+            "height": {
+              "description": "Height (mil)",
+              "type": "number"
+            },
+            "radius": {
+              "description": "Corner radius (mil)",
+              "type": "number"
+            }
+          },
+          "required": [
+            "padType",
+            "width",
+            "height",
+            "radius"
+          ],
+          "description": "Rectangular pad (radius is the corner radius; 0 means right angle)"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "padType": {
+              "description": "Oval pad (capsule shape: semicircles at both ends, rectangle in the middle)",
+              "type": "string",
+              "enum": [
+                "OVAL"
+              ],
+              "enumDescriptions": {
+                "OVAL": "Oval pad"
+              }
+            },
+            "width": {
+              "description": "Width (mil)",
+              "type": "number"
+            },
+            "height": {
+              "description": "Height (mil)",
+              "type": "number"
+            }
+          },
+          "required": [
+            "padType",
+            "width",
+            "height"
+          ],
+          "description": "Oval pad (capsule shape: semicircles at both ends, rectangle in the middle)"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "padType": {
+              "description": "Polygon pad",
+              "type": "string",
+              "enum": [
+                "POLYGON"
+              ],
+              "enumDescriptions": {
+                "POLYGON": "Polygon pad"
+              }
+            },
+            "path": {
+              "description": "PCB single polygon\n\n⚠️ **This type is not a primitive and occupies no data line** — it is the **type of the path\nfield** of primitives such as `BOARD` / `POLY` / `FILL` / `REGION` / `POUR` / `IMAGE` / `TEARDROP`.\nThere is no \"`TPcbSinglePolygon` record\" on disk; when you read `path`, interpret it by the\nstructure below.\n\n**Definition**: a region described by **one closed, continuous line**.\nIf start and end do not coincide, both reader and writer **auto-close** it.\n\n[Design motivation]SVG's `path` is a good abstraction for polygons, but PCB does not need\ncapabilities like relative coordinates, and the conditions allowed designing a form that is\n**easier to parse**, so this expression was modeled on the SVG path.\nWithin this system, `POLY` / `REGION` / `POUR` **can be converted to one another** (keeping the\n\"one continuous line while drawing\" concept in `POLY` is exactly for that).\n\n[Line format]A flat array. **The first two numbers are the start coordinates**, followed by a\nrepeating sequence of \"instruction name + that instruction's arguments\":\n- `L` straight line: `x y L x y x y ...`, points connected in order by straight lines\n- `ARC` arc: `startX startY ARC angle endX endY` (angle is positive counterclockwise, negative clockwise)\n- `CARC` center arc: `startX startY CARC angle endX endY`\n- `C` cubic bezier: `x1 y1 C x2 y2 x3 y3 x4 y4 ...`, each group of four is one curve\n\n⚠️ **`C` has narrower support than the other three**: the outline decoder (the\n`parseShapeModel` → instruction loop used by each `*Decode`) **recognizes only `L` / `ARC` /\n`CARC`** and throws on `C`; only paths going through `ParsePath` (such as pads) can decode `C`.\nBefore writing `C`, confirm the target primitive's parse path supports it.\n\nIt can also be written wholly as one of the following two **standalone forms mutually exclusive\nwith the instruction sequence above**:\n- `[\"R\", x, y, width, height, rot, cornerRadius]` rectangle (x/y is the top-left corner)\n— **7 elements**, the last is the **corner radius** (**not** the `isCCW` / `round` in the 2.0 doc).\nEncoded as `['R', x*10, y*10, w*10, h*10, rot°, radius*10]`; decoded as `cornerRadius = info[6] / 10`.\n- `[\"CIRCLE\", cx, cy, r]` full circle (**no** trailing `isCCW` parameter as in the 2.0 doc)\n\n⚠️ **Primitives differ in support for these two standalone forms**; go by each field's own note\n(e.g. teardrops and polygon pads do not support `[\"R\", …]`).\n\nCoordinates and lengths use the PCB-domain unit: **1 mil** (see `TPcbBase`).",
+              "type": "array"
+            }
+          },
+          "required": [
+            "padType",
+            "path"
+          ],
+          "description": "Polygon pad"
+        }
+      ]
+    },
+    "specialPad": {
+      "description": "Special pad",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "startLayer": {
+            "description": "Start layer"
+          },
+          "endLayer": {
+            "description": "End layer"
+          },
+          "pad": {
+            "description": "Pad definition for this layer range: see TPadDef; covers the layers from startLayer to endLayer"
+          }
+        }
+      }
+    },
+    "padOffsetX": {
+      "description": "Hole offset X (mil)",
+      "type": "number"
+    },
+    "padOffsetY": {
+      "description": "Hole offset Y (mil)",
+      "type": "number"
+    },
+    "relativeAngle": {
+      "description": "Hole rotation angle relative to the pad (degrees, **counter-clockwise positive**)",
+      "type": "number"
+    },
+    "plated": {
+      "description": "Whether the hole walls are plated: `true` = plated hole (PTH), `false` = non-plated hole (NPTH).\n\nThis is the **only** field distinguishing plated / non-plated; a via (`TPcbVia`) lacks this field and is always plated.",
+      "type": "boolean"
+    },
+    "padType": {
+      "description": "Pad function type",
+      "type": "string",
+      "enum": [
+        "NORMAL",
+        "TEST",
+        "MARKER"
+      ],
+      "enumDescriptions": {
+        "NORMAL": "Normal pad",
+        "TEST": "Test point",
+        "MARKER": "Marker point"
+      }
+    },
+    "topSolderExpansion": {
+      "description": "Top solder-mask expansion: null means follow the rule",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "bottomSolderExpansion": {
+      "description": "Bottom solder-mask expansion: null means follow the rule",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "topPasteExpansion": {
+      "description": "Top paste expansion: null means follow the rule",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "bottomPasteExpansion": {
+      "description": "Bottom paste expansion: null means follow the rule",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "connectMode": {
+      "description": "Pad - connection mode",
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "DIVERGENCE",
+        "DIRECT",
+        "NON_CONNECT",
+        null
+      ],
+      "enumDescriptions": {
+        "DIVERGENCE": "Thermal (divergence)",
+        "DIRECT": "Direct connection",
+        "NON_CONNECT": "No connection"
+      }
+    },
+    "spokeSpace": {
+      "description": "Thermal relief - spoke spacing: null means follow the rule; other values are defined as in the design rule",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "spokeWidth": {
+      "description": "Thermal relief - spoke width: null means follow the rule; other values are defined as in the design rule (mil)",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "spokeAngle": {
+      "description": "Thermal relief - spoke angle (degrees, **counter-clockwise positive**): null means follow the rule; other values are defined as in the design rule",
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unusedInnerLayers": {
+      "description": "Hidden pad layers (optional): array of layers whose pads are hidden",
+      "type": "array",
+      "items": {
+        "type": "number"
+      }
+    },
+    "padLen": {
+      "description": "Pin length: **unit mil** (×10 on write, encoded as `toFix(pad.padLen * 10, 4)`)",
+      "type": "number"
+    },
+    "propagationDelay": {
+      "description": "Propagation delay, added in 3.3+: **unit ps (picoseconds)**.\n\nThe delay a signal incurs passing through this pad; participates in total-net delay / equal-length analysis.\nDefault 0 means no extra delay contribution.",
+      "type": "number"
+    },
+    "attrsMap": {
+      "description": "Custom attributes",
+      "type": "object"
+    },
+    "refs": {
+      "description": "**Reverse**-relation primitive ids: records \"which primitives reference this pad\"\n(the opposite direction of the \"which primitives this primitive references\" in TPcbFill/TPcbShell*.refs)",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire."
+      }
+    }
+  },
+  "required": [
+    "groupId",
+    "layerId",
+    "locked",
+    "zIndex",
+    "netName",
+    "num",
+    "centerX",
+    "centerY",
+    "padAngle",
+    "hole",
+    "defaultPad",
+    "specialPad",
+    "padOffsetX",
+    "padOffsetY",
+    "relativeAngle",
+    "plated",
+    "padType",
+    "topSolderExpansion",
+    "bottomSolderExpansion",
+    "topPasteExpansion",
+    "bottomPasteExpansion",
+    "connectMode",
+    "spokeSpace",
+    "spokeWidth",
+    "spokeAngle",
+    "padLen"
+  ],
+  "description": "Pad\n\n⚠️ **The `layerId` of this type (inherited from `TPcbBase`) is a closed choice of three**: only **top layer / bottom layer / multi-layer**\nthree layer codes are valid (the editor only distinguishes these three).\nThe same `layerId` means **any layer code** on `LINE` / `POLY`, but is a **choice of three on `PAD`** —\ndo not treat the two value domains as the same.\n\nThe id is generated by the editor (random 16-char hex); see `TElementId` for its form."
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "nets": {
+      "description": "Net group: array of net names (the value is a net name, not a primitive id)",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "nets"
+  ],
+  "description": "Net class (**wire format**)\n\n[Outer data id construction]the id is the **array string** `[\"NET_CLASS\", name]`; each segment has meaning:\n\n- **Segment 1** `\"NET_CLASS\"` — fixed prefix marking which kind of record this is;\n- **Segment 2** — the **net class's name**, i.e. the name the user gave this group of nets in\nthe project (the text shown in the properties panel and editable, **not any id**).\nIt is **not in this type**: when writing it is encoded into the id, and when reading it is\nrestored from the id into the decoded form's `name` (see `TNetClass`). So **the name is\ninvisible in the payload; do not think it was omitted**.\n\n⚠️ It is a **keyed id** — an array string on disk (see `TKeyedElementId`); do not validate it as\n16 hex characters."
+}

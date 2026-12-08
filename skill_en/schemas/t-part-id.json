@@ -1,0 +1,5 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "PART id — a primitive id pointing at **a `PART` line**\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\n⚠️ It is **not** a uuid, nor the uuid of a symbol document — it is the `id` of a `PART` line\n**inside a symbol document**.\n\n## Same field, two usages (**depending on whether this document is a schematic page or a symbol page**)\n\n- **A component in a schematic page (SCH_PAGE)**: this field points to **another document** —\nyou must first go to the **symbol document** identified by the component's `key:\"Symbol\"`\nattribute to find the corresponding `PART` line. The schematic page document itself **has no\n`PART` line**.\n- **A symbol page (SYMBOL) itself**: this field is the `PART` line **in this document** — no\ncross-document lookup.\n\nSo whether a cross-document lookup is needed depends on **this document's type**, not the field value."
+}

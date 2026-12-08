@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "number",
+  "enum": [
+    -1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    99
+  ],
+  "enumDescriptions": {
+    "1": "Print layer",
+    "2": "Transparency control",
+    "3": "Board outline layer",
+    "4": "Board outline cutout (hole layer)",
+    "5": "Adhesive cutout",
+    "6": "Light layer",
+    "7": "Bump layer",
+    "8": "Auxiliary drawing layer",
+    "99": "Apply all (virtual layer): everything belonging to this layer is exported",
+    "-1": "Page - boundary layer"
+  },
+  "description": "Layer of a panel primitive (the value of a panel primitive's `layer` field)\n\n⚠️ **The values are not defined in this repo** -- they come from pro-panel's layer enum; this type\njust moves it here as a standalone page for looking up \"which layer is number N\". Fields in this\nrepo are declared as **`number | EPanelLayer`**: in real data they are plain numbers, and narrowing\nto the enum would break compilation at consumers' construction sites.\n\n⚠️ **`99` is a virtual layer**: it does not represent any single layer but \"**apply to all**\" --\neverything belonging to this layer is exported."
+}

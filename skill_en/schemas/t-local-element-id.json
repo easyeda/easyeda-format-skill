@@ -1,0 +1,5 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "string",
+  "description": "Local primitive id — **the segment of a composite id after removing the parent prefix**\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nSub-primitives inside a footprint (pads, footprint primitives) are written as two segments on disk:\n**parent component id + child primitive local id** — the shell `id` belongs to\n`TCompositeElementId`, and this type is only its second half. A field storing a local id **cannot\nbe used to locate on its own**; it must first be **rejoined** with the parent component id in the\nsame record to be a complete id.\n\nExample: `PAD_NET.padId` / `FOOTPRINT_NET.primitiveId` store the local segment;\nthe complete id = the `componentId` in the same record + this segment — that is exactly how the\nwriter strips the parent prefix from the sub-primitive's own id."
+}

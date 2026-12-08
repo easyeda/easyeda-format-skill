@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "layerId": {
+      "description": "Layer code.\n\nIt has the same value as the layer code in the shell id `[\"LAYER\", layer code]` (**redundant**), but the written body does carry this key.\n**See `ELayerCode` for which number is which layer** — that is the enum of layer codes (`1` = top layer, `47` = hole layer …).\n\n⚠️ It is marked **optional** to avoid breaking existing construction sites: this package `2.0To3.0/PcbTransform` and\n`FootprintTransform` go through `encodeLayer(layerId, {…})` — the layer code goes through a **separate parameter**\nand is not in the payload object; the decoder also fills it via the intersection type `{ layerId: number } & TLayer`.\nMarking it required would break all those sites at compile time.",
+      "type": "number"
+    },
+    "layerType": {
+      "description": "Layer type, a fixed enum value.\n\n**PCB and footprint documents share the same value set** (see the \"footprint layers\" section in the type description).\n**See `ELayerType` for the value table** — it lists the **string name and Chinese meaning** of every layer (that enum is not defined in this repo\nbut comes from pro-pcb). The field type is written as **`string | ELayerType`** rather than the enum alone: in real data\nit is just a plain string; narrowing to the enum would break consumer construction sites. The **numeric code** of the same layer is `ELayerCode`.\n\n⚠️ A few most easily misread values:\n- **The bottom signal layer is `BOTTOM`** (**no prefix**); while the bottom silkscreen / solder mask / paste / assembly use the **`BOT_` prefix**:\n`BOT_SILK` / `BOT_SOLDER_MASK` / `BOT_PASTE_MASK` / `BOT_ASSEMBLY`;\n- **There is no `DRILL`** — drill-related values are `DRILL_DRAWING` (drill drawing) and `HOLE` (hole layer);\n- The three 3D shell related values **begin with a digit** (`3D_SHELL_OUTLINE` / `3D_SHELL_TOP` / `3D_SHELL_BOTTOM`).\n\n⚠️ The `GROUND` / `POWER` / `MIXED` / `JUMPER` / `DRC` /\n`BOARD_OUTLINE` / `MULTI_LAYER` listed in old version comments **are not valid values** and have been removed — they were same-named\nconcepts mistakenly copied from elsewhere.",
+      "type": "string"
+    },
+    "layerName": {
+      "description": "Layer name; must be unique",
+      "type": "string"
+    },
+    "use": {
+      "description": "Whether to use",
+      "type": "boolean"
+    },
+    "show": {
+      "description": "Whether to show",
+      "type": "boolean"
+    },
+    "locked": {
+      "description": "Whether locked",
+      "type": "boolean"
+    },
+    "activeColor": {
+      "description": "Active color",
+      "type": "string",
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+    },
+    "activateTransparency": {
+      "description": "Active transparency",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "inactiveColor": {
+      "description": "Inactive color",
+      "type": "string",
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+    },
+    "inactiveTransparency": {
+      "description": "Inactive transparency",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    }
+  },
+  "required": [
+    "layerType",
+    "layerName",
+    "use",
+    "show",
+    "locked",
+    "activeColor",
+    "activateTransparency",
+    "inactiveColor",
+    "inactiveTransparency"
+  ],
+  "description": "Layer config\n\n⚠️ **Do not infer the physical stacking position of layers from the layer code, nor from the order of `LAYER` rows**:\n3.0 split the physical stack into **`LAYER_PHYS`** to be expressed separately (its `zIndex` is the stack order),\nand this type only describes each layer own type / name / color etc. attributes.\n(2.0 positional format did have \"the appearance order of `SIGNAL` / `PLANE` / `SUBSTRATE` implies the physical stack order\",\nbut that convention no longer applies in 3.0 — **do not parse by it**.)\nThe number of layers is not limited.\n\n## Footprint (FOOTPRINT) layers\n\nFootprint documents and PCB **share the same layer mechanism**, only the commonly used layers differ; the value set of `layerType` is the same\n(see the `layerType` field below). Besides that, footprints have **5 dedicated layers** —\nthese 5 layers **also exist in PCB documents**, where they mean \"layers inside the footprint\", used to **override footprint-internal primitives**:\n\n| layer code | `layerType` | meaning |\n| ---- | ----------- | ---- |\n| 48 | `COMPONENT_SHAPE` | Component outline (component shape display) |\n| 49 | `COMPONENT_MARKING` | Component marking (component identifying info) |\n| 50 | `PIN_SOLDERING` | Pin soldering layer |\n| 51 | `PIN_FLOATING` | Floating pin layer |\n| 52 | `COMPONENT_MODEL` | Component model layer |\n\n⚠️ The implementation groups the four layers **48 / 49 / 50 / 51** as layers that **may only contain `REGION` / `LINE`**\n(the properties panel filters selectable layers accordingly) — placing other primitives on these layers makes them unselectable in the editor.\n\nOld 2.0 documents offer another convention for reference: a footprint \"can adopt only limited primitives\", and **should never contain\n`DEVICE` / `FOOTPRINT` / `COMPONENT` primitives** (a footprint must not reference a footprint, to avoid recursive definitions).\n\n[Outer data id construction]The id is an **array string** `[\"LAYER\", layer code]` — the layer code is this type field `layerId`\n(both sides carry a copy, **redundant**). ⚠️ The id prefix of a 3D layer is `LAYER_3D` rather than `LAYER`\n— whether 3D or not is **not in the payload**; after decoding it is reflected by the `is3D` field of `TLayerWire`.\nSuch an **array string** is a **keyed id** (see `TKeyedElementId`);\nother array-string ids in the same family include `TLayerPhys` `[\"LAYER_PHYS\", layer code]`, `TLayerFill`\n`[\"LAYER_FILL\", layer code]`, and `TSilkOpts` `[\"SILK_OPTS\", layer code]`."
+}
