@@ -2,7 +2,7 @@ name: release
 
 # 每次推送 main 都构建并发布 skill 发布包（GitHub Release）。
 # 产出中英两个压缩包（skill_zh-cn / skill_en），并把英文包复制为 easyeda-format-skill.zip 兼容旧下载链接。
-# 版本号只取 FORMATLOG.md 最新条目日期，例如 v2026-12-04。
+# 版本号只取 FORMATLOG_zh-cn.md / FORMATLOG_en.md 中最新的条目日期，例如 v2026-12-04。
 # 同一天多次推送时，把 tag 强制移到最新 commit 并覆盖 zip 与 Release 说明。
 # 只读取仓库内容并打包，不修改仓库里的任何文件。
 on:
@@ -28,14 +28,17 @@ jobs:
         id: version
         run: |
           set -euo pipefail
-          DATE=$(grep -oE '20[0-9]{2}-[0-9]{2}-[0-9]{2}' FORMATLOG.md | sort -r | head -n 1 || true)
+          for f in FORMATLOG_zh-cn.md FORMATLOG_en.md; do
+            [ -f "$f" ] || { echo "::error::缺少 $f"; exit 1; }
+          done
+          DATE=$(grep -hoE '20[0-9]{2}-[0-9]{2}-[0-9]{2}' FORMATLOG_zh-cn.md FORMATLOG_en.md | sort -r | head -n 1 || true)
           if [ -z "$DATE" ]; then
-            echo "::error::FORMATLOG.md 中找不到 YYYY-MM-DD 日期"
+            echo "::error::FORMATLOG_zh-cn.md / FORMATLOG_en.md 中找不到 YYYY-MM-DD 日期"
             exit 1
           fi
           SHA="${GITHUB_SHA::7}"
           TAG="v${DATE}"
-          HEADING=$(grep -m1 -E '^## ' FORMATLOG.md | sed -E 's/^## //' || true)
+          HEADING=$(grep -m1 -E '^## ' FORMATLOG_zh-cn.md | sed -E 's/^## //' || true)
           {
             echo "date=$DATE"
             echo "sha=$SHA"

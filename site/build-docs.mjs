@@ -38,7 +38,7 @@ const FAVICON = fs.existsSync(FAVICON_PNG)
 const MD_TREES = ['documents', 'primitives', 'examples']
 /** skill 顶层的 Markdown：只发布格式资料 */
 const ROOT_MD = ['types-index.md']
-/** 仓库根的格式更新日志（中英双语，两个语言都发布） */
+/** 格式更新日志在生成目录里的页面名（两种语言同名，来源文件见 LOCALES[].formatLog） */
 const FORMATLOG = 'FORMATLOG.md'
 /** 不发布的页面：正文里指向它们的链接会被改写或剔除 */
 const DROPPED = new Set(['README.md', 'SKILL.md', 'CHANGELOG.md'])
@@ -184,8 +184,26 @@ const EN = {
 
 /** 站点语言：root（English，/）与 zh-cn（简体中文，/zh-cn/） */
 const LOCALES = [
-  { key: 'root', dir: '', lang: 'en-US', label: 'English', src: 'skill_en', t: EN, groupIdx: 2 },
-  { key: 'zh-cn', dir: 'zh-cn', lang: 'zh-CN', label: '简体中文', src: 'skill_zh-cn', t: ZH, groupIdx: 1 }
+  {
+    key: 'root',
+    dir: '',
+    lang: 'en-US',
+    label: 'English',
+    src: 'skill_en',
+    formatLog: 'FORMATLOG_en.md',
+    t: EN,
+    groupIdx: 2
+  },
+  {
+    key: 'zh-cn',
+    dir: 'zh-cn',
+    lang: 'zh-CN',
+    label: '简体中文',
+    src: 'skill_zh-cn',
+    formatLog: 'FORMATLOG_zh-cn.md',
+    t: ZH,
+    groupIdx: 1
+  }
 ]
 
 // ───────────────────────── 工具函数 ─────────────────────────
@@ -404,14 +422,17 @@ function copyMarkdown(locale) {
     writeOut(outRel(locale, f), text)
     stats.md++
   }
-  // 格式更新日志：仓库根的中英双语文件，两个语言都发布
-  const formatLog = abs(FORMATLOG)
-  if (fs.existsSync(formatLog)) {
-    const { text, count } = transformMarkdown(fs.readFileSync(formatLog, 'utf8'), FORMATLOG, locale)
-    stats.rewritten += count
-    writeOut(outRel(locale, FORMATLOG), text)
-    stats.md++
+  // 格式更新日志：仓库根按语言分文件（FORMATLOG_en.md / FORMATLOG_zh-cn.md），
+  // 各语言取自己那份，生成目录里统一叫 FORMATLOG.md，链接保持 /FORMATLOG.html
+  const formatLog = abs(locale.formatLog)
+  if (!fs.existsSync(formatLog)) {
+    console.error(`[build-docs] 缺少格式更新日志 ${locale.formatLog}（${locale.key} 语言）`)
+    process.exit(1)
   }
+  const { text, count } = transformMarkdown(fs.readFileSync(formatLog, 'utf8'), FORMATLOG, locale)
+  stats.rewritten += count
+  writeOut(outRel(locale, FORMATLOG), text)
+  stats.md++
 }
 
 // ───────────────────────── 2. Schema 页面 ─────────────────────────

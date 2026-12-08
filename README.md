@@ -15,8 +15,8 @@ This repository ships the skill in two languages: **English** and **简体中文
 |------|------|
 | `skill_en/` | English version of the skill: `SKILL.md`, `types-index.md`, `documents/` (document layer), `primitives/` (primitive layer), `examples/` (example layer), `schemas/` (JSON Schema), `validate.js`, `validate-source.js`, `package.json` |
 | `skill_zh-cn/` | 简体中文 version of the same skill (same file layout) |
-| `FORMATLOG.md` | Bilingual format update log: how the format evolved across generations, and how V3 and V4 differ |
-| `CHANGELOG.md` | Repository changelog |
+| `FORMATLOG_en.md` | Format update log (English): how the format evolved across generations, and how V3 and V4 differ |
+| `FORMATLOG_zh-cn.md` | Format update log (Simplified Chinese): the same entries in Chinese |
 | `site/` | Docs site scripts (VitePress); they only read the skill content and are never shipped in the archives |
 | `.github/workflows/` | CI: every push to `main` publishes both language archives and the docs site |
 | `LICENSE` | MIT |
@@ -93,8 +93,8 @@ See `SKILL.md`, `README.md` and `types-index.md` inside each language directory 
 |------|------|
 | `skill_en/` | English 版 skill：`SKILL.md`、`types-index.md`、`documents/`（文档层）、`primitives/`（图元层）、`examples/`（示例层）、`schemas/`（JSON Schema）、`validate.js`、`validate-source.js`、`package.json` |
 | `skill_zh-cn/` | 简体中文版 skill（文件结构相同） |
-| `FORMATLOG.md` | 格式更新日志（中英双语）：各代格式变化与 V3 / V4 差异 |
-| `CHANGELOG.md` | 仓库更新日志 |
+| `FORMATLOG_zh-cn.md` | 格式更新日志（简体中文）：各代格式变化与 V3 / V4 差异 |
+| `FORMATLOG_en.md` | 格式更新日志（English）：同样的条目，英文版 |
 | `site/` | 在线文档站点脚本（VitePress），只读取 skill 内容，不进发布包 |
 | `.github/workflows/` | 自动构建：推送 `main` 后发布两个语言包与文档站点 |
 | `LICENSE` | MIT |

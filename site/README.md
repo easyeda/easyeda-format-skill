@@ -7,7 +7,8 @@
 - 站点脚本、依赖声明与静态源文件都在 `main` 的 `site/` 里：
   `build-docs.mjs`、`package.json`、`package-lock.json`、`README.md`、`public/favicon.png`。
 - `site/node_modules`、`site/docs`（生成物）、`site/dist` 被 `.gitignore` 忽略，不进版本控制。
-- 内容来源是 `skill_zh-cn/` 与 `skill_en/`；仓库根的 `FORMATLOG.md`（中英双语）两个语言都发布。
+- 内容来源是 `skill_zh-cn/` 与 `skill_en/`；仓库根的格式更新日志按语言分文件：
+  `FORMATLOG_zh-cn.md` 给中文站，`FORMATLOG_en.md` 给英文站。
 - 站点**只读取**仓库内容，所有改写都发生在生成目录 `site/docs/` 里；
   发布包只打 `skill_zh-cn/`、`skill_en/`，不含 `site/`。
 
@@ -23,7 +24,7 @@
 
 ## 站点范围：只展示格式资料
 
-- skill 内的 `README.md`、`SKILL.md`、`CHANGELOG.md` 不发布；仓库根的 `README.md` / `CHANGELOG.md` 也不发布。
+- skill 内的 `README.md`、`SKILL.md` 不发布；仓库根的 `README.md` 也不发布。
 - 首页 `index.md`（每种语言一份）由脚本生成：站点介绍 + 说明 + 建议阅读顺序（普通文档页，左侧导航可见）。
 - 正文中指向未发布页面的整行返回链接（如「返回 SKILL.md 入口文档」）会被剔除；
   行内链接则改写为指向**该语言**的站点首页。
@@ -58,7 +59,8 @@ MSYS_NO_PATHCONV=1 BASE_PATH=/easyeda-format-skill/ npm run docs:build
 
 对每个语言各做一遍（`skill_en` → `site/docs/`，`skill_zh-cn` → `site/docs/zh-cn/`）：
 
-1. 拷贝 Markdown：`documents/`、`primitives/`、`examples/`、`types-index.md`，以及仓库根的 `FORMATLOG.md`。
+1. 拷贝 Markdown：`documents/`、`primitives/`、`examples/`、`types-index.md`，
+   以及仓库根的 `FORMATLOG_en.md` / `FORMATLOG_zh-cn.md`（各语言取自己那份，生成目录里统一叫 `FORMATLOG.md`）。
 2. 为 `schemas/*.json` 各生成一个页面（语法高亮 + 复制按钮 + 原始 JSON 链接），
    并把原始 JSON 放进 `public/`（中文在 `public/zh-cn/`）。
 3. 为 `documents|primitives|examples|schemas` 各生成一个目录索引页。
