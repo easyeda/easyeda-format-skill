@@ -724,12 +724,25 @@ for (const locale of Object.values(LOCALES) as any[]) {
   locale.themeConfig.search.options.miniSearch.options.tokenize = tokenize
 }
 
+/**
+ * 根级 themeConfig 只用来开启本地搜索：VitePress 的 localSearchPlugin 与
+ * __VP_LOCAL_SEARCH__ 开关都只看根级 themeConfig.search.provider，
+ * 写在 locales.*.themeConfig 里不会生效（导航栏搜索框会整个消失）。
+ * 各语言自己的搜索选项（中文界面文案等）仍由 locales.*.themeConfig.search 提供，
+ * 客户端按语言浅合并，locale 的 search 整体覆盖这里的。
+ */
+const ROOT_THEME_CONFIG = {
+  search: { provider: 'local', options: { miniSearch: MINI_SEARCH } }
+}
+ROOT_THEME_CONFIG.search.options.miniSearch.options.tokenize = tokenize
+
 export default defineConfig({
   base: BASE,
   title: ${JSON.stringify(LOCALES[0].t.siteTitle)},
   description: ${JSON.stringify(LOCALES[0].t.siteDesc)},
   ignoreDeadLinks: [(url) => !/\\.md(\\?|#|$)/.test(url)],
   head: [['link', { rel: 'icon', type: ${JSON.stringify(FAVICON.type)}, href: BASE + ${JSON.stringify(FAVICON.file)} }]],
+  themeConfig: ROOT_THEME_CONFIG,
   locales: LOCALES
 })
 `

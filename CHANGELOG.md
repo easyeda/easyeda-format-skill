@@ -4,6 +4,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本 2.0.0](https://semver.org/lang/zh-CN/)。
 
+## [2.1.1] - 2026-12-08
+
+### 修复
+
+- 修复站点改成中英双语后顶部搜索框消失的问题：VitePress 的本地搜索插件与 `__VP_LOCAL_SEARCH__` 开关只识别根级 `themeConfig.search`，原先只写在 `locales.*.themeConfig` 里，搜索组件不渲染、索引也不生成；现在生成的配置补上根级 `themeConfig.search`（各语言的搜索选项与中文界面文案仍由 `locales.*.themeConfig.search` 提供）
+
 ## [2.1.0] - 2026-12-08
 
 ### 变更
