@@ -857,7 +857,7 @@ function writeConfig() {
         sidebar,
         outline: { level: [2, 3], label: t.outlineLabel },
         search,
-        footer: { message: t.footerMessage, copyright: 'MIT' }
+        footer: { message: t.footerMessage, copyright: 'Apache-2.0' }
       }
     }
   })

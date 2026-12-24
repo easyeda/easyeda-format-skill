@@ -19,7 +19,7 @@ This repository ships the skill in two languages: **English** and **简体中文
 | `FORMATLOG_zh-cn.md` | Format update log (Simplified Chinese): the same entries in Chinese |
 | `site/` | Docs site scripts (VitePress); they only read the skill content and are never shipped in the archives |
 | `.github/workflows/` | CI: every push to `main` publishes both language archives and the docs site |
-| `LICENSE` | MIT |
+| `LICENSE` | Apache-2.0 |
 
 ## Install
 
@@ -72,7 +72,7 @@ See `SKILL.md`, `README.md` and `types-index.md` inside each language directory 
 
 ## License
 
-[MIT](LICENSE)
+The documentation and scripts in this repository are released under the [Apache-2.0](LICENSE) license.
 
 ---
 
@@ -97,7 +97,7 @@ See `SKILL.md`, `README.md` and `types-index.md` inside each language directory 
 | `FORMATLOG_en.md` | 格式更新日志（English）：同样的条目，英文版 |
 | `site/` | 在线文档站点脚本（VitePress），只读取 skill 内容，不进发布包 |
 | `.github/workflows/` | 自动构建：推送 `main` 后发布两个语言包与文档站点 |
-| `LICENSE` | MIT |
+| `LICENSE` | Apache-2.0 |
 
 ### 安装
 
@@ -150,4 +150,4 @@ node validate-source.js <file>
 
 ### 许可证
 
-[MIT](LICENSE)
+本仓库的文档与脚本以 [Apache-2.0](LICENSE) 协议发布。

@@ -9,7 +9,7 @@ description: >-
 when_to_use: Use when you need to generate any EasyEDA format data. This covers schematic primitives (TSchLine, TSchPin, TSchComponent, …), PCB primitives (TPcbVia, TPcbPad, TPcbLine, TPcbPoly, …), panel primitives (TPanelPoly, TPanelString, …), rule primitives (TRuleSelector, TRule, TRuleTemplate, …), metadata (TMFont, TMBlob, TMBoard, …) and the formats of all other type definitions.
 argument-hint: <type> [field-values]
 allowed-tools: Bash Read Write Edit Glob
-license: MIT
+license: Apache-2.0
 metadata:
   author: EasyEDA
   version: 1.5.0

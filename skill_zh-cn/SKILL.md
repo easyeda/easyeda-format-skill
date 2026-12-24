@@ -11,7 +11,7 @@ description: >-
 when_to_use: 当需要生成任何嘉立创EDA/EasyEDA 格式数据时使用。包括原理图元素（TSchLine、TSchPin、TSchComponent 等）、PCB 元素（TPcbVia、TPcbPad、TPcbLine、TPcbPoly 等）、面板元素（TPanelPoly、TPanelString 等）、规则元素（TRuleSelector、TRule、TRuleTemplate 等）、元数据（TMFont、TMBlob、TMBoard 等）及其他类型定义中的格式。
 argument-hint: <type> [field-values]
 allowed-tools: Bash Read Write Edit Glob
-license: MIT
+license: Apache-2.0
 metadata:
   author: EasyEDA
   version: 1.5.0

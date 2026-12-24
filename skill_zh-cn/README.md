@@ -25,7 +25,7 @@ easyeda-format/
 ├── package.json        # 验证脚本的依赖声明（ajv / ajv-formats）
 ├── package-lock.json   # 依赖版本锁定
 ├── .gitignore          # 忽略 node_modules/ 与运行时的 format/ 目录
-├── LICENSE             # MIT
+├── LICENSE             # Apache-2.0
 ├── documents/          # 文档层：14 个领域的图元索引
 ├── primitives/         # 图元层：每种图元的字段定义、约束、关联图元说明
 ├── examples/           # 示例层：真实格式数据参考
@@ -111,6 +111,6 @@ node validate.js FONT '{"width":50,"height":40,"path":[[2,5,"L",2,35,48,35,48,5,
 
 ## 许可证
 
-[MIT](LICENSE)
+本仓库的文档与脚本以 [Apache-2.0](LICENSE) 协议发布。
 
 ---

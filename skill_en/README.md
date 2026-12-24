@@ -28,7 +28,7 @@ easyeda-format/
 ├── package.json        # Dependencies for the validation script (ajv / ajv-formats)
 ├── package-lock.json   # Locked dependency versions
 ├── .gitignore          # Ignores node_modules/ and the runtime format/ directory
-├── LICENSE             # MIT
+├── LICENSE             # Apache-2.0
 ├── documents/          # Document layer: primitive indexes for the 14 domains
 ├── primitives/         # Primitive layer: field definitions, constraints, related primitives
 ├── examples/           # Example layer: real format data for reference
@@ -117,4 +117,4 @@ The generated line format is `{type, id, ticket}||{data}`. Every document must s
 
 ## License
 
-[MIT](LICENSE)
+The documentation and scripts in this repository are released under the [Apache-2.0](LICENSE) license.
