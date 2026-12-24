@@ -22,8 +22,8 @@ id 是**固定单例名** `"D3_ATTRIBUTE"`（这类**固定单例 id** 见 [TSin
 | materials | `string` | ✓ | - | 基板材质 |
 | silkTechnology | `string` | ✓ | - | 丝印工艺 |
 | backgroundColor | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$ | 背景颜色 |
-| boardColor | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$ | 板子颜色 |
-| sprayColor | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$ | 焊盘喷镀 |
+| boardColor | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^[A-Za-z]+$ | 板子颜色。取值可为 hex 色值或颜色名（如 `"blue"`）。 |
+| sprayColor | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^[A-Za-z]+$ | 焊盘喷镀。取值可为 hex 色值或颜色名（如 `"gold"`）。 |
 | layerExpose | `number` | ✓ | - | 层发散 |
 | substrateHeight | `number` | ✓ | - | PCB 距外壳底面的高度：**单位为 mm**。 ⚠️ 读写两端都**不做 ×10 / ÷10 换算**（编码 `D3AttributeEncode` 原样返回、 解码 `D3AttributeDecode` 直接取用），盘上的值就是 mm 值（例 `1.6` = 1.6 mm）。 |
 
@@ -43,8 +43,8 @@ id 是**固定单例名** `"D3_ATTRIBUTE"`（这类**固定单例 id** 见 [TSin
 | required | ERROR | `layerExpose`: 必需字段 |
 | required | ERROR | `substrateHeight`: 必需字段 |
 | pattern | ERROR | `backgroundColor`: 匹配模式: ^$\|^#[0-9A-Fa-f]{6}$ |
-| pattern | ERROR | `boardColor`: 匹配模式: ^$\|^#[0-9A-Fa-f]{6}$ |
-| pattern | ERROR | `sprayColor`: 匹配模式: ^$\|^#[0-9A-Fa-f]{6}$ |
+| pattern | ERROR | `boardColor`: 匹配模式: ^$\|^#[0-9A-Fa-f]{6}$\|^[A-Za-z]+$ |
+| pattern | ERROR | `sprayColor`: 匹配模式: ^$\|^#[0-9A-Fa-f]{6}$\|^[A-Za-z]+$ |
 
 ## 关联图元
 

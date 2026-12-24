@@ -3,20 +3,29 @@
   "type": "object",
   "properties": {
     "material": {
-      "description": "Layer material",
-      "type": "string"
+      "description": "Layer material. `null` means no material is configured for this layer.",
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "thickness": {
-      "description": "Core / dielectric layer thickness: **on-disk value = internal thickness (mm) × 10, i.e. the disk uses 0.1 mm as the unit**\n(encode `toFix(thickness * 10, 3)`, decode `thickness / 10`).\n\nExample: `1.4` = 0.14 mm (copper foil), `12.6` = 1.26 mm (FR-4 core).\n\n⚠️ Note the difference from the other length fields in the file — those are mil; this field is in the mm system.",
+      "description": "Core / dielectric layer thickness: **on-disk value = internal thickness (mm) × 10, i.e. the disk uses 0.1 mm as the unit**.\n\nExample: `1.4` = 0.14 mm (copper foil), `12.6` = 1.26 mm (FR-4 core).\n\n⚠️ Note the difference from the other length fields in the file — those are mil; this field is in the mm system.",
       "type": "number"
     },
     "permittivity": {
-      "description": "Dielectric constant",
-      "type": "number"
+      "description": "Dielectric constant. `null` means no dielectric constant is configured for this layer.",
+      "type": [
+        "number",
+        "null"
+      ]
     },
     "lossTangent": {
-      "description": "Loss tangent",
-      "type": "number"
+      "description": "Loss tangent. `null` means no loss tangent is configured for this layer.",
+      "type": [
+        "number",
+        "null"
+      ]
     },
     "isKeepIsland": {
       "description": "Whether the inner plane keeps islands",

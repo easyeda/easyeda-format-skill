@@ -31,8 +31,8 @@ The id is the **fixed singleton name** `"PANELIZE"` (for **fixed singleton ids**
 | onlyOutline | `boolean` | ✓ | - | Whether to panelize outlines only |
 | horizontalStamp | [TPanelizeStamp](./panelize_stamp.md) | ✓ | - | Stamp-hole parameters - horizontal |
 | verticalStamp | [TPanelizeStamp](./panelize_stamp.md) | ✓ | - | Stamp-hole parameters - vertical |
-| horizontalSize | [TPanelizeSide](./panelize_side.md) | ✓ | - | Process rail parameters - horizontal (this field type is [TPanelizeSide](./panelize_side.md); direction is expressed by this field position — the decoder injects `direction: 0`, but **real samples have no such key**; do not rely on it when reading) |
-| verticalSize | [TPanelizeSide](./panelize_side.md) | ✓ | - | Process rail parameters - vertical (this field type is [TPanelizeSide](./panelize_side.md); direction is expressed by this field position — the decoder injects `direction: 1`, but **real samples have no such key**; do not rely on it when reading) |
+| horizontalSize | [TPanelizeSide](./panelize_side.md) | ✓ | - | Process rail parameters - horizontal (this field type is [TPanelizeSide](./panelize_side.md); direction is expressed by this field position — the reader injects `direction: 0`, but **real samples have no such key**; do not rely on it when reading) |
+| verticalSize | [TPanelizeSide](./panelize_side.md) | ✓ | - | Process rail parameters - vertical (this field type is [TPanelizeSide](./panelize_side.md); direction is expressed by this field position — the reader injects `direction: 1`, but **real samples have no such key**; do not rely on it when reading) |
 | mirrorBoard | `boolean \| undefined` |  | - | Mirror board |
 | mirrorEvenRow | `boolean \| undefined` |  | - | Flip even rows |
 | mirrorEvenCol | `boolean \| undefined` |  | - | Flip even columns |
@@ -40,8 +40,8 @@ The id is the **fixed singleton name** `"PANELIZE"` (for **fixed singleton ids**
 | evenColRotation | `number \| undefined` |  | - | Rotation angle of even columns (degrees, **counter-clockwise positive**) |
 | showVCutIndicator | `boolean \| undefined` |  | - | V-cut indicator |
 | vCutLayer | `number \| undefined` |  | - | Layer |
-| markPosition | `Array<Array<number>>` |  | - | Mark point positions: **at most 4** (stored in the order top-left, top-right, bottom-left, bottom-right). Each element is **4 numbers**, giving the four distances from that mark point center to the outermost bbox: **`[to top, to right, to bottom, to left]`**. |
-| positionHolePosition | `Array<Array<number>>` |  | - | Locating-hole positions: same structure as `markPosition` (at most 4; each 4 numbers = `[to top, to right, to bottom, to left]` four distances), only carrying locating holes instead of mark points. |
+| markPosition | `Array<Array<number>> \| null` |  | - | Mark point positions: **at most 4** (stored in the order top-left, top-right, bottom-left, bottom-right). Each element is **4 numbers**, giving the four distances from that mark point center to the outermost bbox: **`[to top, to right, to bottom, to left]`**. `null` means unset. |
+| positionHolePosition | `Array<Array<number>> \| null` |  | - | Locating-hole positions: same structure as `markPosition` (at most 4; each 4 numbers = `[to top, to right, to bottom, to left]` four distances), only carrying locating holes instead of mark points. `null` means unset. |
 | panelizeVersion | [EPanelizeVersion](../REFERENCE/e-panelize-version.md) |  | - | Allowed values: 1.0 (Panelization version 1.0), 1.1 (Panelization version 1.1; Panelization version 1.1 (current default, same value as pro2; both members are intentional aliases)) |
 
 ## JSON Schema

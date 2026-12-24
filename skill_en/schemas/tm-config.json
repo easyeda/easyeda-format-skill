@@ -3,9 +3,8 @@
   "type": "object",
   "properties": {
     "defaultSheet": {
-      "description": "Default schematic page ID: **an empty string is valid** (real devices have `{\"defaultSheet\":\"\"}`, meaning no default page is set)",
-      "type": "string",
-      "pattern": "^$|^[0-9a-f]{16}$"
+      "description": "Default schematic page ID: **an empty string is valid** (real devices have `{\"defaultSheet\":\"\"}`, meaning no default page is set). **Recommended: 16 random lowercase hex characters** (see `TDocUuid`; not hard-validated).",
+      "type": "string"
     }
   },
   "required": [

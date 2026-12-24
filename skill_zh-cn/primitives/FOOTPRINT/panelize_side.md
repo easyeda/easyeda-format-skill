@@ -8,11 +8,11 @@
 
 ⚠️ **不要往示例里补 `direction`**：真实样本的 `horizontalSize` / `verticalSize` 里都没有该键，
 区分水平/垂直靠的是它在 PANELIZE 里的**位置**（`horizontalSize` 还是 `verticalSize`）。
-解码端会自己往里注入一个 `direction` 字段（水平注入 `0`、垂直注入 `1`），
+读取端会自己往里注入一个 `direction` 字段（水平注入 `0`、垂直注入 `1`），
 所以**读盘时不要依赖这个键**。
 
 在 PCB / 封装文档里，它是 [TPanelize](./panelize.md) 的 `horizontalSize` / `verticalSize` 两个字段的载体；
-其 `id`（如单独出现在盘上）形态见 [TElementId](../REFERENCE/t-element-id.md)（普通形态为随机 16 位十六进制）。
+其 `id`（如单独出现在盘上）形态见 [TElementId](../REFERENCE/t-element-id.md)（普通形态为随机生成的 16 个小写十六进制字符）。
 
 ## 字段
 

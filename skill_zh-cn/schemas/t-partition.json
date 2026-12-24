@@ -11,7 +11,7 @@
       "type": "string"
     },
     "path": {
-      "description": "分区形状（**复杂多边形**，即 `TPcbComplexPolygon`）：外层数组的每个元素是一条子路径，\n每个元素本身又是一个单多边形（`TPcbSinglePolygon`）。\n\n读法为 **【外轮廓 + 内洞】**，且**只取首个子路径**\n（解码器的 `finish()` 会执行 `path = path[0]`，后续内洞当前不会被使用）。",
+      "description": "分区形状（**复杂多边形**，即 `TPcbComplexPolygon`）：外层数组的每个元素是一条子路径，\n每个元素本身又是一个单多边形（`TPcbSinglePolygon`）。\n\n读法为 **【外轮廓 + 内洞】**，且**只取首个子路径**\n（读取时只取首个子路径，后续内洞当前不会被使用）。",
       "type": "array"
     }
   },
@@ -20,5 +20,5 @@
     "fileUuid",
     "path"
   ],
-  "description": "分区\n\nPCB 域的**分区**，一行一条（`type:\"PARTITION\"`）：把一块 PCB 划分为若干区域，\n每个区域对应一份**独立的子 PCB 文档**，用来按模块拆分设计 ——\n子图可以单独打开编辑，也可以再合回主图。\n\n图元通过各自的 `partitionId` 认领所属分区；分区这一侧则靠 `fileUuid` 认领子图\n（子文档的文档头 `uuid` 与它相等时，才说明「本图是那个分区的子图」）。\n\nid 由编辑器生成（随机 16 位十六进制），形态见 `TElementId`。"
+  "description": "分区\n\nPCB 域的**分区**，一行一条（`type:\"PARTITION\"`）：把一块 PCB 划分为若干区域，\n每个区域对应一份**独立的子 PCB 文档**，用来按模块拆分设计 ——\n子图可以单独打开编辑，也可以再合回主图。\n\n图元通过各自的 `partitionId` 认领所属分区；分区这一侧则靠 `fileUuid` 认领子图\n（子文档的文档头 `uuid` 与它相等时，才说明「本图是那个分区的子图」）。\n\nid 由编辑器生成（随机生成的 16 个小写十六进制字符），形态见 `TElementId`。"
 }

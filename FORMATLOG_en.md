@@ -4,6 +4,44 @@ This file summarizes the file-format(V3+) changes between generations of EasyEDA
 
 ---
 
+## 2026-12-24
+
+V4 validation relaxation and color-encoding extensions: id hard checks become recommendations, a batch of fields allows null, PCB special colors accept 8-digit hex.
+
+### Hard id checks relaxed to recommendations
+
+- `DOCHEAD.client`, `LINE.lineGroup`, table-cell `id` (both `TTableCell` and `TSchTable.tableCell[]`), and `CONFIG`'s `defaultSheet` used to be hard-validated in the Schema with a 16-hex-character pattern; the pattern is now removed
+- New wording for `client`: "a string with no length/charset restriction; **recommended** 16 random lowercase hex characters"
+- New wording for `lineGroup`: the recommended form is `TElementId` (16 lowercase hex characters) but it is **not hard-enforced**; an empty string or `null` is allowed, and an id pointing nowhere makes the `LINE` fall back to its default style
+- Wording across the corpus is now "16 random lowercase hex characters (`[0-9a-f]`)"; keep writing the recommended form when generating data
+
+### A batch of fields relaxed to nullable (`null` = not set)
+
+- Across 19 schemas, field `type` widened from `"string"` / `"boolean"` / `"number"` to forms like `["string","null"]`; `required` unchanged everywhere
+- Schematic side: `ATTR` `value` / `keyVisible` / `valueVisible`, `rotation` on shapes (`null` treated as `0`), fields of `CIRCLE` / `ELLIPSE` / `RECT` / `TEXT` and `FONT_STYLE`
+- PCB / panel side: batches of fields in `PAD`, `ATTR`, `IMAGE`, `STRING`, `DIMENSION`, `FILL`, `POLY`, `SHELL_ENTITY`, `PANELIZE` / `PANELIZE_STAMP`, `LAYER_PHYS`, `PAD_NET`, `TM_PCB_COMPONENT` and others
+- Enums gained `null` too: the text-alignment `align` enum (nine positions, in `FONT_STYLE.align` and the `text.align` of text primitives) and `SHELL_ENTITY.entityBelong` — `null` means not set / use the default
+
+### PCB special colors accept 8-digit hex (with alpha)
+
+- The `specialColor` family (`NET` / `ATTR` / `DIMENSION` / `FILL` / `IMAGE` / `POLY` / `STRING` / `TM_PCB_COMPONENT`) widened its pattern from `^$|^#RRGGBB$` to `^$|^#RRGGBB$|^#RRGGBBAA$`
+- The last two hex digits of `#RRGGBBAA` are alpha; the fields are nullable and `null` means "no special color"
+
+### D3 attribute colors accept color names
+
+- `D3_ATTRIBUTE` `boardColor` / `sprayColor` widened from `^$|^#RRGGBB$` to `^$|^#RRGGBB$|^[A-Za-z]+$`, so a bare color name (like `white` on panel canvases) is now valid
+
+### Panel-side color patterns re-anchored
+
+- The old patterns of `AUXLINE.color`, `PANEL_CANVAS.coverColor` / `backgroundColor`, and the `strokeColor` / `fillColor` of `PANEL_POLY` / `PANEL_STRING` were written as `^(A)|(B)|(C)|$` — the top-level `|$` alternative made them **match any string**, so the check was a no-op
+- They are now rewritten properly anchored as `^$|^A$|^B$|^C$`; the allowed value set is unchanged (empty string / `#RRGGBB` / `rgb(...)` / `cmyk(...)`), but validation actually bites — do not rely on junk values passing
+
+### Validators synced
+
+- `validate.js` / `validate-source.js` updated along with the schemas and wording above
+
+---
+
 ## 2026-12-04
 
 V4 detail additions: snap scope, degenerate primitives and optional fields.

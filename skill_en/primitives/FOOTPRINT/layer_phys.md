@@ -20,10 +20,10 @@ expressing it only in this type; do not infer who is above whom from the layer c
 
 | Field | Type | Required | Constraints | Description |
 |------|------|------|------|------|
-| material | `string` | ✓ | - | Layer material |
-| thickness | `number` | ✓ | - | Core / dielectric layer thickness: **on-disk value = internal thickness (mm) × 10, i.e. the disk uses 0.1 mm as the unit** (encode `toFix(thickness * 10, 3)`, decode `thickness / 10`). Example: `1.4` = 0.14 mm (copper foil), `12.6` = 1.26 mm (FR-4 core). ⚠️ Note the difference from the other length fields in the file — those are mil; this field is in the mm system. |
-| permittivity | `number` | ✓ | - | Dielectric constant |
-| lossTangent | `number` | ✓ | - | Loss tangent |
+| material | `string \| null` | ✓ | - | Layer material. `null` means no material is configured for this layer. |
+| thickness | `number` | ✓ | - | Core / dielectric layer thickness: **on-disk value = internal thickness (mm) × 10, i.e. the disk uses 0.1 mm as the unit**. Example: `1.4` = 0.14 mm (copper foil), `12.6` = 1.26 mm (FR-4 core). ⚠️ Note the difference from the other length fields in the file — those are mil; this field is in the mm system. |
+| permittivity | `number \| null` | ✓ | - | Dielectric constant. `null` means no dielectric constant is configured for this layer. |
+| lossTangent | `number \| null` | ✓ | - | Loss tangent. `null` means no loss tangent is configured for this layer. |
 | isKeepIsland | `boolean` | ✓ | - | Whether the inner plane keeps islands |
 | zIndex | `number` | ✓ | - | Order value |
 

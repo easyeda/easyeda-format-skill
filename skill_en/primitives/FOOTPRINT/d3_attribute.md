@@ -22,8 +22,8 @@ The id is the **fixed singleton name** `"D3_ATTRIBUTE"` (for **fixed singleton i
 | materials | `string` | ✓ | - | Substrate material |
 | silkTechnology | `string` | ✓ | - | Silkscreen process |
 | backgroundColor | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$ | Background color |
-| boardColor | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$ | Board color |
-| sprayColor | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$ | Pad plating |
+| boardColor | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^[A-Za-z]+$ | Board color. The value may be a hex color or a color name (e.g. `"blue"`). |
+| sprayColor | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^[A-Za-z]+$ | Pad plating. The value may be a hex color or a color name (e.g. `"gold"`). |
 | layerExpose | `number` | ✓ | - | Layer spread |
 | substrateHeight | `number` | ✓ | - | Height of the PCB relative to the shell bottom face: **unit mm**. ⚠️ Both read and write **do no ×10 / ÷10 conversion** (encode `D3AttributeEncode` returns as-is, decode `D3AttributeDecode` takes it directly); the on-disk value is the mm value (e.g. `1.6` = 1.6 mm). |
 
@@ -43,8 +43,8 @@ The id is the **fixed singleton name** `"D3_ATTRIBUTE"` (for **fixed singleton i
 | required | ERROR | `layerExpose`: required field |
 | required | ERROR | `substrateHeight`: required field |
 | pattern | ERROR | `backgroundColor`: pattern: ^$\|^#[0-9A-Fa-f]{6}$ |
-| pattern | ERROR | `boardColor`: pattern: ^$\|^#[0-9A-Fa-f]{6}$ |
-| pattern | ERROR | `sprayColor`: pattern: ^$\|^#[0-9A-Fa-f]{6}$ |
+| pattern | ERROR | `boardColor`: pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^[A-Za-z]+$ |
+| pattern | ERROR | `sprayColor`: pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^[A-Za-z]+$ |
 
 ## Related Primitives
 

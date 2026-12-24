@@ -19,7 +19,7 @@
 `["FOOTPRINT_NET", 元件 id, 封装内局部 id]`，三段各有含义（见 [TKeyedElementId](../REFERENCE/t-keyed-element-id.md)）：
 **第 1 段** `"FOOTPRINT_NET"` 是固定前缀；**第 2、3 段**分别是 `componentId` 与 `primitiveId`。
 ⚠️ **这两段只存在于 id 里，载荷里不会再写一遍** —— 写盘时先把它们编进 id、再从载荷里删掉，
-读盘时由解码端从 id 回填。**别按「16 位 hex」去认它的 id，它是个 JSON 数组串**。
+读盘时从 id 回填。**别按「16 个小写十六进制字符」去认它的 id，它是个 JSON 数组串**。
 
 ## 字段
 

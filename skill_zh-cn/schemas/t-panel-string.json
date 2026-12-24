@@ -32,7 +32,7 @@
       "type": "boolean"
     },
     "cover": {
-      "description": "是否加盖遮盖层：0/1 的布尔开关（属性面板的 Cover），与透明度无关。\n透明度见 transScope/transPrint/transWhite，遮盖颜色见 `TPanelCanvas` 的 `coverColor`",
+      "description": "是否加盖遮盖层：0/1 的布尔开关（属性面板的 Cover），与透明度无关。\n透明度见 transScope/transPrint/transWhite，遮盖颜色见 `TPanelCanvas` 的 `coverColor`。\n`null` 表示未设置（按默认遮盖设置处理）",
       "type": [
         "number",
         "null"
@@ -106,7 +106,7 @@
     "strokeColor": {
       "description": "颜色",
       "type": "string",
-      "pattern": "^(#[0-9A-Fa-f]{6})|(rgb\\(\\d{1,3},\\d{1,3},\\d{1,3}\\))|(cmyk\\(\\d{1,3},\\d{1,3},\\d{1,3},\\d{1,3}\\))|$"
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$|^rgb\\(\\d{1,3},\\d{1,3},\\d{1,3}\\)$|^cmyk\\(\\d{1,3},\\d{1,3},\\d{1,3},\\d{1,3}\\)$"
     },
     "opacity": {
       "description": "不透明度：0 - 1",
@@ -115,7 +115,7 @@
       "maximum": 1
     },
     "matrix": {
-      "description": "变换矩阵：口径同 `TPanelPoly` 的 `matrix`\n\n⚠️ **STRING 同样没有 `x` / `y`，图元位置只在本矩阵的平移分量（第 5 / 6 元）里**——\n写纯平移用 `[1, 0, x, 0, 1, y]`（会经 Y 镜像共轭）；旋转 / 缩放也在矩阵中。",
+      "description": "变换矩阵：口径同 `TPanelPoly` 的 `matrix`\n\n⚠️ **STRING 同样没有 `x` / `y`，图元位置只在本矩阵的平移分量（第 5 / 6 元）里**——\n写纯平移用 `[1, 0, x, 0, 1, y]`（会经 Y 镜像共轭）；旋转 / 缩放也在矩阵中。\n`null` 表示无变换（按单位矩阵处理）",
       "type": [
         "array",
         "null"
@@ -147,14 +147,14 @@
       }
     },
     "transPrint": {
-      "description": "自定义打印层不透明度（可选）：被控制范围选中，默认 0.3，未选中，默认 0，范围 0~1",
+      "description": "自定义打印层不透明度（可选）：被控制范围选中，默认 0.3，未选中，默认 0，范围 0~1。`null` 表示未设置（按默认值处理）",
       "type": [
         "number",
         "null"
       ]
     },
     "transWhite": {
-      "description": "自定义遮盖层不透明度（可选）：被控制范围选中，默认 0.3，未选中，默认 0，范围 0~1",
+      "description": "自定义遮盖层不透明度（可选）：被控制范围选中，默认 0.3，未选中，默认 0，范围 0~1。`null` 表示未设置（按默认值处理）",
       "type": [
         "number",
         "null"
@@ -183,5 +183,5 @@
     "strokes",
     "path"
   ],
-  "description": "面板文字\n\n面板族（PANEL / PANEL_LIB）里的**文字图元**，一行一条（`type:\"STRING\"`）。\n内容在 `value`，字体族 / 字号 / 粗斜体 / 下划线 / 对齐都在自身字段里；\n文字颜色走 `strokeColor`（本类型没有独立的填充色字段）。\n\n⚠️ 与 `TPanelPoly` 一样**没有 `x` / `y`**，位置只在 `matrix` 的平移分量里；`rotation` 是控制点角度。\n\n`path` 是**字形轮廓的缓存**：把文字预先展开成路径，解析端**不加载字体也能渲染**。\n注意它是字体轮廓、不是用户绘制的图形，轮廓环**不按字切分**（一个带内洞的字符本身就会占多个元素）。\n\n行外壳的 `id` 口径同 `TPanelPoly`，也是 `TElementId` 的面板形态（`e` + 16 位小写十六进制、共 17 字符）。"
+  "description": "面板文字\n\n面板族（PANEL / PANEL_LIB）里的**文字图元**，一行一条（`type:\"STRING\"`）。\n内容在 `value`，字体族 / 字号 / 粗斜体 / 下划线 / 对齐都在自身字段里；\n文字颜色走 `strokeColor`（本类型没有独立的填充色字段）。\n\n⚠️ 与 `TPanelPoly` 一样**没有 `x` / `y`**，位置只在 `matrix` 的平移分量里；`rotation` 是控制点角度。\n\n`path` 是**字形轮廓的缓存**：把文字预先展开成路径，解析端**不加载字体也能渲染**。\n注意它是字体轮廓、不是用户绘制的图形，轮廓环**不按字切分**（一个带内洞的字符本身就会占多个元素）。\n\n行外壳的 `id` 口径同 `TPanelPoly`，也是 `TElementId` 的面板形态（`e` + 16 个小写十六进制字符、共 17 字符）。"
 }

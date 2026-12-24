@@ -7,7 +7,7 @@
       "type": "string"
     },
     "zIndex": {
-      "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）",
+      "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）。`null` 表示未设置",
       "type": [
         "number",
         "null"
@@ -29,5 +29,5 @@
   "required": [
     "zIndex"
   ],
-  "description": "导线组\n\n【联动增删·必须成组操作】与 BUS 同构：WIRE 与其成员 LINE、成员 ATTR 是**同一生命周期**：\n**新增 WIRE 时必须一并写出它的 LINE；删除 WIRE 时必须一并删除它的 LINE 与 ATTR**。\n`lineGroup` 是必填字段，成员 LINE 无法脱离组独立存在，只删 WIRE 会留下悬空引用。\n\n成员类型只列 `TSchLine`：`ATTR` **亦属同一生命周期**（要一并增删），但它是经 `parentId`\n指向本组 id 的（**`ATTR` 上没有 `lineGroup`**），**不走 `lineGroup`**，故不算成员类型。\n\n本行的 `id` 由编辑器生成（随机 16 位小写十六进制），成员 LINE 的 `lineGroup` 就指向它；\n图元 id 的几类形态与判别见 `TElementId`。"
+  "description": "导线组\n\n【联动增删·必须成组操作】与 BUS 同构：WIRE 与其成员 LINE、成员 ATTR 是**同一生命周期**：\n**新增 WIRE 时必须一并写出它的 LINE；删除 WIRE 时必须一并删除它的 LINE 与 ATTR**。\n`lineGroup` 是必填字段，成员 LINE 无法脱离组独立存在，只删 WIRE 会留下悬空引用。\n\n成员类型只列 `TSchLine`：`ATTR` **亦属同一生命周期**（要一并增删），但它是经 `parentId`\n指向本组 id 的（**`ATTR` 上没有 `lineGroup`**），**不走 `lineGroup`**，故不算成员类型。\n\n本行的 `id` 由编辑器生成（随机生成的 16 个小写十六进制字符），成员 LINE 的 `lineGroup` 就指向它；\n图元 id 的几类形态与判别见 `TElementId`。"
 }

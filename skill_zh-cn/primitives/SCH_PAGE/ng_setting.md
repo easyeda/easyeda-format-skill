@@ -14,7 +14,7 @@
 `currentSetting` / `startDisable`。
 ⚠️ 参数取值是**带单位的字符串**（如 `500`、`5G`、`25m`）而不是数字；`dcSetting.sourceStatus`
 的极性也容易记反（见字段说明）。
-外壳的 `id` **固定为类型名 `NG_SETTING`**（同 CANVAS），不是随机 16 位十六进制；
+外壳的 `id` **固定为类型名 `NG_SETTING`**（同 CANVAS），不是随机生成的 16 个小写十六进制字符；
 这类固定单例 id 的形态与判别见 [TSingletonElementId](../REFERENCE/t-singleton-element-id.md)。
 
 ## 字段

@@ -61,7 +61,7 @@ All data is line-oriented; each line has an outer frame and an inner payload:
 
 **Outer frame** (eventual-consistency framework):
 - `type`: primitive type name (e.g. LINE, PAD, VIA)
-- `id`: unique identifier. Ordinary primitives use a 16-hex random string; singleton atoms (META / CANVAS / UNIVERSAL, …) use the type name directly; FONT uses the font key and BLOB the content hash
+- `id`: unique identifier. Ordinary primitives use 16 random lowercase hex characters (`[0-9a-f]`, 64 random bits); singleton atoms (META / CANVAS / UNIVERSAL, …) use the type name directly; FONT uses the font key and BLOB the content hash
 - `ticket`: logical clock (increasing integer). **A DOCHEAD line has no `id`**; its outer frame has only `type` and `ticket` — `ticket` is chosen by the writer, and the eprj3 save path writes it (`ProConsistencyManager` does `JSON.stringify({ type: DOCHEAD, ticket })`, and the parser `ProOuterParser` reads it back)
 
 **Inner payload**: the attribute values of the primitive; each primitive has its own field definition.
@@ -134,16 +134,16 @@ DOCHEAD is the first line of every document and defines its type and metadata.
 | Field | Type | Required | Description |
 |-------|------|----------|-------------|
 | docType | string | ✓ | document type, e.g. `SCH_PAGE`, `PCB`, `SYMBOL`, `FOOTPRINT` |
-| client | string | ✓ | client id - **16 lowercase hex characters** (e.g. `1f0f511a4641034c`); may be user-specified, otherwise inferred by the AI |
-| uuid | string | ✓ | document unique id - **16 lowercase hex characters**; may be user-specified, otherwise inferred by the AI |
+| client | string | ✓ | client id - **16 random lowercase hex characters** (e.g. `1f0f511a4641034c`); may be user-specified, otherwise inferred by the AI |
+| uuid | string | ✓ | document unique id - **16 random lowercase hex characters**; may be user-specified, otherwise inferred by the AI |
 | updateTime | number | - | update timestamp (ms) - may be user-specified, otherwise inferred by the AI (current time) |
 | version | string | - | version number - may be user-specified, otherwise inferred by the AI (usually equal to updateTime) |
 
 **User-supplied field rules**:
-- If the user supplies `client`, `uuid`, `updateTime` or `version` in the request, use it (`client` / `uuid` must still be 16 lowercase hex characters)
+- If the user supplies `client`, `uuid`, `updateTime` or `version` in the request, use it (`client` / `uuid` must still be 16 random lowercase hex characters)
 - If not supplied, the AI infers reasonable defaults:
-  - `client`: generate 16 lowercase hex characters
-  - `uuid`: generate 16 lowercase hex characters
+  - `client`: generate 16 random lowercase hex characters
+  - `uuid`: generate 16 random lowercase hex characters
   - `updateTime`: use the current timestamp (ms)
   - `version`: same as `updateTime`
 
@@ -152,7 +152,7 @@ DOCHEAD is the first line of every document and defines its type and metadata.
 {"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","client":"1f0f511a4641034c","uuid":"81ace96648894616","updateTime":1777537222142,"version":"1777537222142"}|
 ```
 
-**Example (user-supplied client, still 16 lowercase hex characters)**:
+**Example (user-supplied client, still 16 random lowercase hex characters)**:
 ```json
 {"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","client":"a1b2c3d4e5f60718","uuid":"81ace96648894616","updateTime":1777537222142,"version":"1777537222142"}|
 ```

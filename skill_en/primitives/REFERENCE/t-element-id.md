@@ -15,13 +15,13 @@ something in **another document**.
 
 ## What the ordinary form looks like
 
-**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real
+**Recommended: 16 random lowercase hex characters** (`[0-9a-f]`, i.e. 64 random bits; not hard-validated; generated when the editor creates a primitive). Real
 samples: `"16b7c4a1e9d2b6f8"`, `"8b7c91be5468b266"`, `"31ee47e9fc35d6f0"`.
 In the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `"e79b342e010515f9e"`).
 
 ## Given an id, how to tell which kind it is
 
-1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;
+1. **Exactly 16 `[0-9a-f]` characters** (recommended form, randomly generated, not hard-validated; the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;
 2. **Starts with `[`** → **keyed id**, see [TKeyedElementId](./t-keyed-element-id.md);
 3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see [TSingletonElementId](./t-singleton-element-id.md);
 4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see [TCompositeElementId](./t-composite-element-id.md) (its second half has separate semantics, see [TLocalElementId](./t-local-element-id.md)).

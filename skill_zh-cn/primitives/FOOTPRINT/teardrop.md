@@ -16,7 +16,7 @@ MODIFY / DELETE 后派发删除；`keepTear` 为真时除外）。
 【联动增删·必须成组操作】泪滴由 `refs` 指向它依附的焊盘/过孔/走线，是**从属数据**：
 **被它引用的图元被删除时，必须把泪滴一并删除**（不能留下悬空的 refs）。
 
-id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](../REFERENCE/t-element-id.md)。
+id 由编辑器生成（随机生成的 16 个小写十六进制字符），形态见 [TElementId](../REFERENCE/t-element-id.md)。
 
 ## 字段
 

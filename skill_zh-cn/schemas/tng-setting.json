@@ -460,5 +460,5 @@
     "currentSetting",
     "startDisable"
   ],
-  "description": "仿真图页 - 仿真设置\n\n**仿真图页专有的仿真设置**，一个仿真页只有一行（`type:\"NG_SETTING\"`）：把 AC / DC / TR 三类基础\n分析的参数、蒙特卡洛（`mcSetting`）与最坏情况（`wcSetting`）两类统计分析设置、当前选中的分析\n类型（`currentSetting`）以及各分析启动按钮的禁用状态收在一处。\n\n载荷含 7 个字段：`acSetting` / `dcSetting` / `trSetting` / `mcSetting` / `wcSetting` /\n`currentSetting` / `startDisable`。\n⚠️ 参数取值是**带单位的字符串**（如 `500`、`5G`、`25m`）而不是数字；`dcSetting.sourceStatus`\n的极性也容易记反（见字段说明）。\n外壳的 `id` **固定为类型名 `NG_SETTING`**（同 CANVAS），不是随机 16 位十六进制；\n这类固定单例 id 的形态与判别见 `TSingletonElementId`。"
+  "description": "仿真图页 - 仿真设置\n\n**仿真图页专有的仿真设置**，一个仿真页只有一行（`type:\"NG_SETTING\"`）：把 AC / DC / TR 三类基础\n分析的参数、蒙特卡洛（`mcSetting`）与最坏情况（`wcSetting`）两类统计分析设置、当前选中的分析\n类型（`currentSetting`）以及各分析启动按钮的禁用状态收在一处。\n\n载荷含 7 个字段：`acSetting` / `dcSetting` / `trSetting` / `mcSetting` / `wcSetting` /\n`currentSetting` / `startDisable`。\n⚠️ 参数取值是**带单位的字符串**（如 `500`、`5G`、`25m`）而不是数字；`dcSetting.sourceStatus`\n的极性也容易记反（见字段说明）。\n外壳的 `id` **固定为类型名 `NG_SETTING`**（同 CANVAS），不是随机生成的 16 个小写十六进制字符；\n这类固定单例 id 的形态与判别见 `TSingletonElementId`。"
 }

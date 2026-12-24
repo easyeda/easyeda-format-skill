@@ -13,7 +13,7 @@
 
 | 字段 | 类型 | 必需 | 约束 | 说明 |
 |------|------|------|------|------|
-| id | `string` | ✓ | pattern: ^[0-9a-f]{16}$ | 唯一编号 |
+| id | `string` | ✓ | - | 唯一编号。**推荐**形态见 [TElementId](./t-element-id.md)（16 个随机小写十六进制字符，不强制校验） |
 | value | `string` | ✓ | - | 内容 |
 | rowIndex | `number` | ✓ | min: 0 | 行 |
 | columnIndex | `number` | ✓ | min: 0 | 列 |
@@ -25,7 +25,7 @@
 | leftStyle | `TLineStyle` | ✓ | - | 边框线形样式（左） |
 | fontStyle | `TTableFontStyle` | ✓ | - | 字体样式 |
 | lineHeight | `number \| null` | ✓ | min: 0 | 行高倍数：相对字号的倍数（默认 1.2），实际行高 = lineHeight × fontSize；null 表示用主题默认 （**写入端未设置时即产出 `null`**，判空一律用 `== null`） ⚠️ **它不是长度、没有单位**——别拿「0.01 inch」之类的口径去乘它。 |
-| zIndex | `number \| null` | ✓ | - | 单元格独立层序：控制同一表格内各单元格的叠放次序 |
+| zIndex | `number \| null` | ✓ | - | 单元格独立层序：控制同一表格内各单元格的叠放次序。`null` 表示未设置 |
 
 ## JSON Schema
 
@@ -48,7 +48,6 @@
 | required | ERROR | `fontStyle`: 必需字段 |
 | required | ERROR | `lineHeight`: 必需字段 |
 | required | ERROR | `zIndex`: 必需字段 |
-| pattern | ERROR | `id`: 匹配模式: ^[0-9a-f]{16}$ |
 | minimum | ERROR | `rowIndex`: 最小值: 0 |
 | minimum | ERROR | `columnIndex`: 最小值: 0 |
 | minimum | ERROR | `rowSpan`: 最小值: 1 |

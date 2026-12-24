@@ -3,11 +3,11 @@
   "type": "object",
   "properties": {
     "groupId": {
-      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Recommended: 16 random lowercase hex characters** (`[0-9a-f]`, i.e. 64 random bits; not hard-validated; generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]` characters** (recommended form, randomly generated, not hard-validated; the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
       "type": "string"
     },
     "zIndex": {
-      "description": "Stacking order within the same layer: a render sort key; the smaller the value, the lower it is (the format has no height semantics)",
+      "description": "Stacking order within the same layer: a render sort key; the smaller the value, the lower it is (the format has no height semantics). `null` means unset",
       "type": [
         "number",
         "null"
@@ -30,7 +30,7 @@
       "type": "boolean"
     },
     "parentId": {
-      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Random 16 lowercase hex characters** (generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]`** (the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
+      "description": "Primitive id (**ordinary form**) — the `id` of one line in this document\n\n⚠️ **This type is not a format primitive** (this file only describes how ids are written); it\n**occupies no data line**.\n\nThat is the `id` in the line shell `{\"type\":…,\"id\":…,\"ticket\":…}`, **unique within the\ndocument**. Stored when referencing **a line in this document**; use `TDocUuid` to reference\nsomething in **another document**.\n\n## What the ordinary form looks like\n\n**Recommended: 16 random lowercase hex characters** (`[0-9a-f]`, i.e. 64 random bits; not hard-validated; generated when the editor creates a primitive). Real\nsamples: `\"16b7c4a1e9d2b6f8\"`, `\"8b7c91be5468b266\"`, `\"31ee47e9fc35d6f0\"`.\nIn the panel domain it **carries an `e` prefix and is 17 characters** (e.g. `\"e79b342e010515f9e\"`).\n\n## Given an id, how to tell which kind it is\n\n1. **Exactly 16 `[0-9a-f]` characters** (recommended form, randomly generated, not hard-validated; the panel form is `e` + 16) → this type (ordinary form), **most primitives are it**;\n2. **Starts with `[`** → **keyed id**, see `TKeyedElementId`;\n3. **Is a type name, or contains underscores / uppercase letters** → **fixed singleton id**, see `TSingletonElementId`;\n4. **Clearly longer and prefixed by some primitive id** → **composite id** (sub-primitive inside a footprint), see `TCompositeElementId` (its second half has separate semantics, see `TLocalElementId`).\n\n⚠️ **Do not treat \"16 hex characters\" as a validation rule**: ids in 2.0 migrated data are short\nstrings like `ie0` / `ie1` / `e3`, and fixed-singleton and keyed ids do not match either —\nhard-validating legacy data by length or character set will always misfire.",
       "type": "string"
     },
     "key": {
@@ -38,16 +38,25 @@
       "type": "string"
     },
     "value": {
-      "description": "Attribute Value\n⚠️ `~` is an **overline marker**, used to indicate **low level (active low)**:\n- Prefix a text with one `~` (e.g. `~CS`) — everything from the `~` to the end of the line is displayed with an overline;\n- Use in pairs (e.g. `~RST~`) — only the text between the two `~` gets an overline; a final unclosed `~`\nstill applies an overline to the end of the line; multi-line text is paired **per line**.\n`~` itself is not displayed, but **the original text is kept in `value`** (net-name comparison / export still uses the original with `~`).\nScope of effect (3.0): **pin names** `Pin Name`, and the `Name` / `Global Net Name` of **net labels / net ports / net flags**;\na `~` in ordinary attribute values does not render an overline.",
-      "type": "string"
+      "description": "Attribute Value\n⚠️ `~` is an **overline marker**, used to indicate **low level (active low)**:\n- Prefix a text with one `~` (e.g. `~CS`) — everything from the `~` to the end of the line is displayed with an overline;\n- Use in pairs (e.g. `~RST~`) — only the text between the two `~` gets an overline; a final unclosed `~`\nstill applies an overline to the end of the line; multi-line text is paired **per line**.\n`~` itself is not displayed, but **the original text is kept in `value`** (net-name comparison / export still uses the original with `~`).\nScope of effect (3.0): **pin names** `Pin Name`, and the `Name` / `Global Net Name` of **net labels / net ports / net flags**;\na `~` in ordinary attribute values does not render an overline.\n`null` means the attribute value is unset.",
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "keyVisible": {
-      "description": "Whether to show Key",
-      "type": "boolean"
+      "description": "Whether to show Key. `null` means unset and the default display policy applies.",
+      "type": [
+        "boolean",
+        "null"
+      ]
     },
     "valueVisible": {
-      "description": "Whether to show Value",
-      "type": "boolean"
+      "description": "Whether to show Value. `null` means unset and the default display policy applies.",
+      "type": [
+        "boolean",
+        "null"
+      ]
     },
     "x": {
       "description": "Position X: the position of an attribute that has never been shown is fixed at null (0.01 inch)",
@@ -64,8 +73,11 @@
       ]
     },
     "rotation": {
-      "description": "Rotation angle (in degrees, **counter-clockwise positive**), rotating around the position",
-      "type": "number",
+      "description": "Rotation angle (in degrees, **counter-clockwise positive**), rotating around the position. `null` means unset and is treated as `0`.",
+      "type": [
+        "number",
+        "null"
+      ],
       "minimum": 0,
       "maximum": 360
     },
@@ -91,35 +103,35 @@
       ]
     },
     "fontFamily": {
-      "description": "Font family",
+      "description": "Font family. `null` means the default font is used",
       "type": [
         "string",
         "null"
       ]
     },
     "fontSize": {
-      "description": "Font size, in the same unit as coordinates",
+      "description": "Font size, in the same unit as coordinates. `null` means the default size is used",
       "type": [
         "number",
         "null"
       ]
     },
     "underline": {
-      "description": "Whether to add underline",
+      "description": "Whether to add underline. `null` means unset (no underline by default)",
       "type": [
         "boolean",
         "null"
       ]
     },
     "italic": {
-      "description": "Whether italic",
+      "description": "Whether italic. `null` means unset (not italic by default)",
       "type": [
         "boolean",
         "null"
       ]
     },
     "fontWeight": {
-      "description": "Whether bold",
+      "description": "Whether bold. `null` means unset (not bold by default)",
       "type": [
         "boolean",
         "null"
@@ -127,7 +139,10 @@
     },
     "align": {
       "description": "Alignment mode",
-      "type": "string",
+      "type": [
+        "string",
+        "null"
+      ],
       "enum": [
         "LEFT_BOTTOM",
         "CENTER_BOTTOM",
@@ -137,7 +152,8 @@
         "RIGHT_MIDDLE",
         "LEFT_TOP",
         "CENTER_TOP",
-        "RIGHT_TOP"
+        "RIGHT_TOP",
+        null
       ],
       "enumDescriptions": {
         "LEFT_BOTTOM": "Left bottom",
@@ -152,7 +168,7 @@
       }
     },
     "strikeout": {
-      "description": "Whether to add strikethrough. This key is systematically missing in legacy real-world exports, so this type marks it optional (other field semantics are the same as `FontStyleBase.strikeout`).",
+      "description": "Whether to add strikethrough. `null` means unset (no strikethrough by default); this key is missing in some exports, so this type marks it optional (other field semantics are the same as `FontStyleBase.strikeout`).",
       "type": [
         "boolean",
         "null"

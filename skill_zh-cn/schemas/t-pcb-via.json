@@ -18,7 +18,7 @@
       ]
     },
     "zIndex": {
-      "description": "同层叠放次序；**VIA 的编码端没有 ZIndex 分支**（`FormatConfig` 有槽位、\n`ViaEncode.getData` 没有 case），写盘不产出本键，故标为可选。",
+      "description": "同层叠放次序；**写盘不产出本键**，故标为可选。`null` 表示未设置。",
       "type": [
         "number",
         "null"
@@ -101,5 +101,5 @@
     "topSolderExpansion",
     "bottomSolderExpansion"
   ],
-  "description": "过孔\n\nPCB / 封装域里的**过孔**，一行一条（`type:\"VIA\"`）：打通层与层，把不同层的铜连起来。\n\n同为过孔，按**起止层**分为**通孔 / 盲孔 / 埋孔**三类（起止层由 `ruleName`\n指向的设计规则决定）；另有一类用于加固的**缝合孔**。\n\n⚠️ 它**不属于任何单一层**，所以本类型特意去掉了 `layerId` —— 它的「层」\n是上面那条规则里的起始层与结束层。\n\nid 由编辑器生成（随机 16 位十六进制），形态见 `TElementId`。"
+  "description": "过孔\n\nPCB / 封装域里的**过孔**，一行一条（`type:\"VIA\"`）：打通层与层，把不同层的铜连起来。\n\n同为过孔，按**起止层**分为**通孔 / 盲孔 / 埋孔**三类（起止层由 `ruleName`\n指向的设计规则决定）；另有一类用于加固的**缝合孔**。\n\n⚠️ 它**不属于任何单一层**，所以本类型特意去掉了 `layerId` —— 它的「层」\n是上面那条规则里的起始层与结束层。\n\nid 由编辑器生成（随机生成的 16 个小写十六进制字符），形态见 `TElementId`。"
 }

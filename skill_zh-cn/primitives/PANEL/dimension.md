@@ -15,7 +15,7 @@
 ⚠️ 删掉被标注的图元时会被一并删除的只有 `LENGTH-CONSTRAINT` / `LENGTH-MEASUREMENT`；
 `RADIUS-MEASUREMENT` 不在级联扫描范围内，删掉椭圆会**留下悬空的半径标注**。
 
-行外壳的 `id` 是 [TElementId](../REFERENCE/t-element-id.md) 的面板形态（`e` + 16 位小写十六进制、共 17 字符）；
+行外壳的 `id` 是 [TElementId](../REFERENCE/t-element-id.md) 的面板形态（`e` + 16 个小写十六进制字符、共 17 字符）；
 `relationIds` 里存的关联标识同属这一族。
 
 ## 字段
@@ -27,7 +27,7 @@
 | zIndex | `number \| null` | ✓ | default: null | 叠放次序：越大越靠上。检测到重复值时会按图元顺序整体重编号（index+1）， 无重复时原样保留。 **缺省表示是 `null`**（不写 0），读取端把 `null` 当 0 处理。 ⚠️ `null` 与「下限 0」互斥，故本字段**不设下限**，只保留缺省标签。 |
 | valid | `boolean` | ✓ | - | 是否生效 |
 | visible | `boolean` | ✓ | - | 是否可见 |
-| cover | `number \| null` | ✓ | - | 是否加盖遮盖层：0/1 的布尔开关（属性面板的 Cover），与透明度无关。 透明度见 transScope/transPrint/transWhite，遮盖颜色见 [TPanelCanvas](./canvas.md) 的 `coverColor` |
+| cover | `number \| null` | ✓ | - | 是否加盖遮盖层：0/1 的布尔开关（属性面板的 Cover），与透明度无关。 透明度见 transScope/transPrint/transWhite，遮盖颜色见 [TPanelCanvas](./canvas.md) 的 `coverColor`。 `null` 表示未设置（按默认遮盖设置处理） |
 | name | `string` | ✓ | - | 名称 |
 | dimensionType | `string` | ✓ | enum: LENGTH-CONSTRAINT, LENGTH-MEASUREMENT, ANGLE-CONSTRAINT, ANGLE-MEASUREMENT, RADIUS-MEASUREMENT, ANGLE, LENGTH | 尺寸类型： LENGTH-CONSTRAINT 长度约束, LENGTH-MEASUREMENT 长度测量, ANGLE-CONSTRAINT 角度约束, ANGLE-MEASUREMENT 角度测量, RADIUS-MEASUREMENT 半径测量, ANGLE 游离角度, LENGTH 游离长度 注：目前编辑器只实现了 LENGTH-CONSTRAINT / LENGTH-MEASUREMENT / RADIUS-MEASUREMENT / ANGLE / LENGTH 五种，ANGLE-CONSTRAINT 与 ANGLE-MEASUREMENT 尚无消费代码。 |
 | unit | `string` | ✓ | - | 单位（预留，当前未启用）：写盘恒为空串，解析时不读取。 画布显示单位是另一套配置，与本字段无关。 |

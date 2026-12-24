@@ -15,7 +15,7 @@ The project configuration document's META row id is the **fixed singleton name**
 
 | Field | Type | Required | Constraints | Description |
 |------|------|------|------|------|
-| defaultSheet | `string` | ✓ | pattern: ^$\|^[0-9a-f]{16}$ | Default schematic page ID: **an empty string is valid** (real devices have `{"defaultSheet":""}`, meaning no default page is set) |
+| defaultSheet | `string` | ✓ | - | Default schematic page ID: **an empty string is valid** (real devices have `{"defaultSheet":""}`, meaning no default page is set). **Recommended: 16 random lowercase hex characters** (see [TDocUuid](../REFERENCE/t-doc-uuid.md); not hard-validated). |
 
 ## JSON Schema
 
@@ -26,7 +26,6 @@ The project configuration document's META row id is the **fixed singleton name**
 | Rule | Level | Description |
 |------|------|------|
 | required | ERROR | `defaultSheet`: required field |
-| pattern | ERROR | `defaultSheet`: pattern: ^$\|^[0-9a-f]{16}$ |
 
 ## Related Primitives
 

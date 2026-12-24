@@ -3,9 +3,8 @@
   "type": "object",
   "properties": {
     "id": {
-      "description": "Unique id",
-      "type": "string",
-      "pattern": "^[0-9a-f]{16}$"
+      "description": "Unique id. **Recommended form: see `TElementId`** (16 random lowercase hex characters; not hard-validated)",
+      "type": "string"
     },
     "value": {
       "description": "Content",
@@ -390,42 +389,42 @@
           ]
         },
         "fontFamily": {
-          "description": "Font family",
+          "description": "Font family. `null` means the default font is used",
           "type": [
             "string",
             "null"
           ]
         },
         "fontSize": {
-          "description": "Font size, in the same unit as coordinates",
+          "description": "Font size, in the same unit as coordinates. `null` means the default size is used",
           "type": [
             "number",
             "null"
           ]
         },
         "strikeout": {
-          "description": "Whether to add strikethrough",
+          "description": "Whether to add strikethrough. `null` means unset (no strikethrough by default)",
           "type": [
             "boolean",
             "null"
           ]
         },
         "underline": {
-          "description": "Whether to add underline",
+          "description": "Whether to add underline. `null` means unset (no underline by default)",
           "type": [
             "boolean",
             "null"
           ]
         },
         "italic": {
-          "description": "Whether italic",
+          "description": "Whether italic. `null` means unset (not italic by default)",
           "type": [
             "boolean",
             "null"
           ]
         },
         "fontWeight": {
-          "description": "Whether bold",
+          "description": "Whether bold. `null` means unset (not bold by default)",
           "type": [
             "boolean",
             "null"
@@ -490,7 +489,7 @@
       "minimum": 0
     },
     "zIndex": {
-      "description": "Cell independent layer order: controls the stacking order of cells within the same table",
+      "description": "Cell independent layer order: controls the stacking order of cells within the same table. `null` means unset",
       "type": [
         "number",
         "null"

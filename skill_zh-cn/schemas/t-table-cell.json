@@ -3,9 +3,8 @@
   "type": "object",
   "properties": {
     "id": {
-      "description": "唯一编号",
-      "type": "string",
-      "pattern": "^[0-9a-f]{16}$"
+      "description": "唯一编号。**推荐**形态见 `TElementId`（16 个随机小写十六进制字符，不强制校验）",
+      "type": "string"
     },
     "value": {
       "description": "内容",
@@ -390,42 +389,42 @@
           ]
         },
         "fontFamily": {
-          "description": "字体名称",
+          "description": "字体名称。`null` 表示使用默认字体",
           "type": [
             "string",
             "null"
           ]
         },
         "fontSize": {
-          "description": "字体大小，与坐标等单位相同",
+          "description": "字体大小，与坐标等单位相同。`null` 表示使用默认字号",
           "type": [
             "number",
             "null"
           ]
         },
         "strikeout": {
-          "description": "是否加删除线",
+          "description": "是否加删除线。`null` 表示未设置（默认不加删除线）",
           "type": [
             "boolean",
             "null"
           ]
         },
         "underline": {
-          "description": "是否加下划线",
+          "description": "是否加下划线。`null` 表示未设置（默认不加下划线）",
           "type": [
             "boolean",
             "null"
           ]
         },
         "italic": {
-          "description": "是否斜体",
+          "description": "是否斜体。`null` 表示未设置（默认不斜体）",
           "type": [
             "boolean",
             "null"
           ]
         },
         "fontWeight": {
-          "description": "是否加粗",
+          "description": "是否加粗。`null` 表示未设置（默认不加粗）",
           "type": [
             "boolean",
             "null"
@@ -490,7 +489,7 @@
       "minimum": 0
     },
     "zIndex": {
-      "description": "单元格独立层序：控制同一表格内各单元格的叠放次序",
+      "description": "单元格独立层序：控制同一表格内各单元格的叠放次序。`null` 表示未设置",
       "type": [
         "number",
         "null"

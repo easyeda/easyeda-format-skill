@@ -14,7 +14,7 @@ PCB / 封装域里的**过孔**，一行一条（`type:"VIA"`）：打通层与�
 ⚠️ 它**不属于任何单一层**，所以本类型特意去掉了 `layerId` —— 它的「层」
 是上面那条规则里的起始层与结束层。
 
-id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](../REFERENCE/t-element-id.md)。
+id 由编辑器生成（随机生成的 16 个小写十六进制字符），形态见 [TElementId](../REFERENCE/t-element-id.md)。
 
 ## 字段
 
@@ -23,7 +23,7 @@ id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](..
 | groupId | [TElementId](../REFERENCE/t-element-id.md) | ✓ | - | 分组编号：相同值的图元属于同一组；**未分组时的取值见下**。 ⚠️ **未分组写的是数字 `0`**（不是字符串 `"0"`）——真实数据里 `"groupId":0` 出现 5 千余次，而 `"groupId":"0"` **一次都没有**；FOOTPRINT 文档下该字段**恒为 0**。 成组时才是字符串（组合 id）；未分组的判定是「`groupId` 为空或 FOOTPRINT 文档」，此时写**数字 0**。 ⚠️ 上方的类型 `string` 比实际形态窄（装不下数字 0）——**放宽类型会波及 pro-* 仓的 消费方，需跨仓协调后再改**，故此处暂以说明为准。本文件各 `@example` 里的 `"groupId":"0"` 也是同一问题，同理按“说明为准”处理。 |
 | locked | `boolean` | ✓ | - | 是否锁定：锁定后**不能拖拽、不能删除、不能用鼠标键盘调整大小、不能调整形状**。 实际是以**锁弹窗**（`ActionForLockedObjectsDialog`）拦截，用户可在弹窗里选 「解锁并继续」，所以不是硬禁止。 |
 | partitionId | [TElementId](../REFERENCE/t-element-id.md) \| null |  | - | 所属分区编号，为null表示无分区：**值是 `PARTITION` 行的外壳 `id`**（图元 id，不是 uuid） |
-| zIndex | `number \| null` |  | - | 同层叠放次序；**VIA 的编码端没有 ZIndex 分支**（`FormatConfig` 有槽位、 `ViaEncode.getData` 没有 case），写盘不产出本键，故标为可选。 |
+| zIndex | `number \| null` |  | - | 同层叠放次序；**写盘不产出本键**，故标为可选。`null` 表示未设置。 |
 | netName | `string` | ✓ | - | NET，网络名称 |
 | ruleName | `string` | ✓ | - | 过孔层类型：设计规则名称，定义过孔的开始层结束层 |
 | centerX | `number` | ✓ | - | 坐标 X（mil） |

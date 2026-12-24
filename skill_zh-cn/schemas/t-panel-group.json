@@ -25,5 +25,5 @@
     "visible",
     "locked"
   ],
-  "description": "面板分组控制\n\n【联动增删·必须成组操作】面板与 PCB/原理图**相反**：**删除组合会连同组内成员图元\n和子组合一起删除**（只有「取消组合」才保留成员）。\n另外，删除被尺寸标注关联的图元时，关联的 DIMENSION 会被一并删除——\n但**只有 LENGTH-\\* 一类尺寸会被级联**（`LENGTH-CONSTRAINT` / `LENGTH-MEASUREMENT`：\n它们把两端图元分别存进 `start.id` / `end.id`，因此扫描得到）。\n⚠️ `RADIUS-MEASUREMENT` 的关联落在自己的 `ellipseId` 上（`relationIds` 只含该椭圆 id），\n**不在该扫描范围内**——删掉椭圆会**留下悬空的半径标注**，读取端须自行容忍。\n\n组内成员图元与子组合指向的就是本组合的那个 `TElementId`，它是 `e` + 16 位小写十六进制、\n共 17 字符的面板形态。"
+  "description": "面板分组控制\n\n【联动增删·必须成组操作】面板与 PCB/原理图**相反**：**删除组合会连同组内成员图元\n和子组合一起删除**（只有「取消组合」才保留成员）。\n另外，删除被尺寸标注关联的图元时，关联的 DIMENSION 会被一并删除——\n但**只有 LENGTH-\\* 一类尺寸会被级联**（`LENGTH-CONSTRAINT` / `LENGTH-MEASUREMENT`：\n它们把两端图元分别存进 `start.id` / `end.id`，因此扫描得到）。\n⚠️ `RADIUS-MEASUREMENT` 的关联落在自己的 `ellipseId` 上（`relationIds` 只含该椭圆 id），\n**不在该扫描范围内**——删掉椭圆会**留下悬空的半径标注**，读取端须自行容忍。\n\n组内成员图元与子组合指向的就是本组合的那个 `TElementId`，它是 `e` + 16 个小写十六进制字符、\n共 17 字符的面板形态。"
 }

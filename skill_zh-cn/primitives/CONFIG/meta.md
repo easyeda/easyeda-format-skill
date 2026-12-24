@@ -15,7 +15,7 @@
 
 | 字段 | 类型 | 必需 | 约束 | 说明 |
 |------|------|------|------|------|
-| defaultSheet | `string` | ✓ | pattern: ^$\|^[0-9a-f]{16}$ | 默认原理图页 ID：**空串合法**（真机存在 `{"defaultSheet":""}`，表示未设置默认图页） |
+| defaultSheet | `string` | ✓ | - | 默认原理图页 ID：**空串合法**（真机存在 `{"defaultSheet":""}`，表示未设置默认图页）；**推荐** 16 个随机小写十六进制字符（见 [TDocUuid](../REFERENCE/t-doc-uuid.md)；不强制校验） |
 
 ## JSON Schema
 
@@ -26,7 +26,6 @@
 | 规则 | 级别 | 说明 |
 |------|------|------|
 | required | ERROR | `defaultSheet`: 必需字段 |
-| pattern | ERROR | `defaultSheet`: 匹配模式: ^$\|^[0-9a-f]{16}$ |
 
 ## 关联图元
 

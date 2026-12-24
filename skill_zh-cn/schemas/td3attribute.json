@@ -16,14 +16,14 @@
       "pattern": "^$|^#[0-9A-Fa-f]{6}$"
     },
     "boardColor": {
-      "description": "板子颜色",
+      "description": "板子颜色。取值可为 hex 色值或颜色名（如 `\"blue\"`）。",
       "type": "string",
-      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$|^[A-Za-z]+$"
     },
     "sprayColor": {
-      "description": "焊盘喷镀",
+      "description": "焊盘喷镀。取值可为 hex 色值或颜色名（如 `\"gold\"`）。",
       "type": "string",
-      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$|^[A-Za-z]+$"
     },
     "layerExpose": {
       "description": "层发散",

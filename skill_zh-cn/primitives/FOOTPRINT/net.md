@@ -23,7 +23,7 @@
 | 字段 | 类型 | 必需 | 约束 | 说明 |
 |------|------|------|------|------|
 | netType | `string \| null` | ✓ | - | 网络类型：null 为无类型 |
-| specialColor | `string \| null` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$ | 特殊颜色：null 为无特殊颜色 |
+| specialColor | `string \| null` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^#[0-9A-Fa-f]{8}$ | 特殊颜色：null 为无特殊颜色 |
 | retLine | `boolean` | ✓ | - | 是否显示飞线 |
 | differentialName | `string \| null` | ✓ | - | 差分对名称：null 为非差分对 |
 | isPositiveNet | `boolean` | ✓ | - | 是否差分对正极 |
@@ -43,7 +43,7 @@
 | required | ERROR | `differentialName`: 必需字段 |
 | required | ERROR | `isPositiveNet`: 必需字段 |
 | required | ERROR | `equalLengthGroupName`: 必需字段 |
-| pattern | ERROR | `specialColor`: 匹配模式: ^$\|^#[0-9A-Fa-f]{6}$ |
+| pattern | ERROR | `specialColor`: 匹配模式: ^$\|^#[0-9A-Fa-f]{6}$\|^#[0-9A-Fa-f]{8}$ |
 
 ## 关联图元
 

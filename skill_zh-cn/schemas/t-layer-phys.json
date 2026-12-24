@@ -3,20 +3,29 @@
   "type": "object",
   "properties": {
     "material": {
-      "description": "层材质",
-      "type": "string"
+      "description": "层材质。`null` 表示该层未配置材质。",
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "thickness": {
-      "description": "芯板/介质层厚度：**盘值 = 内部厚度（mm）× 10，即盘上以 0.1 mm 为单位**\n（编码端 `toFix(thickness * 10, 3)`、解码端 `thickness / 10`）。\n\n例：`1.4` = 0.14 mm（铜箔）、`12.6` = 1.26 mm（FR-4 芯板）。\n\n⚠️ 注意与文件其余长度字段的区别——那些是 mil，本字段是 mm 系。",
+      "description": "芯板/介质层厚度：**盘值 = 内部厚度（mm）× 10，即盘上以 0.1 mm 为单位**。\n\n例：`1.4` = 0.14 mm（铜箔）、`12.6` = 1.26 mm（FR-4 芯板）。\n\n⚠️ 注意与文件其余长度字段的区别——那些是 mil，本字段是 mm 系。",
       "type": "number"
     },
     "permittivity": {
-      "description": "介电常数",
-      "type": "number"
+      "description": "介电常数。`null` 表示该层未配置介电常数。",
+      "type": [
+        "number",
+        "null"
+      ]
     },
     "lossTangent": {
-      "description": "损耗切线",
-      "type": "number"
+      "description": "损耗切线。`null` 表示该层未配置损耗切线。",
+      "type": [
+        "number",
+        "null"
+      ]
     },
     "isKeepIsland": {
       "description": "内电层是否保留孤岛",

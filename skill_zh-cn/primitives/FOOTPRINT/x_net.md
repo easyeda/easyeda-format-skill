@@ -16,7 +16,7 @@ xNet（旧名 xSignals）是为**逻辑等长**服务的概念：把被串接元
 ⚠️ 它**不能脱离组存在**：`xNetsGroup` 必须指向一个已存在的 xNet 组
 （见 [TPcbXNetsGroup](./x_net_group.md)），增删要成组操作。
 
-id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](../REFERENCE/t-element-id.md)；
+id 由编辑器生成（随机生成的 16 个小写十六进制字符），形态见 [TElementId](../REFERENCE/t-element-id.md)；
 本类型的 `xNetsGroup` 所引用的 `X_NET_GROUP` 则是**键式 id**
 （盘上是数组串 `["X_NET_GROUP", 组名]`，见 [TKeyedElementId](../REFERENCE/t-keyed-element-id.md)）。
 

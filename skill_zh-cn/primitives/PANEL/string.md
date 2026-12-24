@@ -15,7 +15,7 @@
 `path` 是**字形轮廓的缓存**：把文字预先展开成路径，解析端**不加载字体也能渲染**。
 注意它是字体轮廓、不是用户绘制的图形，轮廓环**不按字切分**（一个带内洞的字符本身就会占多个元素）。
 
-行外壳的 `id` 口径同 [TPanelPoly](./poly.md)，也是 [TElementId](../REFERENCE/t-element-id.md) 的面板形态（`e` + 16 位小写十六进制、共 17 字符）。
+行外壳的 `id` 口径同 [TPanelPoly](./poly.md)，也是 [TElementId](../REFERENCE/t-element-id.md) 的面板形态（`e` + 16 个小写十六进制字符、共 17 字符）。
 
 ## 字段
 
@@ -27,7 +27,7 @@
 | zIndex | `number \| null` | ✓ | default: null | 叠放次序：越大越靠上。检测到重复值时会按图元顺序整体重编号（index+1）， 无重复时原样保留。 **缺省表示是 `null`**（不写 0），读取端把 `null` 当 0 处理。 ⚠️ `null` 与「下限 0」互斥，故本字段**不设下限**，只保留缺省标签。 |
 | valid | `boolean` | ✓ | - | 是否生效 |
 | visible | `boolean` | ✓ | - | 是否可见 |
-| cover | `number \| null` | ✓ | - | 是否加盖遮盖层：0/1 的布尔开关（属性面板的 Cover），与透明度无关。 透明度见 transScope/transPrint/transWhite，遮盖颜色见 [TPanelCanvas](./canvas.md) 的 `coverColor` |
+| cover | `number \| null` | ✓ | - | 是否加盖遮盖层：0/1 的布尔开关（属性面板的 Cover），与透明度无关。 透明度见 transScope/transPrint/transWhite，遮盖颜色见 [TPanelCanvas](./canvas.md) 的 `coverColor`。 `null` 表示未设置（按默认遮盖设置处理） |
 | name | `string` | ✓ | - | 名称 |
 | rotation | `number` | ✓ | min: 0, max: 360 | 控制点旋转角度（角度制，**逆时针为正**） |
 | value | `string` | ✓ | - | 内容 |
@@ -38,14 +38,14 @@
 | underline | `boolean` |  | - | 是否下划线 |
 | strikeout | `boolean` | ✓ | - | 是否删除线 注：当前未启用——3.0 编辑器写盘恒为 false，解析端虽然会取到该值但不并入文本数据 |
 | align | [EAlign](../REFERENCE/e-align.md) | ✓ | - | 取值范围：LEFT_BOTTOM（左底）、CENTER_BOTTOM（中底）、RIGHT_BOTTOM（右底）、LEFT_MIDDLE（左中）、CENTER_MIDDLE（中中）、RIGHT_MIDDLE（右中）、LEFT_TOP（左顶）、CENTER_TOP（中顶）、RIGHT_TOP（右顶） |
-| strokeColor | `string` | ✓ | pattern: ^(#[0-9A-Fa-f]{6})\|(rgb\(\d{1,3},\d{1,3},\d{1,3}\))\|(cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\))\|$ | 颜色 |
+| strokeColor | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^rgb\(\d{1,3},\d{1,3},\d{1,3}\)$\|^cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\)$ | 颜色 |
 | opacity | `number` | ✓ | min: 0, max: 1 | 不透明度：0 - 1 |
-| matrix | `number[] \| null` | ✓ | - | 变换矩阵：口径同 [TPanelPoly](./poly.md) 的 `matrix` ⚠️ **STRING 同样没有 `x` / `y`，图元位置只在本矩阵的平移分量（第 5 / 6 元）里**—— 写纯平移用 `[1, 0, x, 0, 1, y]`（会经 Y 镜像共轭）；旋转 / 缩放也在矩阵中。 |
+| matrix | `number[] \| null` | ✓ | - | 变换矩阵：口径同 [TPanelPoly](./poly.md) 的 `matrix` ⚠️ **STRING 同样没有 `x` / `y`，图元位置只在本矩阵的平移分量（第 5 / 6 元）里**—— 写纯平移用 `[1, 0, x, 0, 1, y]`（会经 Y 镜像共轭）；旋转 / 缩放也在矩阵中。 `null` 表示无变换（按单位矩阵处理） |
 | strokes | `boolean` | ✓ | - | 是否变换描边 |
 | path | [TPanelComplexPolygon](../REFERENCE/t-panel-complex-polygon.md) | ✓ | - | 字形轮廓缓存：把文字的字形轮廓预先展开成路径，使解析端无需加载字体即可渲染。 注意这是**字体轮廓的缓存**，不是用户绘制的图形；外层数组的每个元素是 **字形轮廓的一条轮廓环**（单条即 [TPanelSinglePolygon](../REFERENCE/t-panel-single-polygon.md)，整份即 [TPanelComplexPolygon](../REFERENCE/t-panel-complex-polygon.md)）， **不按字切分**——一个带内洞的字符本身就会占多个元素。 |
 | transScope | [EPanelTransScope](../REFERENCE/e-panel-trans-scope.md) |  | - | 取值范围：PRINT（打印）、COVER（遮盖）、PRINT&COVER（打印 + 遮盖） |
-| transPrint | `number \| null` |  | - | 自定义打印层不透明度（可选）：被控制范围选中，默认 0.3，未选中，默认 0，范围 0~1 |
-| transWhite | `number \| null` |  | - | 自定义遮盖层不透明度（可选）：被控制范围选中，默认 0.3，未选中，默认 0，范围 0~1 |
+| transPrint | `number \| null` |  | - | 自定义打印层不透明度（可选）：被控制范围选中，默认 0.3，未选中，默认 0，范围 0~1。`null` 表示未设置（按默认值处理） |
+| transWhite | `number \| null` |  | - | 自定义遮盖层不透明度（可选）：被控制范围选中，默认 0.3，未选中，默认 0，范围 0~1。`null` 表示未设置（按默认值处理） |
 
 ## JSON Schema
 
@@ -80,7 +80,7 @@
 | maximum | ERROR | `rotation`: 最大值: 360 |
 | minimum | ERROR | `fontSize`: 最小值: 0 |
 | enum | ERROR | `align`: 允许值: LEFT_BOTTOM, CENTER_BOTTOM, RIGHT_BOTTOM, LEFT_MIDDLE, CENTER_MIDDLE, RIGHT_MIDDLE, LEFT_TOP, CENTER_TOP, RIGHT_TOP |
-| pattern | ERROR | `strokeColor`: 匹配模式: ^(#[0-9A-Fa-f]{6})\|(rgb\(\d{1,3},\d{1,3},\d{1,3}\))\|(cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\))\|$ |
+| pattern | ERROR | `strokeColor`: 匹配模式: ^$\|^#[0-9A-Fa-f]{6}$\|^rgb\(\d{1,3},\d{1,3},\d{1,3}\)$\|^cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\)$ |
 | minimum | ERROR | `opacity`: 最小值: 0 |
 | maximum | ERROR | `opacity`: 最大值: 1 |
 | enum | ERROR | `transScope`: 允许值: PRINT, COVER, PRINT&COVER |

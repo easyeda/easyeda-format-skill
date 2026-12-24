@@ -7,7 +7,7 @@
       "type": "string"
     },
     "zIndex": {
-      "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）",
+      "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）。`null` 表示未设置",
       "type": [
         "number",
         "null"
@@ -34,20 +34,29 @@
       "type": "string"
     },
     "key": {
-      "description": "属性键（与 `value` 一起构成键值对）。\n\n## 与 PCB 侧的两点关键差异\n- **空串在这里会被拒收**：原理图的一致性校验明确要求 `key` 非空\n  （`Attr` 分支 `if (!data.key) return false;`）。PCB 侧没有这条检查。\n- 取值集合以原理图语义为主，与 PCB 侧只有**部分重叠**。\n\n## 这是一个**开放集合**\n写入端不设白名单，自定义 key 合法。下面列的是**会用的值**，不是**允许的值**。\n\n## 常用（括号内为实测出现量级）\n- `NET` —— 网络名（最多）\n- `Device` / `Name` / `Symbol` / `Designator` / `Unique ID` —— 器件 / 名称 / 符号 / 位号 / 唯一 ID\n- `Value` / `Footprint` / `Description` / `Manufacturer Part` / `Supplier Part` —— 值 / 封装 / 描述 / 制造商编号 / 供应商编号\n\n⚠️ **`Device` / `Symbol` / `Footprint` 这三条属性名的含义与取值规则在全部文档域\n完全一致**：`value` **一律是「对应文档的文档头 uuid」**（器件文档 / 符号文档 / 封装文档），\n没有例外、也没有任何派生或编码规则 —— 拿到值直接用它去工程库里取那份文档即可。\n（同名的 `DeviceName` / `SymbolName` / `FootprintName` 则是 `{uuid,name,source}` 的 JSON 串，\n见 `TMSchComponent`，别与这三条混淆。）\n- `Global Net Name` —— 全局网络名\n- `_NETLABEL_` —— 悬浮网络标签\n- `NO_CONNECT` —— 非连接标识\n- `Relevance` —— 关联元素（导线 / 图形 / 网络标识）\n- `Pin Name` / `Pin Number` / `Pin Type` —— 引脚名 / 号 / 类型（宿主为引脚；\n  `Pin Name` 支持 `~` 低电平上划线，见本类型的 `value`）\n- `Origin Footprint` —— 源封装名\n- `Reuse Block` / `Group ID` / `Channel ID` / `Multi-Part Group` —— 复用块 / 分组 / 通道 / 多部件分组\n  （`Multi-Part Group` 是多部件相关的落盘键；`PartNumber` / `PartCount` / `Part Name`\n  是面板字段，不是文件里的 ATTR key，见 `TPart` 的多部件语义）\n- `Add into BOM` / `Convert to PCB` —— 加入 BOM / 转 PCB，值为 `\"yes\"` / `\"no\"`\n- `3D Model` / `3D Model Title` / `3D Model Transform` —— 3D 模型相关\n\n## 仅原理图侧出现的成套键\n- **图框/标题栏**：`Title Block`、`Border`、`Title Block Position`、`Width`、`Height`、\n  `Region Start`、`X Region Count`、`Y Region Count`、`Blade Width`、`Color`\n- **图纸变量**（`@` 前缀）：`@Create Date`、`@Project Name`、`@Page No`、\n  `@Schematic Name`、`@Board Name` 等\n- **标题栏文本**：`CompanyName`、`DrawnBy`、`CheckedBy`、`ApprovedBy`、`Address1`…`Address4`、\n  `SheetNumber`、`SheetTotal`、`DocumentNumber`、`Revision`、`Part Number`（料号）等\n- **器件模板属性**：`Manufacturer`、`Datasheet`、`Tolerance`、`Temperature Coefficient`、\n  `Voltage Rated`、`LCSC Part Name` 等（由器件库带出）\n\n`Device` / `Symbol` / `Footprint` 这三条的值是**对应文档的 uuid**，即 `TDocUuid`：\n16 位小写十六进制，标识「哪一份文档」而不是「文档里的哪一行」。\n\n## 器件标识相关的键\n- `Designator` —— 位号。多部件器件各部件显示 `{位号}.{多部件序号}`（见 `TPart`）。\n- `Unique ID` —— **物理器件实例标识**，真机形如 `gge<N>`（也存在空串）。跨页、网表、\n  PCB、装配变量靠它认「同一个器件」；**同一多部件器件的各 COMPONENT 必须共用同一个值**，\n  网表生成时缺失 / 重复 / 各部件不一致会被重新分配。\n\n## 复用块相关键（Reuse Block / Group ID / Channel ID / Batch Reuse）\n这几个键把**从复用模块（CBB）放置出来的实例**与来源复用块对应起来。\n前三个键在普通器件放置时也会被自动补上（值为空串），所以「有键」不代表来自复用块。\n- `Reuse Block` —— **来源复用原理图的名称**（放置时取源图的 schematicName）。\n- `Group ID` —— **复用块实例的组号**：同一次放置的所有器件相同，连续放置时递增；\n  实例加入的组合名是 `${Reuse Block}_${Group ID}`。\n- `Channel ID` —— **通道标识**：记录该器件在复用块里对应的源通道 / 源器件。放置时沿用\n  源符号已有的 Channel ID；源符号没有时退化为它的 `displayId`（更老的符号用\n  `$<源图 uniqueNumber><源图元 id>`）。\n- `Batch Reuse` —— **批量复用范围**，值为 JSON 数组串 `[开始组号, 结束组号]`\n  （`[0,0]` 或空串表示未设置），只出现在块符号上。\n\n⚠️ 属性 `Group ID` 与图元字段 `groupId` **是两回事**：前者是复用块实例组号（字符串），\n后者是组合归属（指向 `GROUP` 行的 id），别混用。\n\n## 网络与连接相关的键\n- `NET` —— **导线 / 总线组的网络名**。它不写在 `WIRE` / `BUS` 的载荷里，而是挂在该组\n  成员的 `ATTR` 上（`parentId` 指向组行 id）；总线名可带区间，如 `BUS[0:5]`。\n- `Name` —— 网络标签 / 网络端口 / 网络标志（它们是 `COMPONENT`）的网络名。名字以 `~`\n  开头表示**低电平（低有效）**，画布上按上划线显示（规则见本类型的 `value`）。\n- `Global Net Name` —— 全局网络名（网络标志 / 端口上可设；`~` 低电平规则同样适用）。\n  设了它时，连到该标志 / 端口的导线 `NET` 必须与它一致（设计规则会校验）。\n- `_NETLABEL_` —— 悬浮网络标签；`NO_CONNECT` —— 引脚的非连接标识，值为 `\"yes\"` / `\"no\"`。\n- `Relevance` —— 关联元素跳转用的列表。编辑器展示时按几何关系**重新计算**，\n  文件里的值只作历史数据；**不要把它当外键**用于解析归属或决定删除。",
+      "description": "属性键（与 `value` 一起构成键值对）。\n\n## 与 PCB 侧的两点关键差异\n- **空串在这里会被拒收**：原理图的一致性校验明确要求 `key` 非空\n  （`Attr` 分支 `if (!data.key) return false;`）。PCB 侧没有这条检查。\n- 取值集合以原理图语义为主，与 PCB 侧只有**部分重叠**。\n\n## 这是一个**开放集合**\n写入端不设白名单，自定义 key 合法。下面列的是**会用的值**，不是**允许的值**。\n\n## 常用（括号内为实测出现量级）\n- `NET` —— 网络名（最多）\n- `Device` / `Name` / `Symbol` / `Designator` / `Unique ID` —— 器件 / 名称 / 符号 / 位号 / 唯一 ID\n- `Value` / `Footprint` / `Description` / `Manufacturer Part` / `Supplier Part` —— 值 / 封装 / 描述 / 制造商编号 / 供应商编号\n\n⚠️ **`Device` / `Symbol` / `Footprint` 这三条属性名的含义与取值规则在全部文档域\n完全一致**：`value` **一律是「对应文档的文档头 uuid」**（器件文档 / 符号文档 / 封装文档），\n没有例外、也没有任何派生或编码规则 —— 拿到值直接用它去工程库里取那份文档即可。\n（同名的 `DeviceName` / `SymbolName` / `FootprintName` 则是 `{uuid,name,source}` 的 JSON 串，\n见 `TMSchComponent`，别与这三条混淆。）\n- `Global Net Name` —— 全局网络名\n- `_NETLABEL_` —— 悬浮网络标签\n- `NO_CONNECT` —— 非连接标识\n- `Relevance` —— 关联元素（导线 / 图形 / 网络标识）\n- `Pin Name` / `Pin Number` / `Pin Type` —— 引脚名 / 号 / 类型（宿主为引脚；\n  `Pin Name` 支持 `~` 低电平上划线，见本类型的 `value`）\n- `Origin Footprint` —— 源封装名\n- `Reuse Block` / `Group ID` / `Channel ID` / `Multi-Part Group` —— 复用块 / 分组 / 通道 / 多部件分组\n  （`Multi-Part Group` 是多部件相关的落盘键；`PartNumber` / `PartCount` / `Part Name`\n  是面板字段，不是文件里的 ATTR key，见 `TPart` 的多部件语义）\n- `Add into BOM` / `Convert to PCB` —— 加入 BOM / 转 PCB，值为 `\"yes\"` / `\"no\"`\n- `3D Model` / `3D Model Title` / `3D Model Transform` —— 3D 模型相关\n\n## 仅原理图侧出现的成套键\n- **图框/标题栏**：`Title Block`、`Border`、`Title Block Position`、`Width`、`Height`、\n  `Region Start`、`X Region Count`、`Y Region Count`、`Blade Width`、`Color`\n- **图纸变量**（`@` 前缀）：`@Create Date`、`@Project Name`、`@Page No`、\n  `@Schematic Name`、`@Board Name` 等\n- **标题栏文本**：`CompanyName`、`DrawnBy`、`CheckedBy`、`ApprovedBy`、`Address1`…`Address4`、\n  `SheetNumber`、`SheetTotal`、`DocumentNumber`、`Revision`、`Part Number`（料号）等\n- **器件模板属性**：`Manufacturer`、`Datasheet`、`Tolerance`、`Temperature Coefficient`、\n  `Voltage Rated`、`LCSC Part Name` 等（由器件库带出）\n\n`Device` / `Symbol` / `Footprint` 这三条的值是**对应文档的 uuid**，即 `TDocUuid`：\n16 个小写十六进制字符，标识「哪一份文档」而不是「文档里的哪一行」。\n\n## 器件标识相关的键\n- `Designator` —— 位号。多部件器件各部件显示 `{位号}.{多部件序号}`（见 `TPart`）。\n- `Unique ID` —— **物理器件实例标识**，真机形如 `gge<N>`（也存在空串）。跨页、网表、\n  PCB、装配变量靠它认「同一个器件」；**同一多部件器件的各 COMPONENT 必须共用同一个值**，\n  网表生成时缺失 / 重复 / 各部件不一致会被重新分配。\n\n## 复用块相关键（Reuse Block / Group ID / Channel ID / Batch Reuse）\n这几个键把**从复用模块（CBB）放置出来的实例**与来源复用块对应起来。\n前三个键在普通器件放置时也会被自动补上（值为空串），所以「有键」不代表来自复用块。\n- `Reuse Block` —— **来源复用原理图的名称**（放置时取源图的 schematicName）。\n- `Group ID` —— **复用块实例的组号**：同一次放置的所有器件相同，连续放置时递增；\n  实例加入的组合名是 `${Reuse Block}_${Group ID}`。\n- `Channel ID` —— **通道标识**：记录该器件在复用块里对应的源通道 / 源器件。放置时沿用\n  源符号已有的 Channel ID；源符号没有时退化为它的 `displayId`（更老的符号用\n  `$<源图 uniqueNumber><源图元 id>`）。\n- `Batch Reuse` —— **批量复用范围**，值为 JSON 数组串 `[开始组号, 结束组号]`\n  （`[0,0]` 或空串表示未设置），只出现在块符号上。\n\n⚠️ 属性 `Group ID` 与图元字段 `groupId` **是两回事**：前者是复用块实例组号（字符串），\n后者是组合归属（指向 `GROUP` 行的 id），别混用。\n\n## 网络与连接相关的键\n- `NET` —— **导线 / 总线组的网络名**。它不写在 `WIRE` / `BUS` 的载荷里，而是挂在该组\n  成员的 `ATTR` 上（`parentId` 指向组行 id）；总线名可带区间，如 `BUS[0:5]`。\n- `Name` —— 网络标签 / 网络端口 / 网络标志（它们是 `COMPONENT`）的网络名。名字以 `~`\n  开头表示**低电平（低有效）**，画布上按上划线显示（规则见本类型的 `value`）。\n- `Global Net Name` —— 全局网络名（网络标志 / 端口上可设；`~` 低电平规则同样适用）。\n  设了它时，连到该标志 / 端口的导线 `NET` 必须与它一致（设计规则会校验）。\n- `_NETLABEL_` —— 悬浮网络标签；`NO_CONNECT` —— 引脚的非连接标识，值为 `\"yes\"` / `\"no\"`。\n- `Relevance` —— 关联元素跳转用的列表。编辑器展示时按几何关系**重新计算**，\n  文件里的值只作历史数据；**不要把它当外键**用于解析归属或决定删除。",
       "type": "string"
     },
     "value": {
-      "description": "属性 Value\n\n⚠️ `~` 是**上划线标记**，用途是表示**低电平（低有效）**：\n- 文本前加一个 `~`（如 `~CS`）—— 从 `~` 起直到该行末尾全部显示上划线；\n- 成对使用（如 `~RST~`）—— 只给两个 `~` 之间的文字加上划线；最后一个未闭合的 `~`\n  到行尾仍按上划线处理；多行文本**按行**分别配对。\n`~` 自身不显示，但**原文保留在 `value` 里**（网络名比较 / 导出仍按带 `~` 的原文）。\n\n生效范围（3.0）：**引脚名** `Pin Name`，以及**网络标签 / 网络端口 / 网络标志**的\n`Name` / `Global Net Name`；普通属性值里写 `~` 不会渲染上划线。",
-      "type": "string"
+      "description": "属性 Value\n\n⚠️ `~` 是**上划线标记**，用途是表示**低电平（低有效）**：\n- 文本前加一个 `~`（如 `~CS`）—— 从 `~` 起直到该行末尾全部显示上划线；\n- 成对使用（如 `~RST~`）—— 只给两个 `~` 之间的文字加上划线；最后一个未闭合的 `~`\n  到行尾仍按上划线处理；多行文本**按行**分别配对。\n`~` 自身不显示，但**原文保留在 `value` 里**（网络名比较 / 导出仍按带 `~` 的原文）。\n\n生效范围（3.0）：**引脚名** `Pin Name`，以及**网络标签 / 网络端口 / 网络标志**的\n`Name` / `Global Net Name`；普通属性值里写 `~` 不会渲染上划线。\n`null` 表示未设置属性值。",
+      "type": [
+        "string",
+        "null"
+      ]
     },
     "keyVisible": {
-      "description": "是否显示 Key",
-      "type": "boolean"
+      "description": "是否显示 Key。`null` 表示未设置，按默认显示策略处理。",
+      "type": [
+        "boolean",
+        "null"
+      ]
     },
     "valueVisible": {
-      "description": "是否显示 Value",
-      "type": "boolean"
+      "description": "是否显示 Value。`null` 表示未设置，按默认显示策略处理。",
+      "type": [
+        "boolean",
+        "null"
+      ]
     },
     "x": {
       "description": "位置 X：未显示过的属性位置固定为 null（0.01 inch）",
@@ -64,8 +73,11 @@
       ]
     },
     "rotation": {
-      "description": "旋转角度（角度制，**逆时针为正**），绕 位置 旋转",
-      "type": "number",
+      "description": "旋转角度（角度制，**逆时针为正**），绕 位置 旋转。`null` 表示未设置，按 `0` 处理。",
+      "type": [
+        "number",
+        "null"
+      ],
       "minimum": 0,
       "maximum": 360
     },
@@ -91,43 +103,46 @@
       ]
     },
     "fontFamily": {
-      "description": "字体名称",
+      "description": "字体名称。`null` 表示使用默认字体",
       "type": [
         "string",
         "null"
       ]
     },
     "fontSize": {
-      "description": "字体大小，与坐标等单位相同",
+      "description": "字体大小，与坐标等单位相同。`null` 表示使用默认字号",
       "type": [
         "number",
         "null"
       ]
     },
     "underline": {
-      "description": "是否加下划线",
+      "description": "是否加下划线。`null` 表示未设置（默认不加下划线）",
       "type": [
         "boolean",
         "null"
       ]
     },
     "italic": {
-      "description": "是否斜体",
+      "description": "是否斜体。`null` 表示未设置（默认不斜体）",
       "type": [
         "boolean",
         "null"
       ]
     },
     "fontWeight": {
-      "description": "是否加粗",
+      "description": "是否加粗。`null` 表示未设置（默认不加粗）",
       "type": [
         "boolean",
         "null"
       ]
     },
     "align": {
-      "description": "对齐模式",
-      "type": "string",
+      "description": "对齐模式。`null` 表示未设置，使用默认对齐。",
+      "type": [
+        "string",
+        "null"
+      ],
       "enum": [
         "LEFT_BOTTOM",
         "CENTER_BOTTOM",
@@ -137,7 +152,8 @@
         "RIGHT_MIDDLE",
         "LEFT_TOP",
         "CENTER_TOP",
-        "RIGHT_TOP"
+        "RIGHT_TOP",
+        null
       ],
       "enumDescriptions": {
         "LEFT_BOTTOM": "左底",
@@ -152,7 +168,7 @@
       }
     },
     "strikeout": {
-      "description": "是否加删除线。存量真实导出里该键系统性缺失，故本类型标为可选（其余字段口径同 `FontStyleBase.strikeout`）。",
+      "description": "是否加删除线。`null` 表示未设置（默认不加删除线）；该键在部分导出中缺失，故本类型标为可选（其余字段口径同 `FontStyleBase.strikeout`）。",
       "type": [
         "boolean",
         "null"
@@ -178,5 +194,5 @@
     "fontWeight",
     "align"
   ],
-  "description": "原理图属性\n\n**一行「键—值」形式的属性**，一行一条（`type:\"ATTR\"`）：网络名、位号、器件 / 符号 uuid、\n引脚名号……原理图上的附加信息几乎都落在它身上。它自己只有 `key` / `value` 和一套显示样式\n（字体、是否显示 key / value、位置、旋转）。\n\n⚠️ **挂在哪由 `parentId` 决定，而它的指向随宿主而变**：图页元件指向该元件的行 `id`，\n符号页的符号本体指向宿主的 `partId`，引脚则指向 `PIN` 行的 `id`……逐项对照表见 `parentId`\n字段本身的说明——**别一律去找 `type:\"COMPONENT\"`**。\n\n【联动增删】属性与宿主**同生命周期**：新增元件 / 导线 / 总线时要一并写出它的 ATTR，删除时一并删除。\n\n本行的 `id` 由编辑器生成（随机 16 位小写十六进制），图元 id 的几类形态与判别见 `TElementId`。"
+  "description": "原理图属性\n\n**一行「键—值」形式的属性**，一行一条（`type:\"ATTR\"`）：网络名、位号、器件 / 符号 uuid、\n引脚名号……原理图上的附加信息几乎都落在它身上。它自己只有 `key` / `value` 和一套显示样式\n（字体、是否显示 key / value、位置、旋转）。\n\n⚠️ **挂在哪由 `parentId` 决定，而它的指向随宿主而变**：图页元件指向该元件的行 `id`，\n符号页的符号本体指向宿主的 `partId`，引脚则指向 `PIN` 行的 `id`……逐项对照表见 `parentId`\n字段本身的说明——**别一律去找 `type:\"COMPONENT\"`**。\n\n【联动增删】属性与宿主**同生命周期**：新增元件 / 导线 / 总线时要一并写出它的 ATTR，删除时一并删除。\n\n本行的 `id` 由编辑器生成（随机生成的 16 个小写十六进制字符），图元 id 的几类形态与判别见 `TElementId`。"
 }

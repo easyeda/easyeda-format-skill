@@ -42,7 +42,7 @@ const OUTER_SCHEMA = {
     },
     "id": {
       "type": "string",
-      "description": "唯一标识。普通图元是 16 位十六进制随机串；单例原子（META / CANVAS / UNIVERSAL 等）直接用原子类型名；FONT 用字体键、BLOB 用内容哈希，故此处不限定格式"
+      "description": "唯一标识。普通图元是随机生成的 16 个小写十六进制字符（`[0-9a-f]`）；单例原子（META / CANVAS / UNIVERSAL 等）直接用原子类型名；FONT 用字体键、BLOB 用内容哈希，故此处不限定格式"
     },
     "ticket": {
       "type": "integer",

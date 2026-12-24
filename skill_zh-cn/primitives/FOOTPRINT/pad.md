@@ -11,7 +11,7 @@
 同一个 `layerId` 在 `LINE` / `POLY` 上表示**任意层号**，**在 `PAD` 上是三选一**——
 不要把两者的取值域当成一样。
 
-id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](../REFERENCE/t-element-id.md)。
+id 由编辑器生成（随机生成的 16 个小写十六进制字符），形态见 [TElementId](../REFERENCE/t-element-id.md)。
 
 ## 字段
 
@@ -21,7 +21,7 @@ id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](..
 | groupId | [TElementId](../REFERENCE/t-element-id.md) | ✓ | - | 分组编号：相同值的图元属于同一组；**未分组时的取值见下**。 ⚠️ **未分组写的是数字 `0`**（不是字符串 `"0"`）——真实数据里 `"groupId":0` 出现 5 千余次，而 `"groupId":"0"` **一次都没有**；FOOTPRINT 文档下该字段**恒为 0**。 成组时才是字符串（组合 id）；未分组的判定是「`groupId` 为空或 FOOTPRINT 文档」，此时写**数字 0**。 ⚠️ 上方的类型 `string` 比实际形态窄（装不下数字 0）——**放宽类型会波及 pro-* 仓的 消费方，需跨仓协调后再改**，故此处暂以说明为准。本文件各 `@example` 里的 `"groupId":"0"` 也是同一问题，同理按“说明为准”处理。 |
 | layerId | number \| [ELayerCode](../REFERENCE/e-layer-code.md) | ✓ | - | 层编号。 **第几号是哪一层见 [ELayerCode](../REFERENCE/e-layer-code.md)** —— 那是层编号的枚举（`1` = 顶层、`47` = 孔层 …）， 里面逐条写了每个编号对应的**层类型字符串名**。 ⚠️ 类型写成 **`number \| ELayerCode`** 而不是单用枚举：实际数据里层号本来就是普通数字， 消费方大量按 `number` 传值，收紧成枚举会让那些构造点编译不过。 |
 | locked | `boolean` | ✓ | - | 是否锁定：锁定后**不能拖拽、不能删除、不能用鼠标键盘调整大小、不能调整形状**。 实际是以**锁弹窗**（`ActionForLockedObjectsDialog`）拦截，用户可在弹窗里选 「解锁并继续」，所以不是硬禁止。 |
-| zIndex | `number \| null` | ✓ | default: -1 | 同层内的叠放次序（渲染排序键，格式里没有高度语义）。 **它是独立字段，不由 id 推导**：3.0 里未设置时写盘为 **-1**（内部实现即 `_zIndex \|\| -1`；真实数据 `"zIndex":-1` 出现 4 千余次）。**例外**：`ATTR` / `META` 的默认体直接写 `null`。 「由 id 尾部数字推导」是 **2.0 的语义**（2.0 的 `getZIndex` + `idReg`；那个正则也 匹配不了 3.0 的随机 16 位十六进制 id）。**不要照它推导 3.0 的值。** ⚠️ **VIA 是个特例：3.0 写盘不会产出该键**——写盘端的 switch 里**没有** zIndex 分支 （虽然槽位表里有该槽位），取值为 `undefined` 时会被 JSON 序列化整个丢弃。 但**真机存量里仍能遇到 2.0 遗留的带 `zIndex` 的 VIA 行**（样本 15455 条 VIA 中 10404 条载荷含该键，其值恰好等于 id 尾部的数字——正是上面说的「2.0 语义」）。 **读盘时不要假设它不存在。** |
+| zIndex | `number \| null` | ✓ | default: -1 | 同层内的叠放次序（渲染排序键，格式里没有高度语义）。 **它是独立字段，不由 id 推导**：3.0 里未设置时写盘为 **-1**（真实数据中 `"zIndex":-1` 很常见）。 **例外**：`ATTR` / `META` 的默认体直接写 `null`。 「由 id 尾部数字推导」是 **2.0 的语义**，**不要照它推导 3.0 的值**（3.0 的 id 是随机生成的 16 个小写十六进制字符）。 ⚠️ **VIA 是个特例：3.0 写盘不会产出该键**（未设置时整键丢弃）。 但**存量数据里仍能遇到 2.0 遗留的带 `zIndex` 的 VIA 行**，**读盘时不要假设它不存在。** |
 | netName | `string` | ✓ | - | NET，网络名称 |
 | num | `string` | ✓ | - | 焊盘编号 |
 | centerX | `number` | ✓ | - | 焊盘原点 X（mil） |
@@ -32,20 +32,20 @@ id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](..
 | specialPad | `{ startLayer: number; endLayer: number; pad: TPadDef }[]` | ✓ | - | 特殊焊盘 |
 | padOffsetX | `number` | ✓ | - | 孔偏移 X（mil） |
 | padOffsetY | `number` | ✓ | - | 孔偏移 Y（mil） |
-| relativeAngle | `number` | ✓ | - | 孔相对焊盘旋转角度（角度制，**逆时针为正**） |
+| relativeAngle | `number \| null` | ✓ | - | 孔相对焊盘旋转角度（角度制，**逆时针为正**）。`null` 表示该焊盘无孔，孔旋转角不适用。 |
 | plated | `boolean` | ✓ | - | 是否金属化孔壁：`true` = 金属化孔（PTH），`false` = 非金属化孔（NPTH）。 这是区分金属化 / 非金属化的**唯一**字段；过孔（[TPcbVia](./via.md)）没有该字段、恒为金属化。 |
 | padType | [EPadFuncType](../REFERENCE/e-pad-func-type.md) | ✓ | - | 取值范围：NORMAL（普通焊盘）、TEST（测试点）、MARKER（标识点） |
 | topSolderExpansion | `number \| null` | ✓ | - | 顶层阻焊扩展：null 为遵循规则 |
 | bottomSolderExpansion | `number \| null` | ✓ | - | 底层阻焊扩展：null 为遵循规则 |
 | topPasteExpansion | `number \| null` | ✓ | - | 顶层助焊扩展：null 为遵循规则 |
 | bottomPasteExpansion | `number \| null` | ✓ | - | 底层助焊扩展：null 为遵循规则 |
-| connectMode | [EPadConnect](../REFERENCE/e-pad-connect.md) \| null | ✓ | - | 取值范围：DIVERGENCE（热焊（发散））、DIRECT（直连）、NON_CONNECT（无连接） |
+| connectMode | [EPadConnect](../REFERENCE/e-pad-connect.md) \| null | ✓ | - | 热焊-连接方式：null 为遵循规则，其他数据定义同设计规则。 取值范围：DIVERGENCE（热焊（发散））、DIRECT（直连）、NON_CONNECT（无连接） |
 | spokeSpace | `number \| null` | ✓ | - | 热焊-发散间距：null 为遵循规则，其他数据定义同设计规则 |
 | spokeWidth | `number \| null` | ✓ | - | 热焊-发散线宽：null 为遵循规则，其他数据定义同设计规则（mil） |
 | spokeAngle | `number \| null` | ✓ | - | 热焊-发散角度（角度制，**逆时针为正**）：null 为遵循规则，其他数据定义同设计规则 |
 | unusedInnerLayers | `number[]` |  | - | 隐藏焊盘层（可选）：被隐藏焊盘的层数组 |
-| padLen | `number` | ✓ | - | 引脚长度：**单位 mil**（写盘 ×10，编码为 `toFix(pad.padLen * 10, 4)`） |
-| propagationDelay | `number` |  | - | 传播延迟，3.3+ 新增：**单位 ps（皮秒）**。 表示信号经过本焊盘所引入的延迟，参与网络总延迟/等长分析。 默认 0 表示不额外贡献延迟。 |
+| padLen | `number` | ✓ | - | 引脚长度：**单位 mil**（写盘 ×10、读盘 ÷10）。 |
+| propagationDelay | `number` |  | - | 传播延迟，3.3+ 新增：**单位 ps（皮秒）** 表示信号经过本焊盘所引入的延迟，参与网络总延迟/等长分析。 默认 0 表示不额外贡献延迟。 |
 | attrsMap | `{ [key: string]: any }` |  | - | 自定义属性 |
 | refs | [TElementId](../REFERENCE/t-element-id.md)[] |  | - | **反向**关联的图元编号：记录的是「哪些图元引用了本焊盘」 （与 TPcbFill/TPcbShell*.refs 的「本图元引用了谁」方向相反） |
 

@@ -8,7 +8,7 @@ Process rail parameters
 
 ⚠️ **Do not add `direction` to the example**: real samples have no such key in `horizontalSize` / `verticalSize`;
 horizontal / vertical is distinguished by its **position** within PANELIZE (whether `horizontalSize` or `verticalSize`).
-The decoder injects a `direction` field itself (injecting `0` for horizontal and `1` for vertical),
+The reader injects a `direction` field itself (injecting `0` for horizontal and `1` for vertical),
 so **do not rely on this key when reading**.
 
 In PCB / footprint documents it is the carrier of the `horizontalSize` / `verticalSize` fields of [TPanelize](./panelize.md);

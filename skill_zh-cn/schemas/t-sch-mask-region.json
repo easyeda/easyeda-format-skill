@@ -11,7 +11,7 @@
       "type": "boolean"
     },
     "zIndex": {
-      "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）",
+      "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）。`null` 表示未设置",
       "type": [
         "number",
         "null"
@@ -149,5 +149,5 @@
     "strokeWidth",
     "fillStyle"
   ],
-  "description": "屏蔽区域\n\n**原理图族里的一块矩形屏蔽区域**，一行一条（`type:\"MASK_REGION\"`）：\n以 (dotX1, dotY1) 与 (dotX2, dotY2) 为对角的一个矩形区域；\n区域内绘制一个「三角标」（固定底 6 单位、高 6 单位的三角形）标示该屏蔽区。\n\n区域尺寸另受 `maskExpand` 控制：按**扩展尺寸**（取 `expandWidth` / `expandHeight`）还是\n退到**三角标默认尺寸**绘制，两态的区别见该字段说明。\n\n本行的 `id` 由编辑器生成（随机 16 位小写十六进制），图元 id 的几类形态与判别见 `TElementId`。"
+  "description": "屏蔽区域\n\n**原理图族里的一块矩形屏蔽区域**，一行一条（`type:\"MASK_REGION\"`）：\n以 (dotX1, dotY1) 与 (dotX2, dotY2) 为对角的一个矩形区域；\n区域内绘制一个「三角标」（固定底 6 单位、高 6 单位的三角形）标示该屏蔽区。\n\n区域尺寸另受 `maskExpand` 控制：按**扩展尺寸**（取 `expandWidth` / `expandHeight`）还是\n退到**三角标默认尺寸**绘制，两态的区别见该字段说明。\n\n本行的 `id` 由编辑器生成（随机生成的 16 个小写十六进制字符），图元 id 的几类形态与判别见 `TElementId`。"
 }

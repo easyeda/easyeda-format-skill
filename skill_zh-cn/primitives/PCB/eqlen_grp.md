@@ -13,7 +13,7 @@
 
 ⚠️ 它**不是画布上的图形**（没有层、坐标这些字段），只是一份等长关系的登记表。
 
-id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](../REFERENCE/t-element-id.md)。
+id 由编辑器生成（随机生成的 16 个小写十六进制字符），形态见 [TElementId](../REFERENCE/t-element-id.md)。
 
 ## 字段
 

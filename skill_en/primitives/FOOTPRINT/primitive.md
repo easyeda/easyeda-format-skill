@@ -8,7 +8,7 @@ Primitive config
 
 [Outer data id construction]The id is an **array string** `["PRIMITIVE", name]`, and **the layer code is an optional third segment**:
 with a layer code it is appended as `["PRIMITIVE", name, layer code]`, without it the two segments are kept.
-**Writing always uses "layer code into id"** (PCB and FOOTPRINT share the same shape, single-point constructed in `encode/primitive.ts`);
+**Writing always uses "layer code into id"** (PCB and FOOTPRINT share the same shape);
 but **stored FOOTPRINT files** still have the old form "two-segment id + payload carries layerId",
 and both must be recognized when parsing; do not assume a fixed 2 segments, nor that the payload never has layerId.
 - **Segment 1** `"PRIMITIVE"` — fixed prefix;
@@ -28,7 +28,7 @@ otherwise they become two keys and the tombstone can never reach the target row 
 | pick | `boolean` |  | - | Whether pickable |
 | transparency | `number` |  | - | Transparency |
 | color | `string` |  | pattern: ^$\|^#[0-9A-Fa-f]{6}$ | Color |
-| layerId | number \| [ELayerCode](../REFERENCE/e-layer-code.md) |  | - | Layer id. ⚠️ **When writing it is the third segment of the id, not in the payload**: the encoder `encodePrimitive` pushes the layer code into the shell id (id becomes `["PRIMITIVE", primitive name, layer code]`) and strips it from the payload. **The exception is stored FOOTPRINT files** — the old form kept the layer code in the payload with only two id segments; the decoder reads it back into this field, so at this point `layerId` from both sources is present. **See [ELayerCode](../REFERENCE/e-layer-code.md) for which number is which layer** (`1` = top layer, `47` = hole layer …). |
+| layerId | number \| [ELayerCode](../REFERENCE/e-layer-code.md) |  | - | Layer id. ⚠️ **When writing it is the third segment of the id, not in the payload**: the layer code is pushed into the shell id (id becomes `["PRIMITIVE", primitive name, layer code]`) and stripped from the payload. **The exception is stored FOOTPRINT files** — the old form kept the layer code in the payload with only two id segments; reading fills it back into this field, so at this point `layerId` from both sources is present. **See [ELayerCode](../REFERENCE/e-layer-code.md) for which number is which layer** (`1` = top layer, `47` = hole layer …). |
 | viewMode | [EPrimitiveViewMode](../REFERENCE/e-primitive-view-mode.md) |  | - | Allowed values: NORMAL (Normal view), OUTLINE (Outline view) |
 
 ## JSON Schema

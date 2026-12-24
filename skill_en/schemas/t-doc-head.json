@@ -50,13 +50,12 @@
       }
     },
     "uuid": {
-      "description": "Document unique identifier, in several shapes (do **not parse it as \"always 16 hex\ncharacters\"**):\n- **Ordinary document**: 16 lowercase hex characters, e.g. `\"ae038fff0b42ee51\"`\n- **Constant document**: the type name itself, e.g. `FONT` / `CONFIG` / `BLOB`\n- **Host-embedded document**: `<host uuid>_<host inner-shell id>`, real sample `\"52caa9452ee66dee_ie6750\"`\n- **Instance document**: contains `_$` and `~` as two levels of separators, real sample\n`\"3c810a1544706db5_$30968987fbc1647d~ie0_$bbbca101b360e299\"`\n- **Group data**: `<instancePath>@<groupUuid>`\n\n⚠️ The above are only **shape templates**, not a field whitelist — seeing `_` / `~` / `@` or\nnon-hex characters is normal.",
+      "description": "Document unique identifier, in several shapes (do **not parse it as \"always 16 hex\ncharacters\"**):\n- **Ordinary document**: **Recommended: 16 random lowercase hex characters** (`[0-9a-f]`, see `TDocUuid`), e.g. `\"ae038fff0b42ee51\"`\n- **Constant document**: the type name itself, e.g. `FONT` / `CONFIG` / `BLOB`\n- **Host-embedded document**: `<host uuid>_<host inner-shell id>`, real sample `\"52caa9452ee66dee_ie6750\"`\n- **Instance document**: contains `_$` and `~` as two levels of separators, real sample\n`\"3c810a1544706db5_$30968987fbc1647d~ie0_$bbbca101b360e299\"`\n- **Group data**: `<instancePath>@<groupUuid>`\n\n⚠️ The above are only **shape templates**, not a field whitelist — seeing `_` / `~` / `@` or\nnon-hex characters is normal.",
       "type": "string"
     },
     "client": {
-      "description": "Client identifier, 16 lowercase hex characters",
-      "type": "string",
-      "pattern": "^[a-f0-9]{16}$"
+      "description": "Client identifier (string; length and character set are not constrained). **Recommended: 16 random lowercase hex characters.**",
+      "type": "string"
     },
     "updateTime": {
       "description": "Document last-update time: the timestamp written on save (milliseconds).\n\nIt also serves as the source for the document version — when writing to disk, if\n`version` is not passed explicitly, this field's string form is used.",

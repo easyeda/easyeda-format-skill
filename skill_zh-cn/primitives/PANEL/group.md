@@ -14,7 +14,7 @@
 ⚠️ `RADIUS-MEASUREMENT` 的关联落在自己的 `ellipseId` 上（`relationIds` 只含该椭圆 id），
 **不在该扫描范围内**——删掉椭圆会**留下悬空的半径标注**，读取端须自行容忍。
 
-组内成员图元与子组合指向的就是本组合的那个 [TElementId](../REFERENCE/t-element-id.md)，它是 `e` + 16 位小写十六进制、
+组内成员图元与子组合指向的就是本组合的那个 [TElementId](../REFERENCE/t-element-id.md)，它是 `e` + 16 个小写十六进制字符、
 共 17 字符的面板形态。
 
 ## 字段

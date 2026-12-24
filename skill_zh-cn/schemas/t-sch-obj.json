@@ -7,7 +7,7 @@
       "type": "string"
     },
     "zIndex": {
-      "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）",
+      "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）。`null` 表示未设置",
       "type": [
         "number",
         "null"
@@ -78,5 +78,5 @@
     "isMirror",
     "content"
   ],
-  "description": "原理图二进制内嵌对象\n\n**内嵌在画布上的图片 / 附件**，一行一条（`type:\"OBJ\"`）：由 `fileName`、左上角 `startX` / `startY`、\n`width` / `height`、旋转与镜像定位，`content` 存二进制数据本体或指向它的引用。\n\n`content` 按前缀分两种口径：`data:<mediatype>;base64,...` 是**内联**（Data URL 形态）；\n`blob:<hash>` 是**引用**——二进制本体**不在这行里**，而在**全工程共用**的 BLOB 文档中，\n那份文档的 id 就是这个 hash。⚠️ 引用模式下少了 BLOB 文档，本行就只剩一个悬空引用。\n\n⚠️ **`content` 必须存在**：解码时会对 `content` 调 `startsWith`，缺字段会抛错并**中断同一批剩余图元的加载**；\n另外 `width` / `height` 必须**有限且 `≥ 0`**（负值或非有限会被整条丢弃）。\n\n本行的 `id` 由编辑器生成（随机 16 位小写十六进制），图元 id 的几类形态与判别见 `TElementId`。"
+  "description": "原理图二进制内嵌对象\n\n**内嵌在画布上的图片 / 附件**，一行一条（`type:\"OBJ\"`）：由 `fileName`、左上角 `startX` / `startY`、\n`width` / `height`、旋转与镜像定位，`content` 存二进制数据本体或指向它的引用。\n\n`content` 按前缀分两种口径：`data:<mediatype>;base64,...` 是**内联**（Data URL 形态）；\n`blob:<hash>` 是**引用**——二进制本体**不在这行里**，而在**全工程共用**的 BLOB 文档中，\n那份文档的 id 就是这个 hash。⚠️ 引用模式下少了 BLOB 文档，本行就只剩一个悬空引用。\n\n⚠️ **`content` 必须存在**：解码时会对 `content` 调 `startsWith`，缺字段会抛错并**中断同一批剩余图元的加载**；\n另外 `width` / `height` 必须**有限且 `≥ 0`**（负值或非有限会被整条丢弃）。\n\n本行的 `id` 由编辑器生成（随机生成的 16 个小写十六进制字符），图元 id 的几类形态与判别见 `TElementId`。"
 }

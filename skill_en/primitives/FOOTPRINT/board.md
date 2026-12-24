@@ -16,7 +16,7 @@ it gives the board outline, i.e. "what this board looks like".
 
 | Field | Type | Required | Constraints | Description |
 |------|------|------|------|------|
-| path | [TPcbComplexPolygon](../REFERENCE/t-pcb-complex-polygon.md) | ✓ | - | Board outline shape (**complex polygon**, i.e. [TPcbComplexPolygon](../REFERENCE/t-pcb-complex-polygon.md)): each element of the outer array is a subpath, and each element is itself a single polygon ([TPcbSinglePolygon](../REFERENCE/t-pcb-single-polygon.md)). It is read as **[outer contour + inner holes]**, and **only the first subpath is used** (the decoder `finish()` executes `path = path[0]`; later inner holes are currently unused). The id of this primitive is the **fixed singleton name** `"BOARD"` (for **fixed singleton ids** see [TSingletonElementId](../REFERENCE/t-singleton-element-id.md)). |
+| path | [TPcbComplexPolygon](../REFERENCE/t-pcb-complex-polygon.md) | ✓ | - | Board outline shape (**complex polygon**, i.e. [TPcbComplexPolygon](../REFERENCE/t-pcb-complex-polygon.md)): each element of the outer array is a subpath, and each element is itself a single polygon ([TPcbSinglePolygon](../REFERENCE/t-pcb-single-polygon.md)). It is read as **[outer contour + inner holes]**, and **only the first subpath is used** (reading takes only the first subpath; later inner holes are currently unused). The id of this primitive is the **fixed singleton name** `"BOARD"` (for **fixed singleton ids** see [TSingletonElementId](../REFERENCE/t-singleton-element-id.md)). |
 
 ## JSON Schema
 

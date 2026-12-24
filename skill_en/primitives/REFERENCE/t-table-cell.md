@@ -13,7 +13,7 @@ so no primitiveType tag is declared here.
 
 | Field | Type | Required | Constraints | Description |
 |------|------|------|------|------|
-| id | `string` | ✓ | pattern: ^[0-9a-f]{16}$ | Unique id |
+| id | `string` | ✓ | - | Unique id. **Recommended form: see [TElementId](./t-element-id.md)** (16 random lowercase hex characters; not hard-validated) |
 | value | `string` | ✓ | - | Content |
 | rowIndex | `number` | ✓ | min: 0 | Row |
 | columnIndex | `number` | ✓ | min: 0 | Column |
@@ -25,7 +25,7 @@ so no primitiveType tag is declared here.
 | leftStyle | `TLineStyle` | ✓ | - | Border line style (left) |
 | fontStyle | `TTableFontStyle` | ✓ | - | Font style |
 | lineHeight | `number \| null` | ✓ | min: 0 | Line-height multiplier: a multiple relative to the font size (default 1.2); actual line height = lineHeight x fontSize; null means theme default (**the writer produces `null` when unset**; always test for null with `== null`) ⚠️ **It is not a length and has no unit** — do not multiply it by conventions like "0.01 inch". |
-| zIndex | `number \| null` | ✓ | - | Cell independent layer order: controls the stacking order of cells within the same table |
+| zIndex | `number \| null` | ✓ | - | Cell independent layer order: controls the stacking order of cells within the same table. `null` means unset |
 
 ## JSON Schema
 
@@ -48,7 +48,6 @@ so no primitiveType tag is declared here.
 | required | ERROR | `fontStyle`: required field |
 | required | ERROR | `lineHeight`: required field |
 | required | ERROR | `zIndex`: required field |
-| pattern | ERROR | `id`: pattern: ^[0-9a-f]{16}$ |
 | minimum | ERROR | `rowIndex`: minimum: 0 |
 | minimum | ERROR | `columnIndex`: minimum: 0 |
 | minimum | ERROR | `rowSpan`: minimum: 1 |

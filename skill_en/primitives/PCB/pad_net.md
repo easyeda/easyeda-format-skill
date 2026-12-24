@@ -29,9 +29,9 @@ reading fills them back from the id. **Do not recognize its id as a "16-char hex
 |------|------|------|------|------|
 | partitionId | [TElementId](../REFERENCE/t-element-id.md) \| null |  | - | Partition ID; null means no partition: **the value is the shell `id` of the `PARTITION` row** (an element id, not a uuid) |
 | padNet | `string` | ✓ | - | Net name |
-| padLen | `number` | ✓ | - | Pin length (mil) |
-| propagationDelay | `number` |  | - | Propagation delay, added in 3.3+: **unit ps (picoseconds)**. The contribution of this pad (net node) to the total delay of its net; together with `padLen` it participates in equal-length / timing analysis. Default 0 means no extra delay contribution. |
-| attrsMap | `{ [key: string]: any }` |  | - | Custom attributes |
+| padLen | `number \| null` | ✓ | - | Pin length (mil). `null` means unset. |
+| propagationDelay | `number \| null` |  | - | Propagation delay, added in 3.3+: **unit ps (picoseconds)**. The contribution of this pad (net node) to the total delay of its net; together with `padLen` it participates in equal-length / timing analysis. Default 0 means no extra delay contribution; `null` means unset. |
+| attrsMap | `{ [key: string]: any } \| null` |  | - | Custom attributes. `null` means no custom attributes. |
 
 ## JSON Schema
 

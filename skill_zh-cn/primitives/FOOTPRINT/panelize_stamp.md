@@ -14,7 +14,7 @@
 `verticalStamp` 两个字段的**内嵌**载体出现（水平、垂直各一份），
 **方向由它在 [TPanelize](./panelize.md) 里的字段位置表达**。
 
-其 `id`（如单独出现在盘上）形态见 [TElementId](../REFERENCE/t-element-id.md)（普通形态为随机 16 位十六进制）。
+其 `id`（如单独出现在盘上）形态见 [TElementId](../REFERENCE/t-element-id.md)（普通形态为随机生成的 16 个小写十六进制字符）。
 
 ## 字段
 
@@ -25,7 +25,7 @@
 | stampHoleDiameter | `number` | ✓ | - | 邮票孔直径（mil） |
 | stampHoleQuantityPerGroup | `number` | ✓ | - | 邮票孔每组数量 |
 | stampHoleSpacing | `number` | ✓ | - | 邮票孔间距（mil） |
-| center_percent | `number[]` |  | - | 邮票孔组位置与板子左侧的距离——**比例值（0~1 的小数，不是百分数）**， 实际坐标 = 板框左边界 + 比例 × 板框宽度；数组元素对应各组。 例：`[0.3333, 0.6667]` 表示两组分别位于板宽 1/3、2/3 处。 不填时按组序均分：第 i 组取 `(i+1)/(组数+1)`。 |
+| center_percent | `number[] \| null` |  | - | 邮票孔组位置与板子左侧的距离——**比例值（0~1 的小数，不是百分数）**， 实际坐标 = 板框左边界 + 比例 × 板框宽度；数组元素对应各组。 例：`[0.3333, 0.6667]` 表示两组分别位于板宽 1/3、2/3 处。 不填时按组序均分：第 i 组取 `(i+1)/(组数+1)`；`null` 表示未设置，按同一规则均分。 |
 
 ## JSON Schema
 

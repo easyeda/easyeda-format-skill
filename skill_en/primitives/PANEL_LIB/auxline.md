@@ -21,14 +21,14 @@ The row shell's `id` is the panel form of [TElementId](../REFERENCE/t-element-id
 | locked | `boolean` | ✓ | - | Whether locked: once locked, it **cannot be dragged, deleted, resized with mouse/keyboard, or reshaped**, and hitting it pops a lock warning. ⚠️ **Known exception**: the `Ctrl` + drag anchor-point reshape path has no lock check (it can only be triggered after enabling the "locked primitives are also selectable" filter option). |
 | zIndex | `number \| null` | ✓ | default: null | Stacking order: larger is higher. When duplicate values are detected, all are renumbered by primitive order (index+1); without duplicates they are kept as-is. **The default is `null`** (not 0); readers treat `null` as 0. ⚠️ `null` conflicts with "minimum 0", so this field **has no lower bound** and only keeps the default tag. |
 | visible | `boolean` | ✓ | - | Whether visible |
-| cover | `number \| null` | ✓ | - | Whether the cover layer is applied: a 0/1 boolean switch (Cover in the properties panel), unrelated to opacity. For opacity see transScope/transPrint/transWhite; for cover color see [TPanelCanvas](./canvas.md)'s `coverColor`. |
+| cover | `number \| null` | ✓ | - | Whether the cover layer is applied: a 0/1 boolean switch (Cover in the properties panel), unrelated to opacity. For opacity see transScope/transPrint/transWhite; for cover color see [TPanelCanvas](./canvas.md)'s `coverColor`. `null` means unset and the default cover setting applies. |
 | name | `string` | ✓ | - | Name |
 | x | `number` | ✓ | - | X (0.01 inch) |
 | y | `number` | ✓ | - | Y (0.01 inch) |
 | rotation | `number` | ✓ | min: 0, max: 360 | Rotation angle (in degrees, ⚠️ **clockwise is positive**) ⚠️ The panel has **two opposite directions**: this field and `TPanelDimension.rotation` are **clockwise**, while the `rotation` of `POLY` / `STRING` is **counter-clockwise**. Do not read them by the same convention. In addition this field **doubles as the type discriminator**: `0` / `180` / `360` = horizontal, `90` / `270` = vertical. |
 | strokeWidth | `number` | ✓ | min: 0 | Stroke width (reserved, not a canvas dimension) Unit: **0.01 inch** |
-| strokeStyle | [EStrokeStyle](../REFERENCE/e-stroke-style.md) \| null | ✓ | default: null | Allowed values: SOLID (Solid line), SHORT_DASH (Short dash), DOT (Dotted line), DOT_DASH (Dot-dash line) |
-| color | `string` | ✓ | pattern: ^(#[0-9A-Fa-f]{6})\|(rgb\(\d{1,3},\d{1,3},\d{1,3}\))\|(cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\))\|$ | Color |
+| strokeStyle | [EStrokeStyle](../REFERENCE/e-stroke-style.md) \| null | ✓ | default: null | Line style: null means default Allowed values: SOLID (Solid line), SHORT_DASH (Short dash), DOT (Dotted line), DOT_DASH (Dot-dash line) |
+| color | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^rgb\(\d{1,3},\d{1,3},\d{1,3}\)$\|^cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\)$ | Color |
 | length | `number` | ✓ | min: 0 | Length: also serves as the **point/line discriminator** — `0` for an auxiliary point, `100` for an auxiliary line (hard-coded by primitive type) |
 
 ## JSON Schema
@@ -58,7 +58,7 @@ The row shell's `id` is the panel form of [TElementId](../REFERENCE/t-element-id
 | maximum | ERROR | `rotation`: maximum: 360 |
 | minimum | ERROR | `strokeWidth`: minimum: 0 |
 | enum | ERROR | `strokeStyle`: allowed values: SOLID, SHORT_DASH, DOT, DOT_DASH, null |
-| pattern | ERROR | `color`: pattern: ^(#[0-9A-Fa-f]{6})\|(rgb\(\d{1,3},\d{1,3},\d{1,3}\))\|(cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\))\|$ |
+| pattern | ERROR | `color`: pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^rgb\(\d{1,3},\d{1,3},\d{1,3}\)$\|^cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\)$ |
 | minimum | ERROR | `length`: minimum: 0 |
 
 ## Related Primitives

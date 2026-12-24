@@ -23,7 +23,7 @@ An array string is a **keyed id** (see [TKeyedElementId](../REFERENCE/t-keyed-el
 | Field | Type | Required | Constraints | Description |
 |------|------|------|------|------|
 | netType | `string \| null` | ✓ | - | Net type: null means untyped |
-| specialColor | `string \| null` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$ | Special color: null means no special color |
+| specialColor | `string \| null` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^#[0-9A-Fa-f]{8}$ | Special color: null means no special color |
 | retLine | `boolean` | ✓ | - | Whether to show ratsnest |
 | differentialName | `string \| null` | ✓ | - | Differential pair name: null means not a differential pair |
 | isPositiveNet | `boolean` | ✓ | - | Whether positive polarity of the differential pair |
@@ -43,7 +43,7 @@ An array string is a **keyed id** (see [TKeyedElementId](../REFERENCE/t-keyed-el
 | required | ERROR | `differentialName`: required field |
 | required | ERROR | `isPositiveNet`: required field |
 | required | ERROR | `equalLengthGroupName`: required field |
-| pattern | ERROR | `specialColor`: pattern: ^$\|^#[0-9A-Fa-f]{6}$ |
+| pattern | ERROR | `specialColor`: pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^#[0-9A-Fa-f]{8}$ |
 
 ## Related Primitives
 

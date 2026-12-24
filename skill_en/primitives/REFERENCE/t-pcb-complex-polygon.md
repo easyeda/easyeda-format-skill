@@ -36,13 +36,12 @@ sub-path is an inner hole
 (`FILL` / `IMAGE` / `FPC_FILL` / `TPourFill.path`).
 
 **2. Whether the reader consumes all sub-paths**: one-to-one with item 1 — the
-[outer contour + inner holes] tier **takes only the first sub-path** (the decoder's `finish()`
-does `path = path[0]`), the [side by side] tier **parses the whole thing**.
+[outer contour + inner holes] tier **takes only the first sub-path**, the [side by side] tier
+**parses the whole thing**.
 
-⚠️ Boundary: `path = path[0]` **happens only in `finish()` (initial load)**; the incremental
-update's `load()` does not trim and walks all sub-paths. That is, **inner holes are currently not
-rendered afterwards**; still write rings in full per convention when writing data, but do not
-expect them to be used.
+⚠️ Boundary: **only the initial load takes the first sub-path**; incremental updates do not trim
+and walk all sub-paths. That is, **inner holes are currently not rendered afterwards**; still write
+rings in full per convention when writing data, but do not expect them to be used.
 
 ## Direction convention
 Sub-paths are written by convention: **outer contour clockwise, inner holes counterclockwise**

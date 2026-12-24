@@ -42,7 +42,7 @@ const OUTER_SCHEMA = {
     },
     "id": {
       "type": "string",
-      "description": "Unique id. Ordinary primitives use a 16-hex random string; singleton atoms (META / CANVAS / UNIVERSAL, ...) use the atom type name directly; FONT uses the font key and BLOB the content hash, so the format is not restricted here"
+      "description": "Unique id. Ordinary primitives use 16 random lowercase hex characters (`[0-9a-f]`, 64 random bits); singleton atoms (META / CANVAS / UNIVERSAL, ...) use the atom type name directly; FONT uses the font key and BLOB the content hash, so the format is not restricted here"
     },
     "ticket": {
       "type": "integer",

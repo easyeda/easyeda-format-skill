@@ -25,7 +25,7 @@ Its `id` (if it appears on disk on its own) is described in [TElementId](../REFE
 | stampHoleDiameter | `number` | ✓ | - | Stamp-hole diameter (mil) |
 | stampHoleQuantityPerGroup | `number` | ✓ | - | Stamp holes per group |
 | stampHoleSpacing | `number` | ✓ | - | Stamp-hole spacing (mil) |
-| center_percent | `number[]` |  | - | Distance from each stamp-hole group to the left side of the board — **a ratio value (a decimal 0~1, not a percentage)**; actual coordinate = board outline left edge + ratio × board outline width; array elements correspond to each group. Example: `[0.3333, 0.6667]` means the two groups are at 1/3 and 2/3 of the board width respectively. When omitted, they are evenly distributed by group order: the i-th group takes `(i+1)/(group count+1)`. |
+| center_percent | `number[] \| null` |  | - | Distance from each stamp-hole group to the left side of the board — **a ratio value (a decimal 0~1, not a percentage)**; actual coordinate = board outline left edge + ratio × board outline width; array elements correspond to each group. Example: `[0.3333, 0.6667]` means the two groups are at 1/3 and 2/3 of the board width respectively. When omitted, they are evenly distributed by group order: the i-th group takes `(i+1)/(group count+1)`. `null` means unset and the same distribution rule applies. |
 
 ## JSON Schema
 

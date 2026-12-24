@@ -7,7 +7,7 @@
       "type": "string"
     },
     "zIndex": {
-      "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）",
+      "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）。`null` 表示未设置",
       "type": [
         "number",
         "null"

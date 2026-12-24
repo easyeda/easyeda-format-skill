@@ -3,9 +3,8 @@
   "type": "object",
   "properties": {
     "defaultSheet": {
-      "description": "默认原理图页 ID：**空串合法**（真机存在 `{\"defaultSheet\":\"\"}`，表示未设置默认图页）",
-      "type": "string",
-      "pattern": "^$|^[0-9a-f]{16}$"
+      "description": "默认原理图页 ID：**空串合法**（真机存在 `{\"defaultSheet\":\"\"}`，表示未设置默认图页）；**推荐** 16 个随机小写十六进制字符（见 `TDocUuid`；不强制校验）",
+      "type": "string"
     }
   },
   "required": [

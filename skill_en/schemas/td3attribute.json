@@ -16,14 +16,14 @@
       "pattern": "^$|^#[0-9A-Fa-f]{6}$"
     },
     "boardColor": {
-      "description": "Board color",
+      "description": "Board color. The value may be a hex color or a color name (e.g. `\"blue\"`).",
       "type": "string",
-      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$|^[A-Za-z]+$"
     },
     "sprayColor": {
-      "description": "Pad plating",
+      "description": "Pad plating. The value may be a hex color or a color name (e.g. `\"gold\"`).",
       "type": "string",
-      "pattern": "^$|^#[0-9A-Fa-f]{6}$"
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$|^[A-Za-z]+$"
     },
     "layerExpose": {
       "description": "Layer spread",

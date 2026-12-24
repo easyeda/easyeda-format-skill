@@ -63,7 +63,7 @@ metadata:
 
 **外层数据**（最终一致性框架）：
 - `type`: 图元类型名（如 LINE、PAD、VIA）
-- `id`: 唯一标识。普通图元是 16 位十六进制随机串；单例原子（META / CANVAS / UNIVERSAL 等）直接用类型名；FONT 用字体键、BLOB 用内容哈希
+- `id`: 唯一标识。普通图元是随机生成的 16 个小写十六进制字符（`[0-9a-f]`）；单例原子（META / CANVAS / UNIVERSAL 等）直接用类型名；FONT 用字体键、BLOB 用内容哈希
 - `ticket`: 逻辑时钟（递增整数）。**DOCHEAD 行没有 `id`**，外层只有 `type` 和 `ticket` —— `ticket` 由写入方决定，eprj3 保存路径会写（`ProConsistencyManager` 的 `JSON.stringify({ type: DOCHEAD, ticket })`，解析侧 `ProOuterParser` 也会读回来）
 
 **内层数据**：具体图元的属性值，每种图元有对应的字段定义。
@@ -136,16 +136,16 @@ DOCHEAD 是每个文档的第一行，定义文档的类型和元数据。
 | 字段 | 类型 | 必需 | 说明 |
 |------|------|------|------|
 | docType | string | ✓ | 文档类型，如 `SCH_PAGE`、`PCB`、`SYMBOL`、`FOOTPRINT` |
-| client | string | ✓ | 客户端 ID - **16 位小写十六进制**（如 `1f0f511a4641034c`），用户可指定，否则 AI 推断 |
-| uuid | string | ✓ | 文档唯一标识 - **16 位小写十六进制**，用户可指定，否则 AI 推断 |
+| client | string | ✓ | 客户端 ID - **16 个随机小写十六进制字符**（如 `1f0f511a4641034c`），用户可指定，否则 AI 推断 |
+| uuid | string | ✓ | 文档唯一标识 - **16 个随机小写十六进制字符**，用户可指定，否则 AI 推断 |
 | updateTime | number | - | 更新时间戳（毫秒）- 用户可指定，否则 AI 推断（当前时间） |
 | version | string | - | 版本号 - 用户可指定，否则 AI 推断（通常与 updateTime 相同） |
 
 **用户字段指定规则**：
-- 如果用户在请求中提供了 `client`、`uuid`、`updateTime`、`version`，使用用户指定的值（`client` / `uuid` 仍需满足 16 位小写十六进制）
+- 如果用户在请求中提供了 `client`、`uuid`、`updateTime`、`version`，使用用户指定的值（`client` / `uuid` 仍需满足 16 个随机小写十六进制字符）
 - 如果用户未提供，AI 推断合理的默认值：
-  - `client`: 生成 16 位小写十六进制字符
-  - `uuid`: 生成 16 位小写十六进制字符
+  - `client`: 生成 16 个随机小写十六进制字符
+  - `uuid`: 生成 16 个随机小写十六进制字符
   - `updateTime`: 使用当前时间戳（毫秒）
   - `version`: 与 `updateTime` 相同
 
@@ -154,7 +154,7 @@ DOCHEAD 是每个文档的第一行，定义文档的类型和元数据。
 {"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","client":"1f0f511a4641034c","uuid":"81ace96648894616","updateTime":1777537222142,"version":"1777537222142"}|
 ```
 
-**示例（用户指定 client，同样必须是 16 位小写十六进制）**:
+**示例（用户指定 client，同样必须是 16 个随机小写十六进制字符）**:
 ```json
 {"type":"DOCHEAD","ticket":1}||{"docType":"SCH_PAGE","client":"a1b2c3d4e5f60718","uuid":"81ace96648894616","updateTime":1777537222142,"version":"1777537222142"}|
 ```

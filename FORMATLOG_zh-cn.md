@@ -4,6 +4,44 @@
 
 ---
 
+## 2026-12-24
+
+V4 校验放宽与颜色编码扩展：id 强校验改推荐、一批字段允许 null、PCB 特殊颜色支持 8 位色。
+
+### id 类字段的强校验放宽为推荐
+
+- `DOCHEAD.client`、`LINE.lineGroup`、表格单元格 `id`（含 `TTableCell` 与 `TSchTable.tableCell[]`）、`CONFIG` 的 `defaultSheet` 等，原先用 16 位十六进制 pattern 在 Schema 里强校验，现 pattern 已移除
+- `client` 的新口径：「字符串，不限制长度 / 字符集；**推荐** 16 个随机小写十六进制字符」
+- `lineGroup` 的新口径：推荐形态 `TElementId`（16 个小写十六进制字符）但**不强校验**；可为空串或 `null`，指向不存在的 id 时 `LINE` 回落默认样式
+- 全库行文统一为「随机生成的 16 个小写十六进制字符（`[0-9a-f]`）」；生成数据时仍按推荐形态写
+
+### 一批字段放宽为可空（`null` 表示未设置）
+
+- 19 个 Schema 的一批字段 `type` 由 `"string"` / `"boolean"` / `"number"` 放宽为 `["string","null"]` 等形式；`required` 均未变
+- 原理图侧：`ATTR` 的 `value` / `keyVisible` / `valueVisible`、图形类的 `rotation`（`null` 按 `0` 处理）、`CIRCLE` / `ELLIPSE` / `RECT` / `TEXT` 及 `FONT_STYLE` 相关字段
+- PCB / 面板侧：`PAD`、`ATTR`、`IMAGE`、`STRING`、`DIMENSION`、`FILL`、`POLY`、`SHELL_ENTITY`、`PANELIZE` / `PANELIZE_STAMP`、`LAYER_PHYS`、`PAD_NET`、`TM_PCB_COMPONENT` 等类型的一批字段
+- 枚举同步追加 `null` 取值：文字对齐 `align`（九宫格方位，含 `FONT_STYLE.align` 与各文字图元的 `text.align`）和 `SHELL_ENTITY.entityBelong`，`null` 表示未设置 / 按默认处理
+
+### PCB 特殊颜色支持 8 位十六进制（含透明度）
+
+- `specialColor` 族字段（`NET` / `ATTR` / `DIMENSION` / `FILL` / `IMAGE` / `POLY` / `STRING` / `TM_PCB_COMPONENT`）的 pattern 由 `^$|^#RRGGBB$` 扩为 `^$|^#RRGGBB$|^#RRGGBBAA$`
+- `#RRGGBBAA` 的末两位是透明度（alpha）；字段本身可空，`null` 表示无特殊颜色
+
+### D3 属性颜色支持颜色名
+
+- `D3_ATTRIBUTE` 的 `boardColor` / `sprayColor` pattern 由 `^$|^#RRGGBB$` 扩为 `^$|^#RRGGBB$|^[A-Za-z]+$`，可直接写颜色名（如面板画布的 `white`）
+
+### 面板侧颜色 pattern 锚定修正
+
+- `AUXLINE.color`、`PANEL_CANVAS.coverColor` / `backgroundColor`、`PANEL_POLY` / `PANEL_STRING` 的 `strokeColor` / `fillColor` 原先的 pattern 写作 `^(A)|(B)|(C)|$`，顶层交替的 `|$` 分支使其**匹配任何字符串**、校验形同虚设
+- 现统一改写为正确锚定的 `^$|^A$|^B$|^C$` 形式；允许的取值集合不变（空串 / `#RRGGBB` / `rgb(...)` / `cmyk(...)`），但校验真正生效，生成数据时别再依赖「乱写也能过」
+
+### 校验器同步
+
+- `validate.js` / `validate-source.js` 随上述 Schema 与文案同步更新
+
+---
+
 ## 2026-12-04
 
 V4 细节补充：吸附范围、退化图元与字段可缺省。

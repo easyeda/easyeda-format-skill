@@ -15,7 +15,7 @@
   （见 `TNetClass`）。所以**载荷里看不到名字，不要以为是漏写**。
 
 ⚠️ 它是**键式 id** —— 盘上是数组串（见 [TKeyedElementId](../REFERENCE/t-keyed-element-id.md)），
-不要按 16 位 hex 去校验。
+不要按 16 个小写十六进制字符去校验。
 
 ## 字段
 

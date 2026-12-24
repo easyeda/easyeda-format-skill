@@ -25,8 +25,8 @@ This type is a **singleton record** (the row shell's `id` is always `"CANVAS"`),
 | print | `string` | ✓ | - | Print method |
 | craft | `string` | ✓ | - | Surface craft |
 | desc | `string` | ✓ | - | Description |
-| coverColor | `string` | ✓ | pattern: ^(#[0-9A-Fa-f]{6})\|(rgb\(\d{1,3},\d{1,3},\d{1,3}\))\|(cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\))\|$ | Cover color: the default is the **string color name `"white"`** (see the default table at the top of this type), not a color code |
-| backgroundColor | `string` |  | pattern: ^(#[0-9A-Fa-f]{6})\|(rgb\(\d{1,3},\d{1,3},\d{1,3}\))\|(cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\))\|$ | Background color |
+| coverColor | `string` | ✓ | pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^rgb\(\d{1,3},\d{1,3},\d{1,3}\)$\|^cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\)$\|^[A-Za-z]+$ | Cover color: the default is the **string color name `"white"`** (see the default table at the top of this type), not a color code |
+| backgroundColor | `string` |  | pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^rgb\(\d{1,3},\d{1,3},\d{1,3}\)$\|^cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\)$ | Background color |
 | orderWidth | `string` | ✓ | - | Maximum order board-outline width: a **unit-suffixed string** (e.g. `"393mm"`), derived from the bounding box of the intersection of the board-outline layer and the canvas |
 | orderHeight | `string` | ✓ | - | Maximum order board-outline height: a **unit-suffixed string** (e.g. `"579mm"`) |
 
@@ -50,8 +50,8 @@ This type is a **singleton record** (the row shell's `id` is always `"CANVAS"`),
 | required | ERROR | `coverColor`: required field |
 | required | ERROR | `orderWidth`: required field |
 | required | ERROR | `orderHeight`: required field |
-| pattern | ERROR | `coverColor`: pattern: ^(#[0-9A-Fa-f]{6})\|(rgb\(\d{1,3},\d{1,3},\d{1,3}\))\|(cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\))\|$ |
-| pattern | ERROR | `backgroundColor`: pattern: ^(#[0-9A-Fa-f]{6})\|(rgb\(\d{1,3},\d{1,3},\d{1,3}\))\|(cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\))\|$ |
+| pattern | ERROR | `coverColor`: pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^rgb\(\d{1,3},\d{1,3},\d{1,3}\)$\|^cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\)$\|^[A-Za-z]+$ |
+| pattern | ERROR | `backgroundColor`: pattern: ^$\|^#[0-9A-Fa-f]{6}$\|^rgb\(\d{1,3},\d{1,3},\d{1,3}\)$\|^cmyk\(\d{1,3},\d{1,3},\d{1,3},\d{1,3}\)$ |
 
 ## Related Primitives
 

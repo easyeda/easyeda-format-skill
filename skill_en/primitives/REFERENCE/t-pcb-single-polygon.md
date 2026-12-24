@@ -27,9 +27,8 @@ repeating sequence of "instruction name + that instruction's arguments":
 - `CARC` center arc: `startX startY CARC angle endX endY`
 - `C` cubic bezier: `x1 y1 C x2 y2 x3 y3 x4 y4 ...`, each group of four is one curve
 
-⚠️ **`C` has narrower support than the other three**: the outline decoder (the
-`parseShapeModel` → instruction loop used by each `*Decode`) **recognizes only `L` / `ARC` /
-`CARC`** and throws on `C`; only paths going through `ParsePath` (such as pads) can decode `C`.
+⚠️ **`C` has narrower support than the other three**: outline reading **recognizes only `L` / `ARC` /
+`CARC`** and throws on `C`; only another parsing path (such as pads) can decode `C`.
 Before writing `C`, confirm the target primitive's parse path supports it.
 
 It can also be written wholly as one of the following two **standalone forms mutually exclusive

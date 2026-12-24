@@ -13,7 +13,7 @@ PCB / 封装域里的**区域图元**，一行一条（`type:"REGION"`）：在�
 除辅助手工设计外，还要供自动布局布线等自动化工具读取「这一范围内不能放什么」，
 具体禁什么由 `prohibitType` 列出（禁止元件 / 过孔 / 布线 / 填充 / 覆铜 / 内电层）。
 
-id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](../REFERENCE/t-element-id.md)。
+id 由编辑器生成（随机生成的 16 个小写十六进制字符），形态见 [TElementId](../REFERENCE/t-element-id.md)。
 
 ## 字段
 
@@ -23,10 +23,10 @@ id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](..
 | locked | `boolean` | ✓ | - | 是否锁定：锁定后**不能拖拽、不能删除、不能用鼠标键盘调整大小、不能调整形状**。 实际是以**锁弹窗**（`ActionForLockedObjectsDialog`）拦截，用户可在弹窗里选 「解锁并继续」，所以不是硬禁止。 |
 | layerId | number \| [ELayerCode](../REFERENCE/e-layer-code.md) | ✓ | - | 层编号。 **第几号是哪一层见 [ELayerCode](../REFERENCE/e-layer-code.md)** —— 那是层编号的枚举（`1` = 顶层、`47` = 孔层 …）， 里面逐条写了每个编号对应的**层类型字符串名**。 ⚠️ 类型写成 **`number \| ELayerCode`** 而不是单用枚举：实际数据里层号本来就是普通数字， 消费方大量按 `number` 传值，收紧成枚举会让那些构造点编译不过。 |
 | partitionId | [TElementId](../REFERENCE/t-element-id.md) \| null |  | - | 所属分区编号，为null表示无分区：**值是 `PARTITION` 行的外壳 `id`**（图元 id，不是 uuid） |
-| zIndex | `number \| null` |  | - | 同层叠放次序；**REGION 的编码端没有 ZIndex 分支**，写盘不产出本键，故标为可选。 |
+| zIndex | `number \| null` |  | - | 同层叠放次序；**写盘不产出本键**，故标为可选。`null` 表示未设置。 |
 | width | `number` | ✓ | - | 线宽。**必须 > 0**，否则整行 REGION 会被解码端静默拒收。 解码端 `check()`：`width` 为空 / `NaN` / `<= 0` 时校验不通过， `check()` 失败则 `finish()` 返回 null、**整条 REGION 直接消失**（无任何报错）。 ⚠️ 这是 **REGION 特有的限制**：`TPcbBase` 系的其它类型（LINE / POLY / FILL） **没有**这条校验。（mil） |
 | prohibitType | [EProhibitType](../REFERENCE/e-prohibit-type.md)[] | ✓ | - | 禁止类型，可同时存在多个（取值与含义见 EProhibitType） 旧格式遗留的编号（不是当前取值，解析时需兼容）： 1 布线与放置填充区域、2 元件、3 过孔、4 覆铜与内电层、 5 布线、6 放置填充区域、7 覆铜、8 内电层； **9 是「约束区域」标记**——旧数据用它表示该区域类型为 CONSTRAINT， 解析时会被识别并**从本数组中剔除**（不会出现在最终的 prohibitType 里）。 |
-| path | [TPcbComplexPolygon](../REFERENCE/t-pcb-complex-polygon.md) | ✓ | - | 区域外形（**复杂多边形**，即 [TPcbComplexPolygon](../REFERENCE/t-pcb-complex-polygon.md)）：外层数组的每个元素是一条子路径， 每个元素本身又是一个单多边形（[TPcbSinglePolygon](../REFERENCE/t-pcb-single-polygon.md)）。 读法为 **【外轮廓 + 内洞】**，且**只取首个子路径** （解码器的 `finish()` 会执行 `path = path[0]`，后续内洞当前不会被使用）。 |
+| path | [TPcbComplexPolygon](../REFERENCE/t-pcb-complex-polygon.md) | ✓ | - | 区域外形（**复杂多边形**，即 [TPcbComplexPolygon](../REFERENCE/t-pcb-complex-polygon.md)）：外层数组的每个元素是一条子路径， 每个元素本身又是一个单多边形（[TPcbSinglePolygon](../REFERENCE/t-pcb-single-polygon.md)）。 读法为 **【外轮廓 + 内洞】**，且**只取首个子路径** （读取时只取首个子路径，后续内洞当前不会被使用）。 |
 | name | `string` |  | - | 区域名称：**只有 CONSTRAINT（约束）区域才有实际含义**（可缺省）。 ⚠️ **别按「PROHIBIT 区域没有这个键」来写解析代码**：编码端该 case **少了 `break`**， PROHIBIT 分支不返回、直接**落到 `RegionType` 分支返回 `'PROHIBIT'`**，所以盘上该键 照样会写——真实数据里 PROHIBIT 区域的 `name` 就是那个字符串 `"PROHIBIT"`， 没有任何名称语义。 **判断区域类型请一律看 `regionType`，不要看 `name`。** |
 | regionType | [ERegionType](../REFERENCE/e-region-type.md) | ✓ | - | 取值范围：PROHIBIT（禁止区域）、CONSTRAINT（约束区域） |
 

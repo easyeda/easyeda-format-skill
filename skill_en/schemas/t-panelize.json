@@ -51,8 +51,11 @@
           "type": "number"
         },
         "center_percent": {
-          "description": "Distance from each stamp-hole group to the left side of the board — **a ratio value (a decimal 0~1, not a percentage)**;\nactual coordinate = board outline left edge + ratio × board outline width; array elements correspond to each group.\nExample: `[0.3333, 0.6667]` means the two groups are at 1/3 and 2/3 of the board width respectively.\nWhen omitted, they are evenly distributed by group order: the i-th group takes `(i+1)/(group count+1)`.",
-          "type": "array",
+          "description": "Distance from each stamp-hole group to the left side of the board — **a ratio value (a decimal 0~1, not a percentage)**;\nactual coordinate = board outline left edge + ratio × board outline width; array elements correspond to each group.\nExample: `[0.3333, 0.6667]` means the two groups are at 1/3 and 2/3 of the board width respectively.\nWhen omitted, they are evenly distributed by group order: the i-th group takes `(i+1)/(group count+1)`.\n`null` means unset and the same distribution rule applies.",
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "type": "number"
           }
@@ -91,8 +94,11 @@
           "type": "number"
         },
         "center_percent": {
-          "description": "Distance from each stamp-hole group to the left side of the board — **a ratio value (a decimal 0~1, not a percentage)**;\nactual coordinate = board outline left edge + ratio × board outline width; array elements correspond to each group.\nExample: `[0.3333, 0.6667]` means the two groups are at 1/3 and 2/3 of the board width respectively.\nWhen omitted, they are evenly distributed by group order: the i-th group takes `(i+1)/(group count+1)`.",
-          "type": "array",
+          "description": "Distance from each stamp-hole group to the left side of the board — **a ratio value (a decimal 0~1, not a percentage)**;\nactual coordinate = board outline left edge + ratio × board outline width; array elements correspond to each group.\nExample: `[0.3333, 0.6667]` means the two groups are at 1/3 and 2/3 of the board width respectively.\nWhen omitted, they are evenly distributed by group order: the i-th group takes `(i+1)/(group count+1)`.\n`null` means unset and the same distribution rule applies.",
+          "type": [
+            "array",
+            "null"
+          ],
           "items": {
             "type": "number"
           }
@@ -107,7 +113,7 @@
       ]
     },
     "horizontalSize": {
-      "description": "Process rail parameters\n\n⚠️ **Do not add `direction` to the example**: real samples have no such key in `horizontalSize` / `verticalSize`;\nhorizontal / vertical is distinguished by its **position** within PANELIZE (whether `horizontalSize` or `verticalSize`).\nThe decoder injects a `direction` field itself (injecting `0` for horizontal and `1` for vertical),\nso **do not rely on this key when reading**.\n\nIn PCB / footprint documents it is the carrier of the `horizontalSize` / `verticalSize` fields of `TPanelize`;\nits `id` (if it appears on disk on its own) is described in `TElementId` (normal form is random 16-char hex).",
+      "description": "Process rail parameters\n\n⚠️ **Do not add `direction` to the example**: real samples have no such key in `horizontalSize` / `verticalSize`;\nhorizontal / vertical is distinguished by its **position** within PANELIZE (whether `horizontalSize` or `verticalSize`).\nThe reader injects a `direction` field itself (injecting `0` for horizontal and `1` for vertical),\nso **do not rely on this key when reading**.\n\nIn PCB / footprint documents it is the carrier of the `horizontalSize` / `verticalSize` fields of `TPanelize`;\nits `id` (if it appears on disk on its own) is described in `TElementId` (normal form is random 16-char hex).",
       "type": "object",
       "properties": {
         "on": {
@@ -144,7 +150,7 @@
       ]
     },
     "verticalSize": {
-      "description": "Process rail parameters\n\n⚠️ **Do not add `direction` to the example**: real samples have no such key in `horizontalSize` / `verticalSize`;\nhorizontal / vertical is distinguished by its **position** within PANELIZE (whether `horizontalSize` or `verticalSize`).\nThe decoder injects a `direction` field itself (injecting `0` for horizontal and `1` for vertical),\nso **do not rely on this key when reading**.\n\nIn PCB / footprint documents it is the carrier of the `horizontalSize` / `verticalSize` fields of `TPanelize`;\nits `id` (if it appears on disk on its own) is described in `TElementId` (normal form is random 16-char hex).",
+      "description": "Process rail parameters\n\n⚠️ **Do not add `direction` to the example**: real samples have no such key in `horizontalSize` / `verticalSize`;\nhorizontal / vertical is distinguished by its **position** within PANELIZE (whether `horizontalSize` or `verticalSize`).\nThe reader injects a `direction` field itself (injecting `0` for horizontal and `1` for vertical),\nso **do not rely on this key when reading**.\n\nIn PCB / footprint documents it is the carrier of the `horizontalSize` / `verticalSize` fields of `TPanelize`;\nits `id` (if it appears on disk on its own) is described in `TElementId` (normal form is random 16-char hex).",
       "type": "object",
       "properties": {
         "on": {
@@ -209,15 +215,21 @@
       "type": "number"
     },
     "markPosition": {
-      "description": "Mark point positions: **at most 4** (stored in the order top-left, top-right, bottom-left, bottom-right).\n\nEach element is **4 numbers**, giving the four distances from that mark point center to the outermost bbox:\n**`[to top, to right, to bottom, to left]`**.",
-      "type": "array",
+      "description": "Mark point positions: **at most 4** (stored in the order top-left, top-right, bottom-left, bottom-right).\n\nEach element is **4 numbers**, giving the four distances from that mark point center to the outermost bbox:\n**`[to top, to right, to bottom, to left]`**. `null` means unset.",
+      "type": [
+        "array",
+        "null"
+      ],
       "items": {
         "type": "array"
       }
     },
     "positionHolePosition": {
-      "description": "Locating-hole positions: same structure as `markPosition` (at most 4; each 4 numbers =\n`[to top, to right, to bottom, to left]` four distances), only carrying locating holes instead of mark points.",
-      "type": "array",
+      "description": "Locating-hole positions: same structure as `markPosition` (at most 4; each 4 numbers =\n`[to top, to right, to bottom, to left]` four distances), only carrying locating holes instead of mark points.\n`null` means unset.",
+      "type": [
+        "array",
+        "null"
+      ],
       "items": {
         "type": "array"
       }

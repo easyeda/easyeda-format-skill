@@ -28,7 +28,7 @@
       "type": "boolean"
     },
     "cover": {
-      "description": "Whether the cover layer is applied: a 0/1 boolean switch (Cover in the properties panel), unrelated to opacity.\nFor opacity see transScope/transPrint/transWhite; for cover color see `TPanelCanvas`'s `coverColor`.",
+      "description": "Whether the cover layer is applied: a 0/1 boolean switch (Cover in the properties panel), unrelated to opacity.\nFor opacity see transScope/transPrint/transWhite; for cover color see `TPanelCanvas`'s `coverColor`.\n`null` means unset and the default cover setting applies.",
       "type": [
         "number",
         "null"

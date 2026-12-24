@@ -35,7 +35,7 @@
 另注：成员类型清单里的 [TPcbShellCut](./shellcut.md) **已废弃**（当前版本写盘停用、被 `SHELL_ENTITY`
 取代，仅保留解析兼容），列出来是为完整反映格式契约。
 
-本图元的 id 由编辑器生成（随机 16 位十六进制），形态见 [TElementId](../REFERENCE/t-element-id.md)。
+本图元的 id 由编辑器生成（随机生成的 16 个小写十六进制字符），形态见 [TElementId](../REFERENCE/t-element-id.md)。
 
 ## 字段
 

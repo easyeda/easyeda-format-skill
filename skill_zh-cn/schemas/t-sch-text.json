@@ -7,7 +7,7 @@
       "type": "string"
     },
     "zIndex": {
-      "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）",
+      "description": "同层内的叠放次序：渲染排序键，数值越小越靠下（格式里没有高度语义）。`null` 表示未设置",
       "type": [
         "number",
         "null"
@@ -69,50 +69,53 @@
       ]
     },
     "fontFamily": {
-      "description": "字体名称",
+      "description": "字体名称。`null` 表示使用默认字体",
       "type": [
         "string",
         "null"
       ]
     },
     "fontSize": {
-      "description": "字体大小，与坐标等单位相同",
+      "description": "字体大小，与坐标等单位相同。`null` 表示使用默认字号",
       "type": [
         "number",
         "null"
       ]
     },
     "strikeout": {
-      "description": "是否加删除线",
+      "description": "是否加删除线。`null` 表示未设置（默认不加删除线）",
       "type": [
         "boolean",
         "null"
       ]
     },
     "underline": {
-      "description": "是否加下划线",
+      "description": "是否加下划线。`null` 表示未设置（默认不加下划线）",
       "type": [
         "boolean",
         "null"
       ]
     },
     "italic": {
-      "description": "是否斜体",
+      "description": "是否斜体。`null` 表示未设置（默认不斜体）",
       "type": [
         "boolean",
         "null"
       ]
     },
     "fontWeight": {
-      "description": "是否加粗",
+      "description": "是否加粗。`null` 表示未设置（默认不加粗）",
       "type": [
         "boolean",
         "null"
       ]
     },
     "align": {
-      "description": "对齐模式",
-      "type": "string",
+      "description": "对齐模式。`null` 表示未设置，使用默认对齐。",
+      "type": [
+        "string",
+        "null"
+      ],
       "enum": [
         "LEFT_BOTTOM",
         "CENTER_BOTTOM",
@@ -122,7 +125,8 @@
         "RIGHT_MIDDLE",
         "LEFT_TOP",
         "CENTER_TOP",
-        "RIGHT_TOP"
+        "RIGHT_TOP",
+        null
       ],
       "enumDescriptions": {
         "LEFT_BOTTOM": "左底",
@@ -153,5 +157,5 @@
     "fontWeight",
     "align"
   ],
-  "description": "文本\n\n**原理图族里的一段画布文字**，一行一条（`type:\"TEXT\"`）：图上写的说明 / 注释，\n只按自己的坐标与字体样式绘制，**不挂宿主**（这一点与器件属性 `TSchAttr` 不同）。\n\n样式来自 `TFontStyle`；文本锚在 `x` / `y` 上，`rotation` 是**绕该点逆时针**的角度。\n`version` 为 `'2.0'` 表示这条数据由 2.0 转换而来——两版的**文本原点解析不一致**，靠它区分。\n\n⚠️ 本类型也是 CIRCLE / RECT / ELLIPSE 内嵌 `text` 字段的来源，但**盘上内嵌的那份是缩减形态**：\n`align` 与 `groupId` / `locked` / `zIndex` 恒为 `null`，另多一个本类型**没有收录**的\n`lineHeight`（行高倍数，`null` = 主题默认）——那是有意保留的扩展字段，解码端会读。\n\n⚠️ **`value` 为空串时读盘会被整条丢弃**（解码侧判 `!value` 即非法，静默跳过）——不需要的文字请直接不写该记录。\n\n本行的 `id` 由编辑器生成（随机 16 位小写十六进制），图元 id 的几类形态与判别见 `TElementId`。"
+  "description": "文本\n\n**原理图族里的一段画布文字**，一行一条（`type:\"TEXT\"`）：图上写的说明 / 注释，\n只按自己的坐标与字体样式绘制，**不挂宿主**（这一点与器件属性 `TSchAttr` 不同）。\n\n样式来自 `TFontStyle`；文本锚在 `x` / `y` 上，`rotation` 是**绕该点逆时针**的角度。\n`version` 为 `'2.0'` 表示这条数据由 2.0 转换而来——两版的**文本原点解析不一致**，靠它区分。\n\n⚠️ 本类型也是 CIRCLE / RECT / ELLIPSE 内嵌 `text` 字段的来源，但**盘上内嵌的那份是缩减形态**：\n`align` 与 `groupId` / `locked` / `zIndex` 恒为 `null`，另多一个本类型**没有收录**的\n`lineHeight`（行高倍数，`null` = 主题默认）——那是有意保留的扩展字段，解码端会读。\n\n⚠️ **`value` 为空串时读盘会被整条丢弃**（解码侧判 `!value` 即非法，静默跳过）——不需要的文字请直接不写该记录。\n\n本行的 `id` 由编辑器生成（随机生成的 16 个小写十六进制字符），图元 id 的几类形态与判别见 `TElementId`。"
 }

@@ -32,7 +32,7 @@
       "type": "boolean"
     },
     "cover": {
-      "description": "是否加盖遮盖层：0/1 的布尔开关（属性面板的 Cover），与透明度无关。\n透明度见 transScope/transPrint/transWhite，遮盖颜色见 `TPanelCanvas` 的 `coverColor`",
+      "description": "是否加盖遮盖层：0/1 的布尔开关（属性面板的 Cover），与透明度无关。\n透明度见 transScope/transPrint/transWhite，遮盖颜色见 `TPanelCanvas` 的 `coverColor`。\n`null` 表示未设置（按默认遮盖设置处理）",
       "type": [
         "number",
         "null"
@@ -77,12 +77,12 @@
     "strokeColor": {
       "description": "描边颜色",
       "type": "string",
-      "pattern": "^(#[0-9A-Fa-f]{6})|(rgb\\(\\d{1,3},\\d{1,3},\\d{1,3}\\))|(cmyk\\(\\d{1,3},\\d{1,3},\\d{1,3},\\d{1,3}\\))|$"
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$|^rgb\\(\\d{1,3},\\d{1,3},\\d{1,3}\\)$|^cmyk\\(\\d{1,3},\\d{1,3},\\d{1,3},\\d{1,3}\\)$"
     },
     "fillColor": {
       "description": "填充 1.无填充模式：\"\" 2.颜色模式：#FF00FF 3.图片内嵌模式：data,base64,xxxxaaa134234 4.图片外部引用模式：blob:hashid",
       "type": "string",
-      "pattern": "^$|^(#[0-9A-Fa-f]{6})|(rgb\\(\\d{1,3},\\d{1,3},\\d{1,3}\\))|(cmyk\\(\\d{1,3},\\d{1,3},\\d{1,3},\\d{1,3}\\))$|^(data:)|(blob:)"
+      "pattern": "^$|^#[0-9A-Fa-f]{6}$|^rgb\\(\\d{1,3},\\d{1,3},\\d{1,3}\\)$|^cmyk\\(\\d{1,3},\\d{1,3},\\d{1,3},\\d{1,3}\\)$|^data:|^blob:"
     },
     "opacity": {
       "description": "不透明度：0 - 1",
@@ -107,7 +107,7 @@
       "type": "boolean"
     },
     "matrix": {
-      "description": "变换矩阵：6 元仿射 `[a, b, c, d, e, f]`，**Y 轴镜像空间**下的矩阵\n（写盘时按 Y 镜像做共轭：`MIRROR_Y · matrix · MIRROR_Y`）；\n`[1, 0, 0, 0, 1, 0]` 为单位阵。\n\n⚠️ **POLY 没有 `x` / `y` 字段，图元位置只能由本矩阵承载**：位置即矩阵的\n**平移分量（第 5 / 6 元）**；写纯平移用 `[1, 0, x, 0, 1, y]`（注意写出后会经上述 Y 镜像共轭）。\n旋转 / 缩放同样都在矩阵里；`rotation` 是**控制点角度**，不是图元位置。",
+      "description": "变换矩阵：6 元仿射 `[a, b, c, d, e, f]`，**Y 轴镜像空间**下的矩阵\n（写盘时按 Y 镜像做共轭：`MIRROR_Y · matrix · MIRROR_Y`）；\n`[1, 0, 0, 0, 1, 0]` 为单位阵。\n\n⚠️ **POLY 没有 `x` / `y` 字段，图元位置只能由本矩阵承载**：位置即矩阵的\n**平移分量（第 5 / 6 元）**；写纯平移用 `[1, 0, x, 0, 1, y]`（注意写出后会经上述 Y 镜像共轭）。\n旋转 / 缩放同样都在矩阵里；`rotation` 是**控制点角度**，不是图元位置。\n`null` 表示无变换（按单位矩阵处理）",
       "type": [
         "array",
         "null"
@@ -131,14 +131,14 @@
       }
     },
     "transPrint": {
-      "description": "自定义打印层不透明度（可选）：被控制范围选中，默认 0.3，未选中，默认 0，范围 0~1",
+      "description": "自定义打印层不透明度（可选）：被控制范围选中，默认 0.3，未选中，默认 0，范围 0~1。`null` 表示未设置（按默认值处理）",
       "type": [
         "number",
         "null"
       ]
     },
     "transWhite": {
-      "description": "自定义遮盖层不透明度（可选）：被控制范围选中，默认 0.3，未选中，默认 0，范围 0~1",
+      "description": "自定义遮盖层不透明度（可选）：被控制范围选中，默认 0.3，未选中，默认 0，范围 0~1。`null` 表示未设置（按默认值处理）",
       "type": [
         "number",
         "null"
@@ -166,5 +166,5 @@
     "displayStroke",
     "matrix"
   ],
-  "description": "面板多边形\n\n面板族（PANEL / PANEL_LIB）里的**面状图形**，一行一条（`type:\"POLY\"`）。\n面板上按层铺开的图形（板框、挖孔 / 挖空、灯光、鼓包等）都由它表达，\n归属哪一层由 `layer` 决定（层的取值见 `TPanelBase`）。\n\n外形是**复杂多边形** `ploys`：**首环为外轮廓、后续各环为内洞**，故一个图元就能画出带孔的形状；\n描边与填充可分别用 `displayStroke` / `displayFill` 开关，填充除纯色外还支持**图片内嵌**与**外部引用**。\n\n⚠️ 本类型**没有 `x` / `y`**，位置、旋转、缩放全在 `matrix` 里；`rotation` 只是控制点角度。\n\n行外壳的 `id` 是 `TElementId` 的**面板形态**：`e` 前缀 + 16 位小写十六进制、共 17 字符。"
+  "description": "面板多边形\n\n面板族（PANEL / PANEL_LIB）里的**面状图形**，一行一条（`type:\"POLY\"`）。\n面板上按层铺开的图形（板框、挖孔 / 挖空、灯光、鼓包等）都由它表达，\n归属哪一层由 `layer` 决定（层的取值见 `TPanelBase`）。\n\n外形是**复杂多边形** `ploys`：**首环为外轮廓、后续各环为内洞**，故一个图元就能画出带孔的形状；\n描边与填充可分别用 `displayStroke` / `displayFill` 开关，填充除纯色外还支持**图片内嵌**与**外部引用**。\n\n⚠️ 本类型**没有 `x` / `y`**，位置、旋转、缩放全在 `matrix` 里；`rotation` 只是控制点角度。\n\n行外壳的 `id` 是 `TElementId` 的**面板形态**：`e` 前缀 + 16 个小写十六进制字符、共 17 字符。"
 }
